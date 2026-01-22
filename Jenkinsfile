@@ -3,7 +3,7 @@ pipeline {
     environment {
         IMAGE_VERSION = "1.0.${BUILD_NUMBER}"
         PUSH_PATH = "tiennguyencodeff"
-        IMAGE_NAME = "nts_dashboard_fesm"
+        IMAGE_NAME = "nts_dashboard_fe"
         ENV = "latest"
     }
 
@@ -16,7 +16,6 @@ pipeline {
                 '''
                 }
                 sh  """
-                    ./gradlew --refresh-dependencies clean build -x test --no-daemon
                     # Build Image
                     docker build --rm \
                             -f "`pwd`/Dockerfile" \
