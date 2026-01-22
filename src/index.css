@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --primary: 220 70% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 45 93% 47%;
+  --secondary-foreground: 0 0% 0%;
+  --background: 220 20% 97%;
+  --foreground: 220 20% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 10%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 10% 40%;
+  --border: 220 13% 91%;
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 0%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'Inter', sans-serif; 
+  background: linear-gradient(135deg, hsl(220 20% 97%) 0%, hsl(220 25% 94%) 100%);
+  min-height: 100vh;
+  color: hsl(220 20% 10%);
+}
+
+.gradient-header {
+  background: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(220 80% 40%) 100%);
+}
+
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(220 13% 91%);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tab-active {
+  background: hsl(220 70% 50%);
+  color: white;
+}
+
+.tab-inactive {
+  background: white;
+  color: hsl(220 20% 10%);
+  border: 1px solid hsl(220 13% 91%);
+}
+
+.tab-inactive:hover {
+  background: hsl(220 14% 96%);
+}
+
+.status-good { 
+  background: hsl(142 76% 36% / 0.1); 
+  border-color: hsl(142 76% 36% / 0.3); 
+  color: hsl(142 76% 36%); 
+}
+
+.status-warning { 
+  background: hsl(38 92% 50% / 0.1); 
+  border-color: hsl(38 92% 50% / 0.3); 
+  color: hsl(38 92% 50%); 
+}
+
+.status-bad { 
+  background: hsl(0 84% 60% / 0.1); 
+  border-color: hsl(0 84% 60% / 0.3); 
+  color: hsl(0 84% 60%); 
+}
+
+.progress-bar {
+  height: 8px;
+  background: hsl(220 14% 96%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.ticker {
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.grid-2 { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1rem; 
+}
+
+.grid-3 { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 1rem; 
+}
+
+.grid-4 { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 1rem; 
+}
+
+.grid-5 { 
+  display: grid; 
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 0.75rem; 
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4, .grid-5 { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .grid-3, .grid-4 { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  .grid-5 { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
+
+.tab-content { 
+  display: none; 
+}
+
+.tab-content.active { 
+  display: block; 
+}
