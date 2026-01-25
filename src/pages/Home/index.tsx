@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-type TabName = 'overview' | 'party' | 'economy' | 'admin' | 'security' | 'feedback';
+type TabName = 'overview' | 'party' | 'economy' | 'government';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabName>('overview');
@@ -37,15 +37,13 @@ export default function Home() {
   const tabs: { name: TabName; label: string }[] = [
     { name: 'overview', label: 'Tổng quan' },
     { name: 'party', label: 'Công tác Đảng' },
-    { name: 'economy', label: 'Kinh tế - Ngân sách' },
-    { name: 'admin', label: 'CCHC - Chuyển đổi số' },
-    { name: 'security', label: 'An ninh - Trật tự' },
-    { name: 'feedback', label: 'Phản ánh kiến nghị' },
+    { name: 'economy', label: 'Kinh tế - Xã hội' },
+    { name: 'government', label: 'Công tác chính quyền' },
   ];
 
   return (
-    <>
-      <header className="gradient-header text-white py-3 px-4 shadow-lg">
+    <div className="min-h-screen flex flex-col">
+      <header className="gradient-header text-white py-3 pl-6 pr-6 md:pl-8 md:pr-8 shadow-lg">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 bg-yellow-400 rounded-full flex items-center justify-center shadow-md">
@@ -73,37 +71,37 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="bg-yellow-400 text-black py-2 overflow-hidden">
-        <div className="ticker flex whitespace-nowrap">
-          <span className="mx-8">📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu</span>
-          <span className="mx-8">📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)</span>
-          <span className="mx-8">✅ Tỷ lệ hồ sơ đúng hạn: 99,3%</span>
-          <span className="mx-8">🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý</span>
-          <span className="mx-8">📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu</span>
-          <span className="mx-8">📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)</span>
-          <span className="mx-8">✅ Tỷ lệ hồ sơ đúng hạn: 99,3%</span>
-          <span className="mx-8">🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý</span>
-        </div>
-      </div>
-
-      <main className="max-w-7xl mx-auto p-4">
-        <div className="bg-blue-100 border border-blue-300 rounded-lg p-3 mb-4 text-center">
-          <p className="text-sm font-semibold text-blue-700">📅 Dữ liệu tổng hợp năm 2026</p>
-        </div>
-
-        <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex items-center gap-4 pl-6 pr-6 md:pl-8 md:pr-8 py-3 border-b border-gray-200">
+        <div className="flex flex-wrap gap-6 flex-[6]">
           {tabs.map((tab) => (
             <button
               key={tab.name}
               onClick={() => showTab(tab.name)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                activeTab === tab.name ? 'tab-active' : 'tab-inactive'
+              className={`px-5 py-3.5 min-h-[52px] flex items-center justify-center text-base font-medium transition-colors border-b-2 ${
+                activeTab === tab.name
+                  ? 'text-red-600 font-bold border-red-600 pb-[10px]'
+                  : 'text-gray-600 hover:text-gray-800 border-transparent'
               }`}
             >
-              {tab.label}
+              {tab.label.toUpperCase()}
             </button>
           ))}
         </div>
+        <div className="flex-[4] overflow-hidden">
+          <div className="ticker flex whitespace-nowrap text-gray-700">
+            <span className="mx-8">📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu</span>
+            <span className="mx-8">📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)</span>
+            <span className="mx-8">✅ Tỷ lệ hồ sơ đúng hạn: 99,3%</span>
+            <span className="mx-8">🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý</span>
+            <span className="mx-8">📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu</span>
+            <span className="mx-8">📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)</span>
+            <span className="mx-8">✅ Tỷ lệ hồ sơ đúng hạn: 99,3%</span>
+            <span className="mx-8">🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý</span>
+          </div>
+        </div>
+      </div>
+
+      <main className="pl-6 pr-6 md:pl-8 md:pr-8 py-6 flex-grow">
 
         {/* Overview Tab */}
         <div className={`tab-content ${activeTab === 'overview' ? 'active' : ''}`}>
@@ -512,8 +510,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Admin Tab */}
-        <div className={`tab-content ${activeTab === 'admin' ? 'active' : ''}`}>
+        {/* Công tác chính quyền: CCHC - Chuyển đổi số, An ninh trật tự, Phản ánh kiến nghị */}
+        <div className={`tab-content ${activeTab === 'government' ? 'active' : ''}`}>
+          {/* CCHC - Chuyển đổi số */}
+          <h3 className="text-lg font-bold text-gray-900 mb-3 mt-2">CCHC - Chuyển đổi số</h3>
           <div className="grid-4 mb-4">
             <div className="card p-4">
               <h4 className="text-sm font-medium text-gray-600 mb-1">Tổng hồ sơ</h4>
@@ -573,10 +573,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Security Tab */}
-        <div className={`tab-content ${activeTab === 'security' ? 'active' : ''}`}>
+          {/* An ninh trật tự */}
+          <h3 className="text-lg font-bold text-gray-900 mb-3 mt-6">An ninh trật tự</h3>
           <div className="grid-4 mb-4">
             <div className="card p-4 status-good border">
               <h4 className="text-sm font-medium text-gray-600 mb-1">Vụ hình sự</h4>
@@ -624,10 +623,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Feedback Tab */}
-        <div className={`tab-content ${activeTab === 'feedback' ? 'active' : ''}`}>
+          {/* Phản ánh kiến nghị */}
+          <h3 className="text-lg font-bold text-gray-900 mb-3 mt-6">Phản ánh kiến nghị</h3>
           <div className="grid-3 mb-4">
             <div className="card p-4">
               <h4 className="text-sm font-medium text-gray-600 mb-1">Tổng phản ánh</h4>
@@ -717,12 +715,12 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="bg-gray-800 text-white py-4 mt-8">
-        <div className="max-w-7xl mx-auto px-4 text-center">
+      <footer className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 mt-auto text-center">
+        <div className="pl-6 pr-6 md:pl-8 md:pr-8">
           <p className="text-sm">© 2026 Đảng ủy Phường An Lạc - Bảng Thông Tin Tổng Hợp</p>
-          <p className="text-xs text-gray-400 mt-1">Cập nhật: Tháng 01/2026</p>
+          <p className="text-xs text-blue-100 mt-1">Cập nhật: Tháng 01/2026</p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
