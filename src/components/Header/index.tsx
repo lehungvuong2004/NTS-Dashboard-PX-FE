@@ -1,34 +1,56 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-// import { useLoading } from "../../features/generral/generralHooks";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Icon } from '@iconify/react';
+import { useLoading } from "../../features/generral/generralHooks";
+
+import defaultPXAvatar from "@/assets/images/phuongxa-avatar-default.png";
 
 export default function Header() {
   const navigate = useNavigate();
-  // const { showLoading, hideLoading } = useLoading();
-  const [activeTab, setActiveTab] = useState<TabID>('tongquan');
-  const [time, setTime] = useState<string>('--:--:--');
+  const location = useLocation();
+
+  const { showLoading, hideLoading } = useLoading();
+  const [activeTab, setActiveTab] = useState<TabID>();
+  // const [time, setTime] = useState<string>('--:--:--');
   const [date, setDate] = useState<string>('--');
+  const [year, setYear] = useState<string>('--');
+  const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
+    // init active tab
+    const currentPath = tabs.find((tab) => tab.path === location.pathname);
+    setActiveTab(currentPath?.id || 'tongquan');
+
+    // đếm giờ
     const updateClock = () => {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('vi-VN', { 
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit' 
-      });
-      const dateStr = now.toLocaleDateString('vi-VN', { 
-        weekday: 'long', 
-        day: '2-digit', 
-        month: '2-digit', 
-        year: 'numeric' 
-      });
-      setTime(timeStr);
+      // const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString('vi-VN', { weekday: 'long',day: '2-digit', month: '2-digit', year: 'numeric' });
+      // setTime(timeStr);
       setDate(dateStr);
+      setYear(dateStr.split('/')[2]);
     };
-
     updateClock();
     const interval = setInterval(updateClock, 1000);
+
+    // lấy ticker data
+    setTickerData([
+      "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
+      "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
+      "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
+      "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
+      "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
+      "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
+      "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
+      "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
+    ]);
+
+    showLoading();
+    setTimeout(() => {
+      hideLoading();
+    }, 2000);
+
+    // clear
     return () => clearInterval(interval);
   }, []);
 
@@ -48,63 +70,47 @@ export default function Header() {
 
   return (
     <>
-      <header className="gradient-header text-white py-3 pl-6 pr-6 md:pl-8 md:pr-8 shadow-lg">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 bg-yellow-400 rounded-full flex items-center justify-center shadow-md">
-              <span className="text-black font-bold text-lg">☭</span>
-            </div>
-            <div>
-              <p className="text-sm md:text-base font-bold tracking-wide">ỦY BAN NHÂN DÂN PHƯỜNG ABC</p>
-              <h1 className="text-base md:text-lg font-bold tracking-tight">BẢNG THÔNG TIN TỔNG HỢP</h1>
-            </div>
+      <header className="flex justify-between items-center bg-blue-900 px-8 py-4">
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 bg-gray-200 rounded-full p-px">
+            <img src={defaultPXAvatar} alt="logo" className="w-full h-full object-cover" />
           </div>
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex flex-col items-end text-right">
-              <span className="text-lg font-bold tabular-nums">{time}</span>
-              <span className="text-xs opacity-80">{date}</span>
-            </div>
-            <div className="flex items-center gap-2 pl-3 border-l border-white/20">
-              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                </svg>
-              </div>
-              <span className="hidden md:block text-sm font-medium">Admin</span>
-            </div>
+          <div className="flex flex-col">
+            <h1 className="text-xl font-bold text-white">ỦY BAN NHÂN DÂN PHƯỜNG ABC</h1>
+            <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex flex-col items-end text-right pr-3 border-r border-white/50">
+            <h2 className="text-lg font-bold text-white">Dữ liệu tổng hợp năm {year}</h2>
+            <span className="text-base text-gray-200">{date}</span>
+          </div>
+          <div className="flex items-center gap-2 cursor-pointer">
+            <Icon className="text-white" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
+            <span className="text-base text-white text-bold">Login</span>
           </div>
         </div>
       </header>
 
-      {/* <div onClick={() => showLoading()}>show loading</div>
-      <div onClick={() => hideLoading()}>hide loading</div> */}
-
-      <div className="flex items-center gap-4 pl-6 pr-6 md:pl-8 md:pr-8 py-3 border-b border-gray-200">
-        <div className="flex flex-wrap gap-6 flex-6">
+      <div className="flex items-center gap-8 px-8 border-b border-gray-200">
+        <div className="flex flex-wrap shrink-0 max-w-5xl">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => selectTab(tab.id)}
-              className={`px-5 py-3.5 min-h-[52px] flex items-center justify-center text-base font-medium transition-colors border-b-2 ${
+              className={`px-3 py-3 flex items-center justify-center text-base transition-colors border-b-4 ${
                 activeTab === tab.id
-                  ? 'text-red-600 font-bold border-red-600 pb-[10px]'
-                  : 'text-gray-600 hover:text-gray-800 border-transparent'
+                  ? 'text-blue-800 border-blue-800 font-bold'
+                  : 'text-gray-600 hover:text-gray-800 border-transparent font-medium'
               }`}
             >
               {tab.label.toUpperCase()}
             </button>
           ))}
         </div>
-        <div className="flex-4 overflow-hidden">
+        <div className="flex-1 min-w-0 overflow-hidden">
           <div className="ticker flex whitespace-nowrap text-gray-700">
-            <span className="mx-8">📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu</span>
-            <span className="mx-8">📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)</span>
-            <span className="mx-8">✅ Tỷ lệ hồ sơ đúng hạn: 99,3%</span>
-            <span className="mx-8">🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý</span>
-            <span className="mx-8">📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu</span>
-            <span className="mx-8">📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)</span>
-            <span className="mx-8">✅ Tỷ lệ hồ sơ đúng hạn: 99,3%</span>
-            <span className="mx-8">🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý</span>
+            {tickerData.map(item => <span className="mx-8">{item}</span>)}
           </div>
         </div>
       </div>

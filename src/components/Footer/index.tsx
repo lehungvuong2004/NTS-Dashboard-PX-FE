@@ -1,10 +1,8 @@
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 mt-auto text-center">
-      <div className="pl-6 pr-6 md:pl-8 md:pr-8">
-        <p className="text-sm">© 2026 Đảng ủy Phường An Lạc - Bảng Thông Tin Tổng Hợp</p>
-        <p className="text-xs text-blue-100 mt-1">Cập nhật: Tháng 01/2026</p>
-      </div>
+    <footer className="flex flex-col items-center justify-center mt-auto mb-0 py-8 bg-blue-900 uppercase">
+      <span className="text-lg font-bold text-white">ỦY BAN NHÂN DÂN PHƯỜNG ABC</span>
+      <span className="text-sm text-gray-400">PHÁT TRIỂN BỞI TRUNG TÂM KINH DOANh GIẢI PHÁP</span>
     </footer>
   );
 }
