@@ -28,7 +28,7 @@ const generralSlice = createSlice({
   name: "generral",
   initialState,
   reducers: {
-    setIsLoading: (state, action: PayloadAction<boolean>) => {
+    setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
     },
     setToast: (state, action: PayloadAction<GenerralToast>) => {
@@ -40,5 +40,5 @@ const generralSlice = createSlice({
   },
 });
 
-export const { setIsLoading, setToast, setConfirmation } = generralSlice.actions;
+export const { setLoading, setToast, setConfirmation } = generralSlice.actions;
 export default generralSlice.reducer;
