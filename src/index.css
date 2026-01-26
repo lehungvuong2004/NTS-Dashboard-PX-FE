@@ -126,10 +126,8 @@
   font-style: italic;
 }
 
-* { 
-  margin: 0; 
-  padding: 0; 
-  box-sizing: border-box; 
+html {
+  font-size: 14px;
 }
 
 body { 
@@ -139,6 +137,44 @@ body {
   color: hsl(220 20% 10%);
 }
 
+/* h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+h5 {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+h6 {
+  font-size: 1rem;
+  font-weight: 500;
+} */
+
+.ticker {
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 
 
 /*xóa..............................*/
@@ -197,15 +233,6 @@ body {
   height: 100%;
   border-radius: 4px;
   transition: width 0.5s ease;
-}
-
-.ticker {
-  animation: ticker 30s linear infinite;
-}
-
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
 }
 
 .grid-2 { 
