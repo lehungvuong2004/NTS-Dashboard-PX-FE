@@ -2,6 +2,7 @@
 node_modules/
 .pnp
 .pnp.js
+package-lock.json
 
 # Build outputs
 dist/
@@ -97,5 +98,3 @@ storybook-static/
 # Temporary folders
 tmp/
 temp/
-
-
