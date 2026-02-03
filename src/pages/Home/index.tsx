@@ -63,13 +63,13 @@ export default function Home() {
         <div className="col-span-1 row-span-2 bg-gray-200 p-4 rounded-xl">
           {/* chart ở đây */}
         </div>
-        <div className="col-span-1 row-span-1 bg-gray-200 p-4 rounded-xl text-center">
-          <div className="text-orange-500 text-lg font-bold">03</div>
-          <div className="text-gray-600 uppercase font-normal">ĐANG THỰC HIỆN</div>
+        <div className="col-span-1 row-span-1 bg-gray-200 p-4 rounded-xl">
+          <div className="text-orange-500 text-base font-bold">Vụ hình sự</div>
+          <div className="text-gray-600 text-4xl font-bold">1</div>
         </div>
-        <div className="col-span-1 row-span-1 bg-gray-200 p-4 rounded-xl text-center">
-          <div className="text-orange-500 text-lg font-bold">03</div>
-          <div className="text-gray-600 uppercase font-normal">ĐANG THỰC HIỆN</div>
+        <div className="col-span-1 row-span-1 bg-gray-200 p-4 rounded-xl">
+          <div className="text-orange-500 text-base font-bold">Tin báo xử lý</div>
+          <div className="text-gray-600 text-4xl font-bold">11/12</div>
         </div>
       </div>
     </div>
