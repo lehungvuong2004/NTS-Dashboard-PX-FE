@@ -87,32 +87,30 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-2 cursor-pointer">
             <Icon className="text-white" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
-            <span className="text-base text-white text-bold">Login</span>
           </div>
         </div>
       </header>
 
-      <div className="flex items-center gap-8 px-8 border-b border-gray-200">
-        <div className="flex flex-wrap shrink-0 max-w-5xl">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => selectTab(tab.id)}
-              className={`px-3 py-3 flex items-center justify-center text-base transition-colors border-b-4 ${
-                activeTab === tab.id
-                  ? 'text-blue-800 border-blue-800 font-bold'
-                  : 'text-gray-600 hover:text-gray-800 border-transparent font-medium'
-              }`}
-            >
-              {tab.label.toUpperCase()}
-            </button>
-          ))}
+      <div className="overflow-hidden bg-amber-50 py-1">
+        <div className="ticker flex whitespace-nowrap text-gray-700">
+          {tickerData.map(item => <span className="mx-8">{item}</span>)}
         </div>
-        <div className="flex-1 min-w-0 overflow-hidden">
-          <div className="ticker flex whitespace-nowrap text-gray-700">
-            {tickerData.map(item => <span className="mx-8">{item}</span>)}
-          </div>
-        </div>
+      </div>
+      
+      <div className="flex flex-wrap shrink-0 justify-center bg-white">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => selectTab(tab.id)}
+            className={`px-20 py-3 flex items-center justify-center text-base transition-colors border-b-4 ${
+              activeTab === tab.id
+                ? 'text-blue-800 border-blue-800 font-bold'
+                : 'text-gray-600 hover:text-gray-800 border-transparent font-medium'
+            }`}
+          >
+            {tab.label.toUpperCase()}
+          </button>
+        ))}
       </div>
     </>
   );

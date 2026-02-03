@@ -168,7 +168,7 @@ h6 {
 } */
 
 .ticker {
-  animation: ticker 30s linear infinite;
+  animation: ticker 15s linear infinite;
 }
 
 @keyframes ticker {
