@@ -3,8 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useLoading } from "../../features/generral/generralHooks";
 
-import defaultPXAvatar from "@/assets/images/phuongxa-avatar-default.png";
-
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -73,7 +71,7 @@ export default function Header() {
       <header className="flex justify-between items-center bg-blue-900 px-8 py-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-gray-200 rounded-full p-px">
-            <img src={defaultPXAvatar} alt="logo" className="w-full h-full object-cover" />
+            <img src="/favicon.png" alt="logo" className="w-full h-full object-cover" />
           </div>
           <div className="flex flex-col">
             <h1 className="text-xl font-bold text-white">ỦY BAN NHÂN DÂN PHƯỜNG ABC</h1>
@@ -93,7 +91,7 @@ export default function Header() {
 
       <div className="overflow-hidden bg-amber-50 py-1">
         <div className="ticker flex whitespace-nowrap text-gray-700">
-          {tickerData.map(item => <span className="mx-8">{item}</span>)}
+          {tickerData.map((item, index) => <span key={index} className="mx-8">{item}</span>)}
         </div>
       </div>
       
