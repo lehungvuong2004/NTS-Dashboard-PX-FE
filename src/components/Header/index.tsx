@@ -9,47 +9,29 @@ export default function Header() {
 
   const { showLoading, hideLoading } = useLoading();
   const [activeTab, setActiveTab] = useState<TabID>();
-  // const [time, setTime] = useState<string>('--:--:--');
-  const [date, setDate] = useState<string>('--');
-  const [year, setYear] = useState<string>('--');
-  const [tickerData, setTickerData] = useState<string[]>([]);
+  // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
     // init active tab
     const currentPath = tabs.find((tab) => tab.path === location.pathname);
     setActiveTab(currentPath?.id || 'tongquan');
 
-    // đếm giờ
-    const updateClock = () => {
-      const now = new Date();
-      // const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const dateStr = now.toLocaleDateString('vi-VN', { weekday: 'long',day: '2-digit', month: '2-digit', year: 'numeric' });
-      // setTime(timeStr);
-      setDate(dateStr);
-      setYear(dateStr.split('/')[2]);
-    };
-    updateClock();
-    const interval = setInterval(updateClock, 1000);
-
-    // lấy ticker data
-    setTickerData([
-      "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
-      "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
-      "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
-      "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
-      "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
-      "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
-      "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
-      "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
-    ]);
+    // // lấy ticker data
+    // setTickerData([
+    //   "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
+    //   "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
+    //   "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
+    //   "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
+    //   "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
+    //   "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
+    //   "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
+    //   "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
+    // ]);
 
     showLoading();
     setTimeout(() => {
       hideLoading();
     }, 2000);
-
-    // clear
-    return () => clearInterval(interval);
   }, []);
 
   const selectTab = (tabId: TabID) => {
@@ -95,12 +77,6 @@ export default function Header() {
       {/* <div className="overflow-hidden bg-amber-50 py-1">
         <div className="ticker flex whitespace-nowrap text-gray-700">
           {tickerData.map((item, index) => <span key={index} className="mx-8">{item}</span>)}
-        </div>
-      </div> */}
-      {/* <div className="flex items-center gap-4">
-        <div className="flex flex-col items-end text-right pr-3 border-r border-white/50">
-          <h2 className="text-lg font-bold text-white">Dữ liệu tổng hợp năm {year}</h2>
-          <span className="text-base text-gray-200">{date}</span>
         </div>
       </div> */}
     </header>
