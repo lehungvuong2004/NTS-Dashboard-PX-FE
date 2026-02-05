@@ -4,46 +4,6 @@ import { Icon } from '@iconify/react';
 import ProgressBar from "../../components/ProgressBar";
 import color from "tailwindcss/colors";
 
-const hoSoHanhChinhOption = {
-  grid: { left: "0%", right: "0%", containLabel: false },
-  xAxis: {
-    type: "value",
-    max: 100,
-    show: false,
-    splitLine: { show: false },
-  },
-  yAxis: {
-    type: "category",
-    data: [""],
-    axisLine: { show: false },
-    axisTick: { show: false },
-    axisLabel: { show: false },
-  },
-  series: [
-    // Thanh nền (100%)
-    {
-      type: "pictorialBar",
-      symbol: "rect",
-      symbolSize: ["100%", 16],
-      symbolBoundingData: 100,
-      data: [100],
-      itemStyle: { color: "#e5e7eb" },
-      z: 0,
-    },
-    // Phần online (15.7%) được clip theo giá trị
-    {
-      type: "pictorialBar",
-      symbol: "rect",
-      symbolSize: ["100%", 14],
-      symbolBoundingData: 100,
-      symbolClip: true,
-      data: [15.7],
-      itemStyle: { color: "#34d399" },
-      z: 1,
-    },
-  ],
-};
-
 const kinhTeXaHoiOption = {
   tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
   series: [
