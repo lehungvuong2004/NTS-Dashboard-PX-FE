@@ -67,49 +67,42 @@ export default function Header() {
 
 
   return (
-    <>
-      <header className="flex justify-between items-center bg-blue-900 px-8 py-4">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gray-200 rounded-full p-px">
-            <img src="/favicon.png" alt="logo" className="w-full h-full object-cover" />
-          </div>
-          <div className="flex flex-col">
-            <h1 className="text-xl font-bold text-white">ỦY BAN NHÂN DÂN PHƯỜNG ABC</h1>
-            <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
-          </div>
+    <header className="flex justify-between items-center gap-4 bg-blue-900 px-8">
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 rounded-full">
+          <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
-        <div className="flex items-center gap-4">
-          <div className="flex flex-col items-end text-right pr-3 border-r border-white/50">
-            <h2 className="text-lg font-bold text-white">Dữ liệu tổng hợp năm {year}</h2>
-            <span className="text-base text-gray-200">{date}</span>
-          </div>
-          <div className="flex items-center gap-2 cursor-pointer">
-            <Icon className="text-white" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
-          </div>
-        </div>
-      </header>
-
-      <div className="overflow-hidden bg-amber-50 py-1">
-        <div className="ticker flex whitespace-nowrap text-gray-700">
-          {tickerData.map((item, index) => <span key={index} className="mx-8">{item}</span>)}
+        <div className="flex flex-col">
+          <h1 className="text-xl font-bold text-white">UBND PHƯỜNG VĂN MIẾU - QUỐC TỬ GIÁM</h1>
+          <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
-      
-      <div className="flex flex-wrap shrink-0 justify-center bg-white">
+      <div className="flex justify-center flex-wrap gap-8 flex-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => selectTab(tab.id)}
-            className={`px-20 py-3 flex items-center justify-center text-base transition-colors border-b-4 ${
-              activeTab === tab.id
-                ? 'text-blue-800 border-blue-800 font-bold'
-                : 'text-gray-600 hover:text-gray-800 border-transparent font-medium'
-            }`}
-          >
+            className={`py-5 my-1 flex items-center justify-center text-base transition-colors border-b-2 text-white
+              ${ activeTab === tab.id ? 'font-bold' : 'border-transparent font-normal' }`}>
             {tab.label.toUpperCase()}
           </button>
         ))}
       </div>
-    </>
+      <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer">
+        <Icon className="text-white" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
+      </div>
+
+      {/* <div className="overflow-hidden bg-amber-50 py-1">
+        <div className="ticker flex whitespace-nowrap text-gray-700">
+          {tickerData.map((item, index) => <span key={index} className="mx-8">{item}</span>)}
+        </div>
+      </div> */}
+      {/* <div className="flex items-center gap-4">
+        <div className="flex flex-col items-end text-right pr-3 border-r border-white/50">
+          <h2 className="text-lg font-bold text-white">Dữ liệu tổng hợp năm {year}</h2>
+          <span className="text-base text-gray-200">{date}</span>
+        </div>
+      </div> */}
+    </header>
   );
 }

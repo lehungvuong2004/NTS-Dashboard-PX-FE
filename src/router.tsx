@@ -3,14 +3,14 @@ import App from "./App";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
-import ThongKeLayout from "./layouts/ThongKeLayout";
+import MainLayout from "./layouts/MainLayout";
 import CongTacDang from "./pages/CongTacDang";
 import KinhTeXaHoi from "./pages/KinhTeXaHoi";
 import CongTacChinhQuyen from "./pages/CongTacChinhQuyen";
 
 export const router = createBrowserRouter([
   {
-    element: <ThongKeLayout />,
+    element: <MainLayout />,
     children: [
       { path: "/", element: <Home /> },
       { path: "/cong-tac-dang", element: <CongTacDang /> },

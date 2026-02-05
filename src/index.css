@@ -127,7 +127,7 @@
 }
 
 html {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 body { 
@@ -137,35 +137,27 @@ body {
   color: hsl(220 20% 10%);
 }
 
-/* h1 {
-  font-size: 2.25rem;
-  font-weight: 700;
+/* width */
+::-webkit-scrollbar {
+  width: .25rem;
+  height: .25rem;
 }
 
-h2 {
-  font-size: 1.875rem;
-  font-weight: 600;
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 1rem;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #a6a6a6;
+  border-radius: 1rem;
 }
 
-h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #a6a6a6;
 }
-
-h4 {
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-h5 {
-  font-size: 1.125rem;
-  font-weight: 500;
-}
-
-h6 {
-  font-size: 1rem;
-  font-weight: 500;
-} */
 
 .ticker {
   animation: ticker 15s linear infinite;
