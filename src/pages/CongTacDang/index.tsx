@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import colors from "tailwindcss/colors";
 
 const coCauTuoiDangOption = {
   grid: { left: "0%", right: "0%", top: "0%", bottom: "0%", containLabel: true },
@@ -15,18 +14,18 @@ const coCauTuoiDangOption = {
     data: ["Dưới 5 năm", "5-10 năm", "10-20 năm", "20-30 năm", "Trên 30 năm"],
     axisLine: { show: false },
     axisTick: { show: false },
-    axisLabel: { color: colors.gray[800], fontSize: 12 },
+    axisLabel: { color: "#1f2937", fontSize: 12 },
     inverse: true,
   },
   series: [
     {
       type: "bar",
       data: [
-        { value: 150, itemStyle: { color: colors.blue[500] } },
-        { value: 280, itemStyle: { color: colors.violet[500] } },
-        { value: 320, itemStyle: { color: colors.purple[600] } },
-        { value: 180, itemStyle: { color: colors.purple[500] } },
-        { value: 97, itemStyle: { color: colors.purple[400] } },
+        { value: 150, itemStyle: { color: "#3b82f6" } },
+        { value: 280, itemStyle: { color: "#8b5cf6" } },
+        { value: 320, itemStyle: { color: "#9333ea" } },
+        { value: 180, itemStyle: { color: "#a855f7" } },
+        { value: 97, itemStyle: { color: "#c084fc" } },
       ],
       barWidth: "40%",
       barGap: "30%",
@@ -39,6 +38,47 @@ const coCauTuoiDangOption = {
         fontWeight: "bold",
         formatter: "{c}",
       },
+    },
+  ],
+};
+
+const NGUON_PHAT_TRIEN = [
+  { name: "Cảm tình Đảng", value: 200, color: "#3498DB" },
+  { name: "Học lớp nhận thức", value: 150, color: "#A7D9F7" },
+  { name: "Đề nghị kết nạp", value: 60, color: "#D0EEF9" },
+  { name: "Kết nạp", value: 14, color: "#7FE8B1" },
+  { name: "Công nhận chính thức", value: 30, color: "#50B788" },
+];
+const NGUON_PHAT_TRIEN_TOTAL = NGUON_PHAT_TRIEN.reduce((s, i) => s + i.value, 0);
+
+const nguonPhatTrienOption = {
+  tooltip: { trigger: "item", formatter: "{b}: {c} hồ sơ ({d}%)" },
+  graphic: [
+    {
+      type: "text",
+      left: "center",
+      top: "43%",
+      style: {
+        text: String(NGUON_PHAT_TRIEN_TOTAL),
+        fontSize: 24,
+        fontWeight: "bold",
+        fill: "#1f2937",
+      },
+    },
+  ],
+  series: [
+    {
+      type: "pie",
+      radius: ["50%", "90%"],
+      center: ["50%", "50%"],
+      avoidLabelOverlap: false,
+      label: { show: false },
+      labelLine: { show: false },
+      data: NGUON_PHAT_TRIEN.map((d) => ({
+        value: d.value,
+        name: d.name,
+        itemStyle: { color: d.color },
+      })),
     },
   ],
 };
@@ -133,55 +173,35 @@ export default function CongTacDang() {
           </div>
         </div>
       </div>
-      <div className="col-span-6 card p-4">
-        <h3 className="text-base font-bold text-gray-900 mb-4">Nguồn phát triển Đảng viên</h3>
-        <div className="space-y-3">
-          <div>
-            <div className="flex justify-between text-sm mb-1">
-              <span>Cảm tình Đảng</span>
-              <span className="font-bold">200</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill bg-blue-500" style={{ width: '100%' }}></div>
-            </div>
-          </div>
-          <div>
-            <div className="flex justify-between text-sm mb-1">
-              <span>Học lớp nhận thức</span>
-              <span className="font-bold">150</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill bg-blue-400" style={{ width: '75%' }}></div>
-            </div>
-          </div>
-          <div>
-            <div className="flex justify-between text-sm mb-1">
-              <span>Đề nghị kết nạp</span>
-              <span className="font-bold">60</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill bg-blue-300" style={{ width: '30%' }}></div>
-            </div>
-          </div>
-          <div>
-            <div className="flex justify-between text-sm mb-1">
-              <span>Kết nạp</span>
-              <span className="font-bold">34</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill bg-green-500" style={{ width: '17%' }}></div>
-            </div>
-          </div>
-          <div>
-            <div className="flex justify-between text-sm mb-1">
-              <span>Công nhận chính thức</span>
-              <span className="font-bold">30</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill bg-green-600" style={{ width: '15%' }}></div>
-            </div>
-          </div>
+      <div className="col-span-6 card p-4 flex flex-col gap-2">
+        <div className="flex items-center gap-2 mb-4">
+          <Icon icon="solar:folder-with-files-outline" width="1.25rem" height="1.25rem" className="text-blue-600" />
+          <h3 className="text-base font-bold text-gray-900">Nguồn phát triển Đảng viên</h3>
         </div>
+        <div className="sm:w-44 h-44 self-center">
+          <ReactECharts
+            option={nguonPhatTrienOption}
+            style={{ height: "100%", width: "100%" }}
+            opts={{ renderer: "canvas" }}
+          />
+        </div>
+        {NGUON_PHAT_TRIEN.map((d) => {
+          const pct = Math.round((d.value / NGUON_PHAT_TRIEN_TOTAL) * 100);
+          return (
+            <>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-800">
+                  <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: d.color }} />
+                  {d.name}
+                </span>
+                <span className="text-gray-500 whitespace-nowrap">{d.value} hồ sơ ({pct}%)</span>
+              </div>
+              <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
+                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, backgroundColor: d.color }} />
+              </div>
+            </>
+          );
+        })}
       </div>
       <div className="col-span-8 card p-4">
         <div className="flex items-center gap-2 mb-4">

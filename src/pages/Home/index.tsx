@@ -1,5 +1,4 @@
 import ReactECharts from "echarts-for-react";
-import colors from "tailwindcss/colors";
 import { Icon } from '@iconify/react';
 
 const phanAnhOption = {
@@ -21,7 +20,7 @@ const phanAnhOption = {
         text: "480",
         fontSize: 22,
         fontWeight: "bold",
-        fill: colors.sky[600],
+        fill: "#0284c7",
       },
     },
   ],
@@ -34,8 +33,8 @@ const phanAnhOption = {
       label: { show: false },
       labelLine: { show: false },
       data: [
-        { value: 463, name: "Đã xử lý", itemStyle: { color: colors.sky[500] } },
-        { value: 17, name: "Chưa xử lý", itemStyle: { color: colors.sky[200] } },
+        { value: 463, name: "Đã xử lý", itemStyle: { color: "#0ea5e9" } },
+        { value: 17, name: "Chưa xử lý", itemStyle: { color: "#bae6fd" } },
       ],
     },
   ],
@@ -64,7 +63,7 @@ const hoSoHanhChinhOption = {
       symbolSize: ["100%", 16],
       symbolBoundingData: 100,
       data: [100],
-      itemStyle: { color: colors.gray[200] },
+      itemStyle: { color: "#e5e7eb" },
       z: 0,
     },
     // Phần online (15.7%) được clip theo giá trị
@@ -75,7 +74,7 @@ const hoSoHanhChinhOption = {
       symbolBoundingData: 100,
       symbolClip: true,
       data: [15.7],
-      itemStyle: { color: colors.emerald[400] },
+      itemStyle: { color: "#34d399" },
       z: 1,
     },
   ]
