@@ -176,6 +176,95 @@ const hoSoHanhChinhDonutOption = {
   ],
 };
 
+const phanAnhDonutOption = {
+  tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+  graphic: [
+    {
+      type: "text",
+      left: "42%",
+      top: "41%",
+      style: {
+        text: "119",
+        fontSize: 22,
+        fontWeight: "bold",
+        fill: "#111827",
+        textAlign: "center",
+      },
+    },
+    {
+      type: "text",
+      left: "33%",
+      top: "51%",
+      style: {
+        text: "Tổng phản ánh",
+        fontSize: 11,
+        fill: "#6b7280",
+        textAlign: "center",
+      },
+    },
+  ],
+  series: [
+    {
+      type: "pie",
+      radius: ["50%", "90%"],
+      center: ["50%", "50%"],
+      padAngle: 3,
+      itemStyle: {
+        borderRadius: 10
+      },
+      avoidLabelOverlap: false,
+      label: { show: false },
+      labelLine: { show: false },
+      data: [
+        { value: 111, name: "Đã xử lý", itemStyle: { color: "#14b8a6" } },
+        { value: 8, name: "Đang xử lý", itemStyle: { color: "#a7f3d0" } },
+      ],
+    },
+  ],
+};
+
+const phanAnhTreHanOption = {
+  grid: { left: 0, right: 0, top: 0, bottom: 0 },
+  tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+  xAxis: {
+    type: "value",
+    min: 0,
+    max: 5,
+    splitNumber: 5,
+    axisLine: { show: false },
+    axisTick: { show: false },
+    axisLabel: { color: "#9ca3af", fontSize: 11 },
+    splitLine: { lineStyle: { color: "#e5e7eb" } },
+  },
+  yAxis: {
+    type: "category",
+    data: [
+      "VP. HĐND và UBND",
+      "Phòng kinh tế",
+      "Phòng Văn hoá - Xã hội",
+      "TT Phục vụ Hành chính công",
+    ],
+    axisLine: { show: false },
+    axisTick: { show: false },
+    axisLabel: {
+      color: "#4b5563",
+      fontSize: 11,
+      lineHeight: 14,
+    },
+  },
+  series: [
+    {
+      type: "bar",
+      data: [1, 3, 5, 1],
+      barWidth: 20,
+      itemStyle: {
+        color: "#2563eb",
+        borderRadius: 6,
+      },
+    },
+  ],
+};
+
 export default function Home() {
   const [date, setDate] = useState<string>('--');
   const [year, setYear] = useState<string>('--');
@@ -373,46 +462,58 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-2 card p-8">
-        <div className="flex justify-between items-center">
-          <div className="text-gray-900 text-lg font-bold">Hồ sơ hành chính</div>
-          <div className="flex items-center justify-end text-right">
-            <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
-            <div className="text-gray-600 text-sm mr-8">TỔNG SỐ HỒ SƠ: 8.308</div>
-            <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-            <div className="text-gray-600 text-sm mr-8">ONLINE: 1.306</div>
-            <div className="w-2 h-2 bg-gray-500 rounded-full mr-2"></div>
-            <div className="text-gray-600 text-sm">TRỰC TIẾP: 7.012</div>
+      <div className="col-span-2 card p-4">
+        <div className="flex items-center gap-2 mb-4">
+          <Icon className="text-blue-600" icon="line-md:chat-filled" width="2rem" height="2rem" />
+          <span className="text-2xl font-bold text-gray-900">Phản ánh kiến nghị</span>
+        </div>
+        <div className="flex">
+          <div className="flex flex-col gap-2">
+            <div className="h-55 w-55">
+              <ReactECharts
+                option={phanAnhDonutOption}
+                style={{ height: "100%", width: "100%" }}
+                opts={{ renderer: "canvas" }}
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-teal-500" />
+                <span className="text-gray-700">Đã xử lý</span>
+              </div>
+              <span className="font-semibold text-gray-900">111</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-teal-200" />
+                <span className="text-gray-700">Đang xử lý</span>
+              </div>
+              <span className="font-semibold text-gray-900">8</span>
+            </div>
           </div>
-        </div>
-        <ReactECharts
-          option={hoSoHanhChinhOption}
-          style={{ height: "30px", width: "100%", marginTop: "1rem" }}
-          opts={{ renderer: "canvas" }}
-        />
-        <div className="flex justify-between items-start mb-4">
-          <div className="text-gray-600 text-sm">15.7%</div>
-          <div className="text-gray-600 text-sm">84.3%</div>
-        </div>
-        <div className="text-gray-600 text-sm">
-          Tỷ lệ hồ sơ trực tuyến duy trì ổn định mức ~15-16%, cần tiếp tục đẩy mạnh tuyên truyền.
+          <div className="flex-1 flex flex-col align-center gap-2">
+            <div className="h-59">
+              <ReactECharts
+                option={phanAnhTreHanOption}
+                style={{ height: "100%", width: "100%" }}
+                opts={{ renderer: "canvas" }}
+              />
+            </div>
+            <div className="mt-2 text-center text-sm font-semibold text-gray-700">Phản ánh đang xử lý trễ hạn</div>
+          </div>
         </div>
       </div>
-      <div className="col-span-3 card p-8">
-        {/* Đánh giá chung & Điểm nổi bật 2026 */}
+      <div className="col-span-3 card p-4">
         <div className="flex items-center gap-2 mb-8">
-          <div className="rounded-lg bg-blue-600 flex items-center justify-center p-1.5">
-            <Icon className="text-blue-100" icon="lucide:building" width="1.5rem" height="1.5rem" />
-          </div>
-          <span className="text-lg font-bold text-gray-900">
-            Đánh giá chung &amp; Điểm nổi bật 2026
-          </span>
+          <Icon className="text-blue-600" icon="streamline-sharp:star-badge-solid" width="2rem" height="2rem" />
+          <span className="text-2xl font-bold text-gray-900">Đánh giá chung &amp; Điểm nổi bật {year}</span>
         </div>
-        <div className="grid grid-flow-col grid-rows-3 gap-4 text-sm">
-          <div className="flex gap-2">
-            <Icon className="text-green-600" icon="prime:check-circle" width="1.5rem" height="1.5rem" />
+        <div className="grid grid-flow-col grid-rows-3 gap-8 text-sm">
+          <div className="flex gap-4">
+            <Icon icon="solar:chat-square-arrow-bold" width="3rem" height="3rem"
+              className="text-green-600 bg-green-100 rounded-full p-3" />
             <div className="flex flex-col">
-              <span className="text-gray-900 font-bold">Hiệu quả xử lý phản ánh</span>
+              <span className="text-gray-900 text-lg font-semibold">Hiệu quả xử lý phản ánh</span>
               <span className="text-gray-700">
                 Đạt {' '}
                 <span className="font-semibold text-emerald-600">96,5%</span>
@@ -422,10 +523,11 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Icon className="text-green-600" icon="prime:check-circle" width="1.5rem" height="1.5rem" />
+          <div className="flex gap-4">
+            <Icon icon="solar:clipboard-check-bold" width="3rem" height="3rem"
+              className="text-purple-600 bg-purple-100 rounded-full p-3" />
             <div className="flex flex-col">
-              <span className="text-gray-900 font-bold">Cải cách hành chính</span>
+              <span className="text-gray-900 text-lg font-semibold">Cải cách hành chính</span>
               <span className="text-gray-700">
                 Tỷ lệ hồ sơ đúng hạn duy trì ở mức cao {' '}
                 <span className="font-semibold text-emerald-600">99,3%</span>
@@ -433,10 +535,11 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Icon className="text-green-600" icon="prime:check-circle" width="1.5rem" height="1.5rem" />
+          <div className="flex gap-4">
+            <Icon icon="zondicons:shield" width="3rem" height="3rem"
+              className="text-red-600 bg-red-100 rounded-full p-3" />
             <div className="flex flex-col">
-              <span className="text-gray-900 font-bold">An ninh trật tự</span>
+              <span className="text-gray-900 text-lg font-semibold">An ninh trật tự</span>
               <span className="text-gray-700">
                 Giữ vững thành tích {' '}
                 <span className="font-semibold text-emerald-600">0 vụ hình sự</span>
@@ -445,10 +548,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex gap-2">
-            <Icon className="text-blue-700" icon="stash:chart-trend-up" width="1.5rem" height="1.5rem" />
+          <div className="flex gap-4">
+            <Icon icon="solar:flag-2-bold" width="3rem" height="3rem"
+              className="text-yellow-600 bg-yellow-100 rounded-full p-3" />
             <div className="flex flex-col">
-              <span className="text-gray-900 font-bold">Xây dựng Đảng</span>
+              <span className="text-gray-900 text-lg font-semibold">Xây dựng Đảng</span>
               <span className="text-gray-700">
                 Công tác phát triển Đảng viên mới đạt {' '}
                 <span className="font-semibold text-red-600">35,35%</span>
@@ -456,10 +560,11 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Icon className="text-yellow-700" icon="typcn:warning-outline" width="1.5rem" height="1.5rem" />
+          <div className="flex gap-4">
+            <Icon icon="solar:chart-bold" width="3rem" height="3rem"
+              className="text-orange-600 bg-orange-100 rounded-full p-3" />
             <div className="flex flex-col">
-              <span className="text-gray-900 font-bold">Thách thức kinh tế</span>
+              <span className="text-gray-900 text-lg font-semibold">Thách thức kinh tế</span>
               <span className="text-gray-700">
                 Thu ngân sách hiện đạt  {' '}
                 <span className="font-semibold text-orange-600">15,2%</span>
@@ -467,10 +572,11 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Icon className="text-blue-700" icon="cil:building" width="1.5rem" height="1.5rem" />
+          <div className="flex gap-4">
+            <Icon icon="solar:buildings-bold" width="3rem" height="3rem"
+              className="text-blue-600 bg-blue-100 rounded-full p-3" />
             <div className="flex flex-col">
-              <span className="text-gray-900 font-bold">Hạ tầng đô thị</span>
+              <span className="text-gray-900 text-lg font-semibold">Hạ tầng đô thị</span>
               <span className="text-gray-700">
                 <span className="font-semibold text-blue-600">10 dự án</span>
                 , trọng điểm đang trong giai đoạn đấu thầu và chuẩn bị khởi công.
