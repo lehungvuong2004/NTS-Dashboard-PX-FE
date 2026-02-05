@@ -55,7 +55,7 @@ export default function Header() {
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-white">UBND PHƯỜNG VĂN MIẾU - QUỐC TỬ GIÁM</h1>
+          <h1 className="text-xl font-bold text-white">UBND PHƯỜNG BÌNH HƯNG HÒA</h1>
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
