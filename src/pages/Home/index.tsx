@@ -251,14 +251,14 @@ export default function Home() {
         <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
         <span className="text-gray-700">{date}</span>
       </div>
-      <div className="col-span-2 flex justify-end gap-2 text-sm">
+      <div className="col-span-2 flex justify-end gap-2 text-base">
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">
-          <Icon className="text-blue-600" icon="si:bar-chart-fill" width=".8rem" height=".8rem" />
+          <Icon className="text-blue-600" icon="si:bar-chart-fill" width="1rem" height="1rem" />
           Hồ sơ đúng hạn:
           <span className="font-semibold text-green-600">99,3%</span>
         </div>
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">
-          <Icon className="text-red-600" icon="zondicons:shield" width=".8rem" height=".8rem" />
+          <Icon className="text-red-600" icon="zondicons:shield" width="1rem" height="1rem" />
           An ninh:
           <span className="font-semibold text-green-600">0 vụ hình sự</span>
         </div>
