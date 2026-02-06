@@ -3,46 +3,7 @@ import ReactECharts from "echarts-for-react";
 import { Icon } from '@iconify/react';
 import ProgressBar from "../../components/ProgressBar";
 import color from "tailwindcss/colors";
-
-const kinhTeXaHoiOption = {
-  tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
-  series: [
-    {
-      type: "pie",
-      radius: ["30%", "80%"],
-      center: ["50%", "55%"],
-      avoidLabelOverlap: false,
-      label: { show: false },
-      labelLine: { show: false },
-      padAngle: 3,
-      itemStyle: {
-        borderRadius: 10
-      },
-      data: [
-        {
-          value: 1,
-          name: "Đang thực hiện",
-          itemStyle: { color: "#22d3ee" },
-        },
-        {
-          value: 2,
-          name: "Đang nghiệm thu",
-          itemStyle: { color: "#3b82f6" },
-        },
-        {
-          value: 1,
-          name: "Đang thẩm định",
-          itemStyle: { color: "#8b5cf6" },
-        },
-        {
-          value: 8,
-          name: "Đang lập trình duyệt dự án",
-          itemStyle: { color: "#7c3aed" },
-        },
-      ],
-    },
-  ],
-};
+import { useHome } from "./useHome";
 
 const congAnOption = {
   grid: { left: 32, right: 8, top: 24, bottom: 40 },
@@ -226,6 +187,8 @@ const phanAnhTreHanOption = {
 };
 
 export default function Home() {
+  const { kinhTeXaHoiOption } = useHome();
+
   const [date, setDate] = useState<string>('--');
   const [year, setYear] = useState<string>('--');
 

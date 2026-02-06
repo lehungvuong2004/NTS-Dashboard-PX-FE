@@ -1,116 +1,160 @@
+import { Icon } from "@iconify/react";  
+import ReactECharts from "echarts-for-react";
+import { useKinhTeXaHoi } from "./useKinhTeXaHoi";
+import { formatToTy } from "../../utils"
+import ProgressBar from "../../components/ProgressBar";
+
 export default function KinhTeXaHoi() {
+  const {
+    overviewData,
+    thuNganSachOption,
+    chiTietThuList,
+    tongDauTuCong,
+    dauTuCongList,
+  } = useKinhTeXaHoi();
+
+  const renderOverview = () => <>
+    <div className="card p-6 flex flex-col gap-2">
+      <div className="text-gray-600">Kế hoạch năm 2026</div>
+      <div className="text-4xl font-bold text-gray-900">
+        {overviewData?.keHoach ? formatToTy(overviewData?.keHoach) : '---'}
+        {' '}
+        {overviewData?.keHoachTyLe
+          && <span className={`text-sm text-${overviewData?.keHoachTyLe > 0 ? 'green' : 'red'}-600`}>
+            {overviewData?.keHoachTyLe > 0 && '+'}{overviewData?.keHoachTyLe}%
+          </span>}
+      </div>
+    </div>
+    <div className="card p-6 flex flex-col gap-2">
+      <div className="text-gray-600">Thực hiện</div>
+      <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatToTy(overviewData?.thucHien) : '---'}</div>
+    </div>
+    <div className="card p-6 flex justify-between items-end bg-blue-50/50!">
+      <div className="flex flex-col gap-2">
+        <div className="text-gray-600">TỶ LỆ HOÀN THÀNH</div>
+        <div className="text-4xl font-bold text-blue-800/85">{overviewData?.tyLe ?? '---'}%</div>
+      </div>
+      <div>
+        <Icon icon="heroicons:arrow-trending-up-solid" width="3rem" height="3rem"
+          className="text-blue-800/85 bg-white rounded-full p-2" />
+      </div>
+    </div>
+  </>
+
+  const renderThuNganSach = () => (
+    <div className="col-span-3 card p-4">
+      <div className="flex items-center gap-2 mb-4">
+        <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
+        <div className="text-lg font-bold text-gray-900">Chi tiết thu ngân sách (Phân tích theo khoản mục)</div>
+      </div>
+      <div className="grid grid-cols-5 gap-4">
+        <div className="col-span-3 min-h-[280px]">
+          {thuNganSachOption && <ReactECharts option={thuNganSachOption} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}
+        </div>
+        <div className="col-span-2 flex flex-col">
+          {chiTietThuList.map((item: any, index: number) => {
+            let statusTextClass = '';
+            let statusBgClass = '';
+            if (item.status === 'TỐT') {
+              statusTextClass = 'text-green-600';
+              statusBgClass = 'bg-green-50';
+            } else if (item.status === 'CHẬM') {
+              statusTextClass = 'text-red-600';
+              statusBgClass = 'bg-red-50';
+            } else if (item.status === 'THEO DÕI') {
+              statusTextClass = 'text-amber-600';
+              statusBgClass = 'bg-amber-50';
+            }
+            return (
+              <div key={item.label} className={`flex justify-between items-center py-2 ${index !== 0 ? 'border-t border-t-gray-200' : '' }`}>
+                <div className="flex flex-col gap-1">
+                  <div className="font-semibold text-gray-900">{item.label}</div>
+                  <div className="text-sm text-gray-500">{formatToTy(item.thucHien)} / {formatToTy(item.keHoach)}</div>
+                </div>
+                <div className="flex items-center justify-end gap-2">
+                  <div className={`text-sm font-bold ${statusTextClass}`}>{item.tyLe}%</div>
+                  <div className={`inline-flex w-fit text-xs font-semibold px-2 py-1 rounded-full ${statusTextClass} ${statusBgClass}`}>{item.status}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  )
+
+  const renderDauTuCong = () => (
+    <div className="col-span-3 card p-4">
+      <div className="flex items-center gap-2 mb-4">
+        <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
+        <div className="text-lg font-bold text-gray-900">
+          Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatToTy(tongDauTuCong) : '---'})
+        </div>
+      </div>
+
+      <div className="w-full overflow-y-auto">
+        <table className="w-full text-sm">
+          <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
+            <tr>
+              <th className="px-4 py-2 text-left">THÔNG TIN DỰ ÁN</th>
+              <th className="px-4 py-2 text-center">NGÂN SÁCH</th>
+              <th className="px-4 py-2 text-left">TIẾN ĐỘ THI CÔNG</th>
+              <th className="px-4 py-2 text-right">TRẠNG THÁI</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dauTuCongList.map((item: any, index: number) => {
+              let badgeTextClass = '';
+              let badgeBgClass = '';
+              if (item.trangThai === 'Đang thực hiện') {
+                badgeTextClass = 'text-blue-700';
+                badgeBgClass = 'bg-blue-50';
+              } else if (item.trangThai === 'Hoàn thành') {
+                badgeTextClass = 'text-emerald-700';
+                badgeBgClass = 'bg-emerald-50';
+              } else if (item.trangThai === 'Chuẩn bị') {
+                badgeTextClass = 'text-amber-700';
+                badgeBgClass = 'bg-amber-50';
+              }
+              return (
+                <tr key={item.tenDuAn} className={index !== 0 ? 'border-t border-gray-100' : ''}>
+                  <td className="flex flex-col gap-0.5 align-middle px-4 py-3">
+                    <div className="font-semibold text-gray-900">{item.tenDuAn}</div>
+                    <div className="text-xs text-gray-500">{item.linhVuc}</div>
+                  </td>
+                  <td className="px-4 py-3 text-center align-middles text-gray-900 font-medium whitespace-nowrap">
+                    {formatToTy(item.nganSach)}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1">
+                        <ProgressBar value={item.tienDo} color="#2563eb" height={2} />
+                      </div>
+                      <div className="w-10 text-right text-sm text-gray-700">{item.tienDo}%</div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-right align-middle">
+                    <span className={`inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full ${badgeTextClass} ${badgeBgClass}`}>
+                      {item.trangThai}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800">
+          Xem tất cả 10 dự án đầu tư công →
+        </div>
+      </div>
+    </div>
+  )
+
   return (
-    <div>
-      <div className="grid-3 mb-4">
-        <div className="card p-4">
-          <h4 className="text-sm font-medium text-gray-600 mb-1">Kế hoạch năm</h4>
-          <p className="text-2xl font-bold text-gray-900">427 tỷ</p>
-        </div>
-        <div className="card p-4">
-          <h4 className="text-sm font-medium text-gray-600 mb-1">Thực hiện</h4>
-          <p className="text-2xl font-bold text-blue-600">64,9 tỷ</p>
-        </div>
-        <div className="card p-4 status-warning border">
-          <h4 className="text-sm font-medium text-gray-600 mb-1">Tỷ lệ</h4>
-          <p className="text-2xl font-bold">15,2%</p>
-          <p className="text-xs">Đang tiếp tục</p>
-        </div>
-      </div>
-
-      <div className="card p-4 mb-4">
-        <h3 className="text-base font-bold text-gray-900 mb-4">Chi tiết thu ngân sách (tham khảo 2025)</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="text-left p-3">Khoản mục</th>
-                <th className="text-right p-3">Kế hoạch</th>
-                <th className="text-right p-3">Thực hiện</th>
-                <th className="text-right p-3">Tỷ lệ</th>
-                <th className="text-center p-3">Trạng thái</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b">
-                <td className="p-3">Thu DN & tổ chức</td>
-                <td className="text-right p-3">501,76 tỷ</td>
-                <td className="text-right p-3">658,36 tỷ</td>
-                <td className="text-right p-3 text-green-600 font-semibold">131,21%</td>
-                <td className="text-center p-3">
-                  <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Tốt</span>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="p-3">Thu cá nhân kinh doanh</td>
-                <td className="text-right p-3">85,39 tỷ</td>
-                <td className="text-right p-3">99,80 tỷ</td>
-                <td className="text-right p-3 text-green-600 font-semibold">116,88%</td>
-                <td className="text-center p-3">
-                  <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Tốt</span>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="p-3">Lệ phí trước bạ</td>
-                <td className="text-right p-3">200 tỷ</td>
-                <td className="text-right p-3">216,41 tỷ</td>
-                <td className="text-right p-3 text-green-600 font-semibold">113,84%</td>
-                <td className="text-center p-3">
-                  <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Tốt</span>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="p-3">Thuế TNCN</td>
-                <td className="text-right p-3">252,4 tỷ</td>
-                <td className="text-right p-3">378,53 tỷ</td>
-                <td className="text-right p-3 text-green-600 font-semibold">147,98%</td>
-                <td className="text-center p-3">
-                  <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Tốt</span>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="p-3">Phí, lệ phí khác</td>
-                <td className="text-right p-3">25,6 tỷ</td>
-                <td className="text-right p-3">22,45 tỷ</td>
-                <td className="text-right p-3 text-yellow-600 font-semibold">87,71%</td>
-                <td className="text-center p-3">
-                  <span className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">Theo dõi</span>
-                </td>
-              </tr>
-              <tr className="border-b">
-                <td className="p-3">Tiền sử dụng đất</td>
-                <td className="text-right p-3">144,5 tỷ</td>
-                <td className="text-right p-3">48,07 tỷ</td>
-                <td className="text-right p-3 text-red-600 font-semibold">33,26%</td>
-                <td className="text-center p-3">
-                  <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">Chậm</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="card p-4">
-        <h3 className="text-base font-bold text-gray-900 mb-4">Đầu tư công 2026 - 10 dự án (520 tỷ)</h3>
-        <div className="grid-2 gap-3">
-          <div className="p-3 bg-gray-50 rounded-lg">
-            <p className="font-medium text-sm">Cải tạo trụ sở Đảng ủy – UBND</p>
-            <p className="text-xs text-gray-500">100 tỷ - Hành chính công</p>
-          </div>
-          <div className="p-3 bg-gray-50 rounded-lg">
-            <p className="font-medium text-sm">Hệ thống camera + IOC</p>
-            <p className="text-xs text-gray-500">85 tỷ - Chuyển đổi số</p>
-          </div>
-          <div className="p-3 bg-gray-50 rounded-lg">
-            <p className="font-medium text-sm">Nâng cấp, chỉnh trang đô thị</p>
-            <p className="text-xs text-gray-500">80 tỷ - Đô thị</p>
-          </div>
-          <div className="p-3 bg-gray-50 rounded-lg">
-            <p className="font-medium text-sm">Nâng cấp đường, hẻm (đợt 2)</p>
-            <p className="text-xs text-gray-500">60 tỷ - Hạ tầng GT</p>
-          </div>
-        </div>
-      </div>
+    <div className="grid grid-cols-3 gap-4">
+      {renderOverview()}
+      {renderThuNganSach()}
+      {renderDauTuCong()}
     </div>
   );
 }
