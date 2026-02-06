@@ -389,7 +389,7 @@ export default function Home() {
                 opts={{ renderer: "canvas" }}
               />
             </div>
-            <div className="flex items-center justify-between">
+            {/* <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-blue-500" />
                 <span className="text-gray-700">Online</span>
@@ -402,7 +402,7 @@ export default function Home() {
                 <span className="text-gray-700">Trực tiếp</span>
               </div>
               <span className="font-semibold text-gray-900">116</span>
-            </div>
+            </div> */}
           </div>
           <div className="flex flex-col gap-2 flex-1 pt-8">
             <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-3 flex flex-col gap-2">
@@ -489,9 +489,7 @@ export default function Home() {
             <div className="flex flex-col">
               <span className="text-gray-900 text-lg font-semibold">Cải cách hành chính</span>
               <span className="text-gray-700">
-                Tỷ lệ hồ sơ đúng hạn duy trì ở mức cao {' '}
-                <span className="font-semibold text-emerald-600">99,3%</span>
-                , hồ sơ trực tuyến tăng mạnh.
+                Đạt mức <span className="font-semibold text-emerald-600">99,3%</span>, Tỷ lệ hồ sơ đúng hạn duy trì ở mức cao, hồ sơ trực tuyến tăng mạnh.
               </span>
             </div>
           </div>
@@ -514,9 +512,7 @@ export default function Home() {
             <div className="flex flex-col">
               <span className="text-gray-900 text-lg font-semibold">Xây dựng Đảng</span>
               <span className="text-gray-700">
-                Công tác phát triển Đảng viên mới đạt {' '}
-                <span className="font-semibold text-red-600">35,35%</span>
-                , đúng lộ trình đề ra.
+                Đạt <span className="font-semibold text-red-600">35,35%</span> trong công tác phát triển Đảng viên mới, đúng lộ trình đề ra.
               </span>
             </div>
           </div>

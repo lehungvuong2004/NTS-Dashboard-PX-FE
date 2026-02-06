@@ -8,7 +8,7 @@ export default function MainLayout() {
     <div className="min-h-screen flex flex-col">
       <Loading />
       <Header />
-      <div className="h-[calc(100vh-4.625rem-3.3125rem)] overflow-y-auto">
+      <div className="h-[calc(100vh-4.625rem-4rem)] overflow-y-auto">
         <main className="px-8 py-6 grow">
           <Outlet />
         </main>
