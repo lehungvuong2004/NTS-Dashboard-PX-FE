@@ -71,6 +71,10 @@ const nguonPhatTrienOption = {
       type: "pie",
       radius: ["50%", "90%"],
       center: ["50%", "50%"],
+      padAngle: 3,
+      itemStyle: {
+        borderRadius: 5
+      },
       avoidLabelOverlap: false,
       label: { show: false },
       labelLine: { show: false },

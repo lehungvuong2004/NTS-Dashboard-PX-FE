@@ -94,11 +94,11 @@ const hoSoHanhChinhDonutOption = {
   graphic: [
     {
       type: "text",
-      left: "42%",
-      top: "38%",
+      left: "37%",
+      top: "41%",
       style: {
-        text: "341",
-        fontSize: 22,
+        text: "2,716",
+        fontSize: 20,
         fontWeight: "bold",
         fill: "#111827",
         textAlign: "center",
@@ -106,10 +106,10 @@ const hoSoHanhChinhDonutOption = {
     },
     {
       type: "text",
-      left: "33%",
-      top: "48%",
+      left: "30%",
+      top: "54%",
       style: {
-        text: "Tổng số\nhồ sơ tiếp nhận",
+        text: "Hồ sơ tiếp nhận",
         fontSize: 11,
         fill: "#6b7280",
         textAlign: "center",
@@ -141,11 +141,11 @@ const phanAnhDonutOption = {
   graphic: [
     {
       type: "text",
-      left: "42%",
+      left: "41%",
       top: "41%",
       style: {
         text: "119",
-        fontSize: 22,
+        fontSize: 20,
         fontWeight: "bold",
         fill: "#111827",
         textAlign: "center",
@@ -153,8 +153,8 @@ const phanAnhDonutOption = {
     },
     {
       type: "text",
-      left: "33%",
-      top: "51%",
+      left: "31%",
+      top: "54%",
       style: {
         text: "Tổng phản ánh",
         fontSize: 11,
@@ -410,14 +410,14 @@ export default function Home() {
                 <span>Đã giải quyết</span>
                 <Icon icon="ri:police-badge-fill" width="1rem" height="1rem" className="text-emerald-600" />
               </div>
-              <div className="text-2xl font-bold text-emerald-600 leading-none">200</div>
+              <div className="text-2xl font-bold text-emerald-600 leading-none">2,586</div>
             </div>
             <div className="rounded-2xl bg-blue-50 border border-blue-100 p-3 flex flex-col gap-2">
               <div className="flex items-center justify-between text-xs font-medium text-blue-800">
                 <span>Đang giải quyết</span>
                 <Icon icon="zondicons:shield" width="1rem" height="1rem" className="text-blue-600" />
               </div>
-              <div className="text-2xl font-bold text-blue-600 leading-none">141</div>
+              <div className="text-2xl font-bold text-blue-600 leading-none">244</div>
             </div>
           </div>
         </div>
