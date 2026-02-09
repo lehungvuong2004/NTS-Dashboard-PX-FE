@@ -52,12 +52,16 @@ const NGUON_PHAT_TRIEN = [
 const NGUON_PHAT_TRIEN_TOTAL = NGUON_PHAT_TRIEN.reduce((s, i) => s + i.value, 0);
 
 const nguonPhatTrienOption = {
+  // legend: {
+  //   orient: 'vertical',
+  //   left: 'left'
+  // },
   tooltip: { trigger: "item", formatter: "{b}: {c} hồ sơ ({d}%)" },
   graphic: [
     {
       type: "text",
       left: "center",
-      top: "43%",
+      top: "47%",
       style: {
         text: String(NGUON_PHAT_TRIEN_TOTAL),
         fontSize: 24,
@@ -68,16 +72,31 @@ const nguonPhatTrienOption = {
   ],
   series: [
     {
+      name: "Nguồn phát triển Đảng viên",
       type: "pie",
-      radius: ["50%", "90%"],
-      center: ["50%", "50%"],
+      // roseType: "area",
+      radius: [50, 100],
+      center: ['50%', '50%'],
       padAngle: 3,
       itemStyle: {
-        borderRadius: 5
+        borderRadius: 6,
       },
-      avoidLabelOverlap: false,
-      label: { show: false },
-      labelLine: { show: false },
+      label: {
+        show: true,
+        formatter: "{b}\n{c} hồ sơ ({d}%)", // {b}=name, {c}=value, {d}=%
+        fontSize: 12,
+        color: "#374151",
+      },
+      labelLine: {
+        show: true,
+        length: 50,      // đoạn trong (tính từ mép pie)
+        length2: 8,      // đoạn ngoài (tới label)
+        smooth: false,   // true nếu muốn đường cong
+        lineStyle: {
+          // color: "#9ca3af",
+          width: 1.5,
+        },
+      },
       data: NGUON_PHAT_TRIEN.map((d) => ({
         value: d.value,
         name: d.name,
@@ -182,30 +201,13 @@ export default function CongTacDang() {
           <Icon icon="solar:folder-with-files-outline" width="1.25rem" height="1.25rem" className="text-blue-600" />
           <h3 className="text-base font-bold text-gray-900">Nguồn phát triển Đảng viên</h3>
         </div>
-        <div className="sm:w-44 h-44 self-center">
+        <div className="w-full h-100 self-center">
           <ReactECharts
             option={nguonPhatTrienOption}
             style={{ height: "100%", width: "100%" }}
             opts={{ renderer: "canvas" }}
           />
         </div>
-        {NGUON_PHAT_TRIEN.map((d) => {
-          const pct = Math.round((d.value / NGUON_PHAT_TRIEN_TOTAL) * 100);
-          return (
-            <>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-800">
-                  <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: d.color }} />
-                  {d.name}
-                </span>
-                <span className="text-gray-500 whitespace-nowrap">{d.value} hồ sơ ({pct}%)</span>
-              </div>
-              <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
-                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, backgroundColor: d.color }} />
-              </div>
-            </>
-          );
-        })}
       </div>
       <div className="col-span-8 card p-4">
         <div className="flex items-center gap-2 mb-4">

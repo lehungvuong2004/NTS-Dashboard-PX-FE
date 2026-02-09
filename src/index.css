@@ -127,12 +127,12 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 14px;
 }
 
 @media (max-width: 1536px) {
   html {
-    font-size: 14px;
+    font-size: 12px;
   }
 }
 
@@ -174,17 +174,17 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-
-/*xóa..............................*/
-.gradient-header {
-  background: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(220 80% 40%) 100%);
-}
-
 .card {
   background: white;
   border-radius: 0.75rem;
   border: 1px solid hsl(220 13% 91%);
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+
+/*xóa..............................*/
+.gradient-header {
+  background: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(220 80% 40%) 100%);
 }
 
 .tab-active {

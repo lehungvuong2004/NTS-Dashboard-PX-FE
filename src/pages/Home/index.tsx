@@ -5,189 +5,8 @@ import ProgressBar from "../../components/ProgressBar";
 import color from "tailwindcss/colors";
 import { useHome } from "./useHome";
 
-const congAnOption = {
-  grid: { left: 32, right: 8, top: 24, bottom: 40 },
-  tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-  xAxis: {
-    type: "category",
-    data: [
-      "An ninh\nchính trị",
-      "Đấu tranh\nphòng",
-      "Tội phạm\nKT&MT",
-      "Tội phạm\nma tuý",
-      "Tình hình\ncháy nổ",
-      "Tình hình\nTTATGT",
-    ],
-    axisTick: { alignWithLabel: true },
-    axisLine: { lineStyle: { color: "#e5e7eb" } },
-    axisLabel: {
-      color: "#4b5563",
-      fontSize: 11,
-      interval: 0,
-      lineHeight: 14,
-    },
-  },
-  yAxis: {
-    type: "value",
-    min: 0,
-    max: 10,
-    splitNumber: 5,
-    axisLine: { show: false },
-    axisTick: { show: false },
-    axisLabel: { color: "#9ca3af", fontSize: 11 },
-    splitLine: { lineStyle: { color: "#e5e7eb" } },
-  },
-  series: [
-    {
-      type: "bar",
-      data: [2, 3, 2, 5, 1, 7],
-      barWidth: 28,
-      itemStyle: {
-        color: "#14b8a6",
-        borderRadius: [10, 10, 0, 0],
-      },
-    },
-  ],
-};
-
-const hoSoHanhChinhDonutOption = {
-  tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
-  graphic: [
-    {
-      type: "text",
-      left: "37%",
-      top: "41%",
-      style: {
-        text: "2,716",
-        fontSize: 20,
-        fontWeight: "bold",
-        fill: "#111827",
-        textAlign: "center",
-      },
-    },
-    {
-      type: "text",
-      left: "30%",
-      top: "54%",
-      style: {
-        text: "Hồ sơ tiếp nhận",
-        fontSize: 11,
-        fill: "#6b7280",
-        textAlign: "center",
-      },
-    },
-  ],
-  series: [
-    {
-      type: "pie",
-      radius: ["50%", "90%"],
-      center: ["50%", "50%"],
-      padAngle: 3,
-      itemStyle: {
-        borderRadius: 10
-      },
-      avoidLabelOverlap: false,
-      label: { show: false },
-      labelLine: { show: false },
-      data: [
-        { value: 225, name: "Online", itemStyle: { color: "#2563eb" } },
-        { value: 116, name: "Trực tiếp", itemStyle: { color: "#10b981" } },
-      ],
-    },
-  ],
-};
-
-const phanAnhDonutOption = {
-  tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
-  graphic: [
-    {
-      type: "text",
-      left: "41%",
-      top: "41%",
-      style: {
-        text: "119",
-        fontSize: 20,
-        fontWeight: "bold",
-        fill: "#111827",
-        textAlign: "center",
-      },
-    },
-    {
-      type: "text",
-      left: "31%",
-      top: "54%",
-      style: {
-        text: "Tổng phản ánh",
-        fontSize: 11,
-        fill: "#6b7280",
-        textAlign: "center",
-      },
-    },
-  ],
-  series: [
-    {
-      type: "pie",
-      radius: ["50%", "90%"],
-      center: ["50%", "50%"],
-      padAngle: 3,
-      itemStyle: {
-        borderRadius: 10
-      },
-      avoidLabelOverlap: false,
-      label: { show: false },
-      labelLine: { show: false },
-      data: [
-        { value: 111, name: "Đã xử lý", itemStyle: { color: "#14b8a6" } },
-        { value: 8, name: "Đang xử lý", itemStyle: { color: "#a7f3d0" } },
-      ],
-    },
-  ],
-};
-
-const phanAnhTreHanOption = {
-  grid: { left: 0, right: 0, top: 0, bottom: 0 },
-  tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-  xAxis: {
-    type: "value",
-    min: 0,
-    max: 5,
-    splitNumber: 5,
-    axisLine: { show: false },
-    axisTick: { show: false },
-    axisLabel: { color: "#9ca3af", fontSize: 11 },
-    splitLine: { lineStyle: { color: "#e5e7eb" } },
-  },
-  yAxis: {
-    type: "category",
-    data: [
-      "VP. HĐND và UBND",
-      "Phòng kinh tế",
-      "Phòng Văn hoá - Xã hội",
-      "TT Phục vụ Hành chính công",
-    ],
-    axisLine: { show: false },
-    axisTick: { show: false },
-    axisLabel: {
-      color: "#4b5563",
-      fontSize: 11,
-      lineHeight: 14,
-    },
-  },
-  series: [
-    {
-      type: "bar",
-      data: [1, 3, 5, 1],
-      barWidth: 20,
-      itemStyle: {
-        color: "#2563eb",
-        borderRadius: 6,
-      },
-    },
-  ],
-};
-
 export default function Home() {
-  const { kinhTeXaHoiOption } = useHome();
+  const { kinhTeXaHoiOption, congAnOption, hoSoHanhChinhOption, phanAnhOption, phanAnhTreHanOption } = useHome();
 
   const [date, setDate] = useState<string>('--');
   const [year, setYear] = useState<string>('--');
@@ -287,13 +106,13 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-2 gap-4 items-center">
           <div className="h-58">
-            <ReactECharts
-              option={kinhTeXaHoiOption}
+            {kinhTeXaHoiOption != null && <ReactECharts
+              option={kinhTeXaHoiOption ?? { series: [] }}
               style={{ height: "100%", width: "100%" }}
               opts={{ renderer: "canvas" }}
-            />
+            />}
           </div>
-          <div className="flex flex-col gap-2 text-sm">
+          <div className="flex flex-col gap-2">
             <div className="flex justify-between gap-2">
               <span className="text-gray-800">
                 <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#22d3ee' }} />
@@ -331,11 +150,11 @@ export default function Home() {
           <span className="text-2xl font-bold text-gray-900">Công an - Quốc phòng an ninh</span>
         </div>
         <div className="h-77">
-          <ReactECharts
+          {congAnOption != null && <ReactECharts
             option={congAnOption}
             style={{ height: "100%", width: "100%" }}
             opts={{ renderer: "canvas" }}
-          />
+          />}
         </div>
       </div>
       <div className="col-span-1 card p-4">
@@ -346,11 +165,11 @@ export default function Home() {
         <div className="flex gap-4">
           <div className="flex flex-col gap-2">
             <div className="h-55 w-55">
-              <ReactECharts
-                option={hoSoHanhChinhDonutOption}
+              {hoSoHanhChinhOption != null && <ReactECharts
+                option={hoSoHanhChinhOption}
                 style={{ height: "100%", width: "100%" }}
                 opts={{ renderer: "canvas" }}
-              />
+              />}
             </div>
             {/* <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -390,14 +209,14 @@ export default function Home() {
           <Icon className="text-blue-600" icon="line-md:chat-filled" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Phản ánh kiến nghị</span>
         </div>
-        <div className="flex">
-          <div className="flex flex-col gap-2">
+        <div className="flex gap-16">
+          <div className="flex flex-col gap-2 pl-4">
             <div className="h-55 w-55">
-              <ReactECharts
-                option={phanAnhDonutOption}
-                style={{ height: "100%", width: "100%" }}
-                opts={{ renderer: "canvas" }}
-              />
+              {phanAnhOption != null && <ReactECharts
+                option={phanAnhOption}
+                  style={{ height: "100%", width: "100%" }}
+                  opts={{ renderer: "canvas" }}
+                />}
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -414,13 +233,13 @@ export default function Home() {
               <span className="font-semibold text-gray-900">8</span>
             </div>
           </div>
-          <div className="flex-1 flex flex-col align-center gap-2">
+          <div className="flex-1 flex flex-col align-center gap-2 pr-4">
             <div className="h-59">
-              <ReactECharts
+              {phanAnhTreHanOption != null && <ReactECharts
                 option={phanAnhTreHanOption}
-                style={{ height: "100%", width: "100%" }}
-                opts={{ renderer: "canvas" }}
-              />
+                  style={{ height: "100%", width: "100%" }}
+                  opts={{ renderer: "canvas" }}
+                />}
             </div>
             <div className="mt-2 text-center text-sm font-semibold text-gray-700">Phản ánh đang xử lý trễ hạn</div>
           </div>

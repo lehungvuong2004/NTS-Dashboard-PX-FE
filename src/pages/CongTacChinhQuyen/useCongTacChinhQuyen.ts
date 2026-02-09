@@ -60,7 +60,8 @@ export const useCongTacChinhQuyen = () => {
 }
 
 const getPhanLoaiPhanAnhOption = (data: any) => {
-  const tongPhanLoai = data.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
+  const list = Array.isArray(data) ? data : [];
+  const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
   return {
     tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
     graphic: [
@@ -87,7 +88,7 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
         avoidLabelOverlap: false,
         label: { show: false },
         labelLine: { show: false },
-        data: data.map((item: any, index: number) => ({
+        data: list.map((item: any, index: number) => ({
           value: item.soLuong,
           name: item.loai,
           itemStyle: { color: phanLoaiColors[index % phanLoaiColors.length] },

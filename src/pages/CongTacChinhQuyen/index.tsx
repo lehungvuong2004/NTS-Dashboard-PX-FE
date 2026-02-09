@@ -31,16 +31,16 @@ export default function CongTacChinhQuyen() {
     </div>
     <div className="grid grid-cols-2 gap-4 items-center">
       <div className="h-52">
-        {phanAnhKienNghiData?.phanLoaiPhanAnhOption && (
+        {phanAnhKienNghiData?.phanLoaiPhanAnhOption != null && (
           <ReactECharts
-            option={phanAnhKienNghiData?.phanLoaiPhanAnhOption}
+            option={phanAnhKienNghiData.phanLoaiPhanAnhOption ?? { series: [] }}
             style={{ height: "100%", width: "100%" }}
             opts={{ renderer: "canvas" }}
           />
         )}
       </div>
       <div className="space-y-2 text-sm">
-        {phanAnhKienNghiData?.phanLoaiPhanAnhList.map((item: any) => (
+        {(phanAnhKienNghiData?.phanLoaiPhanAnhList ?? []).map((item: any) => (
           <div key={item.loai} className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />

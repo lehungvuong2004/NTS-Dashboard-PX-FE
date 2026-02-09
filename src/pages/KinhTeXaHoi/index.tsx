@@ -49,7 +49,7 @@ export default function KinhTeXaHoi() {
       </div>
       <div className="grid grid-cols-5 gap-4">
         <div className="col-span-3 min-h-[280px]">
-          {thuNganSachOption && <ReactECharts option={thuNganSachOption} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}
+          {thuNganSachOption != null && <ReactECharts option={thuNganSachOption ?? { series: [] }} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}
         </div>
         <div className="col-span-2 flex flex-col">
           {chiTietThuList.map((item: any, index: number) => {

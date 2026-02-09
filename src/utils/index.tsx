@@ -22,3 +22,7 @@ export function formatToTy(value: number | string): string | null | undefined {
 
   return `${formatted} tỷ`;
 }
+
+export const getRootFontSizePx = () => parseFloat(
+  getComputedStyle(document.documentElement).fontSize
+);

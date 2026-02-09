@@ -5,10 +5,10 @@ import Loading from "../../components/Loading";
 
 export default function MainLayout() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-hidden">
       <Loading />
       <Header />
-      <div className="h-[calc(100vh-4.625rem-4rem)] overflow-y-auto">
+      <div className="h-[calc(100vh-4.625rem-4rem-1px)] overflow-y-auto">
         <main className="px-8 py-6 grow">
           <Outlet />
         </main>

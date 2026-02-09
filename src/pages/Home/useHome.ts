@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
+import { getRootFontSizePx } from "../../utils";
 
 export const useHome = () => {
   const [kinhTeXaHoiOption, setKinhTeXaHoiOption] = useState<any>(null);
+  const [congAnOption, setCongAnOption] = useState<any>(null);
+  const [hoSoHanhChinhOption, setHoSoHanhChinhOption] = useState<any>(null);
+  const [phanAnhOption, setPhanAnhOption] = useState<any>(null);
+  const [phanAnhTreHanOption, setPhanAnhTreHanOption] = useState<any>(null);
 
   useEffect(() => {
     // lấy dữ liệu kinh tế - xã hội
@@ -27,14 +32,67 @@ export const useHome = () => {
         color: "#7c3aed",
       },
     ]));
+
+    // lấy dữ liệu công an
+    setCongAnOption(getCongAnOption([
+      {
+        value: 2,
+        name: "An ninh\nchính trị",
+      },
+      {
+        value: 3,
+        name: "Đấu tranh\nphòng",
+      },
+      {
+        value: 2,
+        name: "Tội phạm\nKT&MT",
+      },
+      {
+        value: 5,
+        name: "Tội phạm\nma tuý",
+      },
+      {
+        value: 1,
+        name: "Tình hình\ncháy nổ",
+      },
+      {
+        value: 7,
+        name: "Tình hình\nTTATGT",
+      },
+    ]));
+
+    // lấy dữ liệu hồ sơ hành chính
+    setHoSoHanhChinhOption(getHoSoHanhChinhOption([
+      { value: 225, name: "Online", color: "#2563eb" },
+      { value: 116, name: "Trực tiếp", color: "#10b981" },
+    ]));
+
+    // lấy dữ liệu phản ánh
+    setPhanAnhOption(getPhanAnhOption([
+      { value: 111, name: "Đã xử lý", color: "#14b8a6" },
+      { value: 8, name: "Đang xử lý", color: "#a7f3d0" },
+    ]));
+
+    // lấy dữ liệu phản ánh tế hành
+    setPhanAnhTreHanOption(getPhanAnhTreHanOption([
+      { value: 1, name: "VP. HĐND và UBND" },
+      { value: 3, name: "Phòng kinh tế" },
+      { value: 5, name: "Phòng Văn hoá - Xã hội" },
+      { value: 1, name: "TT Phục vụ Hành chính công" },
+    ]));
   }, []);
 
   return {
     kinhTeXaHoiOption,
+    congAnOption,
+    hoSoHanhChinhOption,
+    phanAnhOption,
+    phanAnhTreHanOption,
   }
 }
 
 const getKinhTeXaHoiOption = (value: any[]) => {
+  const rem = getRootFontSizePx();
   const data = value.map((item) => ({
     value: item.value,
     name: item.name,
@@ -52,10 +110,187 @@ const getKinhTeXaHoiOption = (value: any[]) => {
         labelLine: { show: false },
         padAngle: 3,
         itemStyle: {
-          borderRadius: 10
+          borderRadius: .5 * rem
         },
         data,
       },
     ],
   }
+}
+
+const getCongAnOption = (data: { value: number, name: string }[]) => {
+  const rem = getRootFontSizePx();
+  return {
+    grid: { left: 0, right: 0, top: 0, bottom: 0 },
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    xAxis: {
+      type: "category",
+      data: data.map((item) => item.name),
+      axisTick: { alignWithLabel: true },
+      axisLine: { lineStyle: { color: "#e5e7eb" } },
+      axisLabel: {
+        color: "#4b5563",
+        fontSize: rem,
+        interval: 0,
+        lineHeight: 1.2 * rem,
+      },
+    },
+    yAxis: {
+      type: "value",
+      min: 0,
+      max: 10,
+      splitNumber: 5,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: "#9ca3af", fontSize: rem },
+      splitLine: { lineStyle: { color: "#e5e7eb" } },
+    },
+    series: [
+      {
+        type: "bar",
+        data: data.map((item) => item.value),
+        barWidth: 2.5 * rem,
+        itemStyle: {
+          color: "#14b8a6",
+          borderRadius: [.5 * rem, .5 * rem, 0, 0],
+        },
+      },
+    ],
+  };
+}
+
+const getHoSoHanhChinhOption = (data: { value: number, name: string, color: string }[]) => {
+  const rem = getRootFontSizePx();
+  const mapingData = data.map((item) => ({
+    value: item.value,
+    name: item.name,
+    itemStyle: { color: item.color },
+  }));
+  return {
+    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+    graphic: [
+      {
+        type: "text",
+        left: "center",
+        top: "40%",
+        style: {
+          text: String(mapingData.reduce((acc, item) => acc + item.value, 0)),
+          fontSize: 1.5 * rem,
+          fontWeight: "bold",
+        },
+      },
+      {
+        type: "text",
+        left: "center",
+        top: "54%",
+        style: {
+          text: "Hồ sơ tiếp nhận",
+          fontSize: .8 * rem,
+        },
+      },
+    ],
+    series: [
+      {
+        type: "pie",
+        radius: ["50%", "90%"],
+        center: ["50%", "50%"],
+        // padAngle: 3,
+        // itemStyle: {
+        //   borderRadius: 10
+        // },
+        avoidLabelOverlap: false,
+        label: { show: false },
+        labelLine: { show: false },
+        data: mapingData,
+      },
+    ],
+  };
+}
+
+const getPhanAnhOption = (data: { value: number, name: string, color: string }[]) => {
+  const rem = getRootFontSizePx();
+  const mapingData = data.map((item) => ({
+    value: item.value,
+    name: item.name,
+    itemStyle: { color: item.color },
+  }));
+  return {
+    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+    graphic: [
+      {
+        type: "text",
+        left: "center",
+        top: "41%",
+        style: {
+          text: String(mapingData.reduce((acc, item) => acc + item.value, 0)),
+          fontSize: 1.5 * rem,
+          fontWeight: "bold",
+        },
+      },
+      {
+        type: "text",
+        left: "center",
+        top: "54%",
+        style: {
+          text: "Tổng phản ánh",
+          fontSize: .8 * rem,
+        },
+      },
+    ],
+    series: [
+      {
+        type: "pie",
+        radius: ["50%", "90%"],
+        center: ["50%", "50%"],
+        // padAngle: 3,
+        // itemStyle: {
+        //   borderRadius: 10
+        // },
+        avoidLabelOverlap: false,
+        label: { show: false },
+        labelLine: { show: false },
+        data: mapingData,
+      },
+    ],
+  };
+}
+
+const getPhanAnhTreHanOption = (data: { value: number, name: string }[]) => {
+  const rem = getRootFontSizePx();
+  return {
+    grid: { left: 0, right: 0, top: 0, bottom: 0 },
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    xAxis: {
+      type: "value",
+      min: 0,
+      max: 5,
+      splitNumber: 5,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: "#9ca3af", fontSize: rem },
+      splitLine: { lineStyle: { color: "#e5e7eb" } },
+    },
+    yAxis: {
+      type: "category",
+      data: data.map((item) => item.name),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: "#4b5563",
+        fontSize: rem,
+        lineHeight: 1.2 * rem,
+      },
+    },
+    series: [
+      {
+        type: "bar",
+        data: data.map((item) => item.value),
+        barWidth: 2 * rem,
+        itemStyle: {
+          color: "#2563eb",
+          borderRadius: .5 * rem,
+        },
+      },
+    ],
+  };
 }
