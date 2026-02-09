@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
-import { waitFor } from "../../utils";
+import { getRootFontSizePx, waitFor } from "../../utils";
+import { useLoading } from "../../features/generral/generralHooks";
 
 export const useCongTacChinhQuyen = () => {
+  const { showLoading, hideLoading } = useLoading();
+
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [anNinhTratTuData, setAnNinhTratTuData] = useState<any>(null);
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
 
   useEffect(() => { (async () => {
+    showLoading();
     await waitFor(2000);
 
     // phan anh kien nghi mock
@@ -50,6 +54,7 @@ export const useCongTacChinhQuyen = () => {
       tongSoNopTrucTiep: cchcChuyenDoiSoMock.tongSoNopTrucTiep,
       chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
     });
+    hideLoading();
   })() }, []);
 
   return {
@@ -60,6 +65,7 @@ export const useCongTacChinhQuyen = () => {
 }
 
 const getPhanLoaiPhanAnhOption = (data: any) => {
+  const rem = getRootFontSizePx();
   const list = Array.isArray(data) ? data : [];
   const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
   return {
@@ -71,7 +77,7 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
         top: "44%",
         style: {
           text: String(tongPhanLoai),
-          fontSize: 22,
+          fontSize: 2 * rem,
           fontWeight: "bold",
           fill: "#111827",
           textAlign: "center",
@@ -84,7 +90,7 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
         radius: ["50%", "90%"],
         center: ["50%", "50%"],
         padAngle: 3,
-        itemStyle: {  borderRadius: 10 },
+        itemStyle: {  borderRadius: .5 * rem },
         avoidLabelOverlap: false,
         label: { show: false },
         labelLine: { show: false },

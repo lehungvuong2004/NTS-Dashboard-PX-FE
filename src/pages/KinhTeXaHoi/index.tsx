@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useKinhTeXaHoi } from "./useKinhTeXaHoi";
 import { formatToTy } from "../../utils"
-import ProgressBar from "../../components/ProgressBar";
+import ProgressBarPercent from "../../components/ProgressBarPercent";
 
 export default function KinhTeXaHoi() {
   const {
@@ -128,7 +128,7 @@ export default function KinhTeXaHoi() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="flex-1">
-                        <ProgressBar value={item.tienDo} color="#2563eb" height={2} />
+                        <ProgressBarPercent value={item.tienDo} color="#2563eb" height={2} />
                       </div>
                       <div className="w-10 text-right text-sm text-gray-700">{item.tienDo}%</div>
                     </div>

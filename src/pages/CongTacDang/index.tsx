@@ -1,52 +1,14 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-
-const coCauTuoiDangOption = {
-  grid: { left: "0%", right: "0%", top: "0%", bottom: "0%", containLabel: true },
-  xAxis: {
-    type: "value",
-    max: 350,
-    show: false,
-    splitLine: { show: false },
-  },
-  yAxis: {
-    type: "category",
-    data: ["Dưới 5 năm", "5-10 năm", "10-20 năm", "20-30 năm", "Trên 30 năm"],
-    axisLine: { show: false },
-    axisTick: { show: false },
-    axisLabel: { color: "#1f2937", fontSize: 12 },
-    inverse: true,
-  },
-  series: [
-    {
-      type: "bar",
-      data: [
-        { value: 150, itemStyle: { color: "#3b82f6" } },
-        { value: 280, itemStyle: { color: "#8b5cf6" } },
-        { value: 320, itemStyle: { color: "#9333ea" } },
-        { value: 180, itemStyle: { color: "#a855f7" } },
-        { value: 97, itemStyle: { color: "#c084fc" } },
-      ],
-      barWidth: "40%",
-      barGap: "30%",
-      barBorderRadius: [0, 10, 10, 0],
-      label: {
-        show: true,
-        position: "insideRight",
-        color: "#fff",
-        fontSize: 12,
-        fontWeight: "bold",
-        formatter: "{c}",
-      },
-    },
-  ],
-};
+import { useCongTacDang } from "./useCongTacDang";
+import ProgressBarNumber from "../../components/ProgressBarNumber";
+import { useEffect } from "react";
 
 const NGUON_PHAT_TRIEN = [
   { name: "Cảm tình Đảng", value: 200, color: "#3498DB" },
   { name: "Học lớp nhận thức", value: 150, color: "#A7D9F7" },
-  { name: "Đề nghị kết nạp", value: 60, color: "#D0EEF9" },
-  { name: "Kết nạp", value: 14, color: "#7FE8B1" },
+  { name: "Đề nghị kết nạp", value: 60, color: "#7FE8B1" },
+  { name: "Kết nạp", value: 14, color: "#D0EEF9" },
   { name: "Công nhận chính thức", value: 30, color: "#50B788" },
 ];
 const NGUON_PHAT_TRIEN_TOTAL = NGUON_PHAT_TRIEN.reduce((s, i) => s + i.value, 0);
@@ -107,6 +69,12 @@ const nguonPhatTrienOption = {
 };
 
 export default function CongTacDang() {
+  const { congTacDangData, maxCongTacDangValue, congTacDangPieOption } = useCongTacDang();
+
+  useEffect(() => {
+    console.log(maxCongTacDangValue);
+  }, [maxCongTacDangValue]);
+
   return (
     <div className="grid grid-cols-12 gap-4">
       <div className="col-span-3 card p-4 flex justify-between items-center">
@@ -214,11 +182,25 @@ export default function CongTacDang() {
           <Icon icon="solar:calendar-outline" width="1.5rem" height="1.5rem" className="text-blue-600" />
           <div className="text-base font-bold text-gray-900">Cơ cấu tuổi Đảng</div>
         </div>
-        <ReactECharts
-          option={coCauTuoiDangOption}
-          style={{ height: "260px" }}
-          opts={{ renderer: "canvas" }}
-        />
+        <div className="flex items-center justify-center">
+          <div className="w-100 h-60 self-center">
+            {congTacDangPieOption !== null && <ReactECharts
+              option={congTacDangPieOption}
+              style={{ height: "100%", width: "100%" }}
+              opts={{ renderer: "canvas" }}
+            />}
+          </div>
+          <div className="grid grid-cols-12 flex-1 items-center gap-4">
+            {
+              congTacDangData !== null && congTacDangData.map((item: any, index: number) => <>
+                <div key={index + '_name'} className="col-span-2">{item.name}</div>
+                <div key={index + '_value'} className="col-span-10">
+                  <ProgressBarNumber value={item.value} max={maxCongTacDangValue ?? 0} height={8} color={item.color} valueColor='#FFFFFF' />
+                </div>
+              </>)
+            }
+          </div>
+        </div>
       </div>
       <div className="col-span-4 card p-4 flex flex-col justify-center items-center gap-2">
         <Icon icon="stash:user-group-light" width="5rem" height="5rem" />

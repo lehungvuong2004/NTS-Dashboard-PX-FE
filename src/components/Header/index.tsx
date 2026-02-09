@@ -1,13 +1,10 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { useLoading } from "../../features/generral/generralHooks";
 
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
-
-  const { showLoading, hideLoading } = useLoading();
   const [activeTab, setActiveTab] = useState<TabID>();
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
@@ -27,11 +24,6 @@ export default function Header() {
     //   "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
     //   "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
     // ]);
-
-    showLoading();
-    setTimeout(() => {
-      hideLoading();
-    }, 2000);
   }, []);
 
   const selectTab = (tabId: TabID) => {

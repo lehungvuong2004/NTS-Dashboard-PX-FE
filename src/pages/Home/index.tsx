@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ReactECharts from "echarts-for-react";
 import { Icon } from '@iconify/react';
-import ProgressBar from "../../components/ProgressBar";
+import ProgressBarPercent from "../../components/ProgressBarPercent";
 import color from "tailwindcss/colors";
 import { useHome } from "./useHome";
 
@@ -62,7 +62,7 @@ export default function Home() {
               <span className="text-xs font-normal text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-200">35,35%</span>
             </span>
           </div>
-          <ProgressBar value={35.35} color={color.blue[600]} height={4} />
+          <ProgressBarPercent value={35.35} color={color.blue[600]} height={4} />
         </div>
         <div className="grid grid-cols-2 gap-3 mb-3">
           <div className="bg-green-100 rounded-xl p-3 text-green-700 relative border-l-4 border-green-700">
