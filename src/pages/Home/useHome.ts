@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
+import { useLoading } from "../../features/generral/generralHooks";
 
 export const useHome = () => {
+  const { showLoading, hideLoading } = useLoading();
   const [kinhTeXaHoiOption, setKinhTeXaHoiOption] = useState<any>(null);
   const [congAnOption, setCongAnOption] = useState<any>(null);
   const [hoSoHanhChinhOption, setHoSoHanhChinhOption] = useState<any>(null);
@@ -9,6 +11,9 @@ export const useHome = () => {
   const [phanAnhTreHanOption, setPhanAnhTreHanOption] = useState<any>(null);
 
   useEffect(() => {
+    showLoading();
+    setTimeout(() => hideLoading(), 2000)
+    
     // lấy dữ liệu kinh tế - xã hội
     setKinhTeXaHoiOption(getKinhTeXaHoiOption([
       {

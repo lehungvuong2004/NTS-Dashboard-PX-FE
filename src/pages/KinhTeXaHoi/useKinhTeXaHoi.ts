@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { waitFor } from "../../utils";
+import { useLoading } from "../../features/generral/generralHooks";
 
 export const useKinhTeXaHoi = () => {
+  const { showLoading, hideLoading } = useLoading();
   const [overviewData, setOverviewData] = useState<any>(null);
   const [chiTietThuList, setChiTietThuList] = useState<any>([]);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
@@ -9,7 +11,9 @@ export const useKinhTeXaHoi = () => {
   const [dauTuCongList, setDauTuCongList] = useState<any>([]);
 
   useEffect(() => { (async () => {
+    showLoading();
     await waitFor(2000);
+    hideLoading();
     
     // overview data
     setOverviewData({

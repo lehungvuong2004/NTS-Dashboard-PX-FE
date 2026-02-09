@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
+import { useLoading } from "../../features/generral/generralHooks";
 
 export const useCongTacDang = () => {
+  const { showLoading, hideLoading } = useLoading();
   const [congTacDangData, setCongTacDangData] = useState<any>(null);
   const [congTacDangPieOption, setCongTacDangPieOption] = useState<any>(null);
   const maxCongTacDangValueRef = useRef<number>(0);
 
   useEffect(() => {
+    showLoading();
+    setTimeout(() => hideLoading(), 2000)
     maxCongTacDangValueRef.current = congTacDangMockData.reduce((max: number, cur: any) => cur.value > max ? cur.value : max, 0);
     setCongTacDangData(congTacDangMockData.map((item: any) => ({ ...item, valuePercent: item.value / maxCongTacDangValueRef.current })));
     setCongTacDangPieOption(getCongTacDangPieOption(congTacDangMockData));
