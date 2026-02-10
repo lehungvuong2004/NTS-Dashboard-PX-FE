@@ -2,16 +2,28 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 
+type TabID = 'tongquan' | 'congtacdang' | 'kinhtexahoi' | 'congtacchinhquyen';
+const tabs: { id: TabID; label: string; path: string }[] = [
+  { id: 'tongquan', label: 'Tổng quan', path: '' },
+  { id: 'congtacdang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
+  { id: 'kinhtexahoi', label: 'Kinh tế - Xã hội', path: '/kinh-te-xa-hoi' },
+  { id: 'congtacchinhquyen', label: 'Công tác chính quyền', path: '/cong-tac-chinh-quyen' },
+];
+
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState<TabID>();
+  const [isLogin, setIsLogin] = useState<boolean>(false);
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
     // init active tab
     const currentPath = tabs.find((tab) => tab.path === location.pathname);
     setActiveTab(currentPath?.id || 'tongquan');
+
+    const token = localStorage.getItem('token');
+    setIsLogin(!!token);
 
     // // lấy ticker data
     // setTickerData([
@@ -31,14 +43,14 @@ export default function Header() {
     navigate(tabs.find((tab) => tab.id === tabId)?.path || '');
   };
 
-  type TabID = 'tongquan' | 'congtacdang' | 'kinhtexahoi' | 'congtacchinhquyen';
-  const tabs: { id: TabID; label: string; path: string }[] = [
-    { id: 'tongquan', label: 'Tổng quan', path: '' },
-    { id: 'congtacdang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
-    { id: 'kinhtexahoi', label: 'Kinh tế - Xã hội', path: '/kinh-te-xa-hoi' },
-    { id: 'congtacchinhquyen', label: 'Công tác chính quyền', path: '/cong-tac-chinh-quyen' },
-  ];
-
+  const handlePressLogin = () => {
+    if (isLogin) {
+      localStorage.clear();
+      setIsLogin(false);
+    } else {
+      navigate('/login');
+    }
+  }
 
   return (
     <header className="flex justify-between items-center gap-4 bg-blue-900 px-8">
@@ -62,8 +74,8 @@ export default function Header() {
           </button>
         ))}
       </div>
-      <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer">
-        <Icon className="text-white" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
+      <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer" onClick={handlePressLogin}>
+        <Icon className="text-white" icon={isLogin ? 'material-symbols:logout' : 'material-symbols:login'} width="1.5rem" height="1.5rem" />
       </div>
 
       {/* <div className="overflow-hidden bg-amber-50 py-1">

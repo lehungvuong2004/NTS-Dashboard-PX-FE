@@ -1,8 +1,8 @@
+import React from "react";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useCongTacDang } from "./useCongTacDang";
 import ProgressBarNumber from "../../components/ProgressBarNumber";
-import { useEffect } from "react";
 
 const NGUON_PHAT_TRIEN = [
   { name: "Cảm tình Đảng", value: 200, color: "#3498DB" },
@@ -70,10 +70,6 @@ const nguonPhatTrienOption = {
 
 export default function CongTacDang() {
   const { congTacDangData, maxCongTacDangValue, congTacDangPieOption } = useCongTacDang();
-
-  useEffect(() => {
-    console.log(maxCongTacDangValue);
-  }, [maxCongTacDangValue]);
 
   return (
     <div className="grid grid-cols-12 gap-4">
@@ -192,12 +188,12 @@ export default function CongTacDang() {
           </div>
           <div className="grid grid-cols-12 flex-1 items-center gap-4">
             {
-              congTacDangData !== null && congTacDangData.map((item: any, index: number) => <>
+              congTacDangData !== null && congTacDangData.map((item: any, index: number) => <React.Fragment key={index}>
                 <div key={index + '_name'} className="col-span-2">{item.name}</div>
                 <div key={index + '_value'} className="col-span-10">
                   <ProgressBarNumber value={item.value} max={maxCongTacDangValue ?? 0} height={8} color={item.color} valueColor='#FFFFFF' />
                 </div>
-              </>)
+              </React.Fragment>)
             }
           </div>
         </div>

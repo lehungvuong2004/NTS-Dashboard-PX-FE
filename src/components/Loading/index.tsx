@@ -1,6 +1,10 @@
 import { useLoading } from "../../features/generral/generralHooks";
 import { Icon } from '@iconify/react';
 
+/**
+ * - ⚠️ JUST ALLOW TO USE FOR LAYOUT
+ * - ‼️ DO NOT USE FOR NORMAL COMPONENT
+ */ 
 export default function Loading() {
   const { isLoading } = useLoading();
   return isLoading && <div className=" fixed inset-0 z-1000 flex items-center justify-center bg-black/5 backdrop-brightness-50">

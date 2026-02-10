@@ -81,7 +81,7 @@ const createThuNganSachOption = (data: any) => {
       splitLine: { lineStyle: { color: "#e5e7eb" } },
     },
     series: [
-      { name: "Kế hoạch", type: "bar", barWidth: 24, data: yAxisDataKeHoach, itemStyle: { color: "#D1D5DB", borderRadius: [4, 4, 0, 0] } },
+      { name: "Kế hoạch", type: "bar", barWidth: 24, data: yAxisDataKeHoach, itemStyle: { color: "#c3e1f8", borderRadius: [4, 4, 0, 0] } },
       { name: "Thực hiện", type: "bar", barWidth: 24, data: yAxisDataThucHien, itemStyle: { color: "#415DC3", borderRadius: [4, 4, 0, 0] } },
     ],
   }
