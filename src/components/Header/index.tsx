@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
+import { useConfirmDialog } from "../../features/generral/generralHooks";
+import { useAuth } from "../../features/auth/authHook";
 
 type TabID = 'tongquan' | 'congtacdang' | 'kinhtexahoi' | 'congtacchinhquyen';
 const tabs: { id: TabID; label: string; path: string }[] = [
@@ -13,8 +15,9 @@ const tabs: { id: TabID; label: string; path: string }[] = [
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { showConfirm } = useConfirmDialog();
+  const { isAuthenticated, logout, hydrate } = useAuth();
   const [activeTab, setActiveTab] = useState<TabID>();
-  const [isLogin, setIsLogin] = useState<boolean>(false);
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
@@ -22,8 +25,8 @@ export default function Header() {
     const currentPath = tabs.find((tab) => tab.path === location.pathname);
     setActiveTab(currentPath?.id || 'tongquan');
 
-    const token = localStorage.getItem('token');
-    setIsLogin(!!token);
+    // đồng bộ lại auth từ localStorage nếu có
+    hydrate();
 
     // // lấy ticker data
     // setTickerData([
@@ -44,9 +47,14 @@ export default function Header() {
   };
 
   const handlePressLogin = () => {
-    if (isLogin) {
-      localStorage.clear();
-      setIsLogin(false);
+    if (isAuthenticated) {
+      showConfirm({
+        title: 'Đăng xuất',
+        description: 'Bạn có chắc?',
+        onConfirm: () => {
+          logout();
+        },
+      });
     } else {
       navigate('/login');
     }
@@ -75,7 +83,7 @@ export default function Header() {
         ))}
       </div>
       <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer" onClick={handlePressLogin}>
-        <Icon className="text-white" icon={isLogin ? 'material-symbols:logout' : 'material-symbols:login'} width="1.5rem" height="1.5rem" />
+        <Icon className="text-white" icon={isAuthenticated ? 'material-symbols:logout' : 'material-symbols:login'} width="1.5rem" height="1.5rem" />
       </div>
 
       {/* <div className="overflow-hidden bg-amber-50 py-1">

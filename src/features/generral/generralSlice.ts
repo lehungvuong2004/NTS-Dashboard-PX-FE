@@ -6,10 +6,9 @@ interface GenerralToast {
 }
 
 interface GenerralConfirmation {
-    title: string;
-    message: string;
-    onConfirm: () => void;
-    onCancel: () => void;
+  title: string;
+  description: string;
+  onConfirm?: () => void;
 }
 
 interface GenerralState {
@@ -34,7 +33,7 @@ const generralSlice = createSlice({
     setToast: (state, action: PayloadAction<GenerralToast>) => {
       state.toast = action.payload;
     },
-    setConfirmation: (state, action: PayloadAction<GenerralConfirmation>) => {
+    setConfirmation: (state, action: PayloadAction<GenerralConfirmation | null>) => {
       state.Confirmation = action.payload;
     },
   },
