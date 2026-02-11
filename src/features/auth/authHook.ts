@@ -55,7 +55,7 @@ export const useAuth = () => {
     localStorage.clear();
   };
 
-  const hydrate = () => {
+  const hydrate = (): boolean => {
     const token = localStorage.getItem("token");
     if (token && !auth.isAuthenticated) {
       const payload = decodeJWT(token);
@@ -65,7 +65,9 @@ export const useAuth = () => {
           user: payload,
         }),
       );
+      return true; // đã khôi phục session từ localStorage
     }
+    return false;
   };
 
   return {

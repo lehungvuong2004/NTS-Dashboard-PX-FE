@@ -1,6 +1,6 @@
 import { useAppDispatch } from "../../app/hooks";
 import { useAppSelector } from "../../app/hooks";
-import { setLoading, setConfirmation } from "./generralSlice";
+import { setLoading, setConfirmation, setCurrentAdminPageName, setIsSidebarExpand } from "./generralSlice";
 
 export const useLoading = () => {
   const dispatch = useAppDispatch();
@@ -35,4 +35,23 @@ export const useConfirmDialog = () => {
   };
 
   return { confirmation, showConfirm, hideConfirm };
+}
+
+export const useCurrentAdminPageName = () => {
+  const dispatch = useAppDispatch();
+  const currentAdminPageName = useAppSelector((state) => state.generral.currentAdminPageName);
+
+  const setPageName = (name: string) => dispatch(setCurrentAdminPageName(name));
+
+  return { currentAdminPageName, setCurrentAdminPageName: setPageName };
+}
+
+export const useSidebar = () => {
+  const dispatch = useAppDispatch();
+  const isSidebarExpand = useAppSelector((state) => state.generral.isSidebarExpand);
+
+  const openSidebar = () => dispatch(setIsSidebarExpand(true));
+  const closeSidebar = () => dispatch(setIsSidebarExpand(false));
+
+  return { isSidebarExpand, openSidebar, closeSidebar };
 }

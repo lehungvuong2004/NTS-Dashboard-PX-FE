@@ -7,6 +7,8 @@ import MainLayout from "./layouts/MainLayout";
 import CongTacDang from "./pages/CongTacDang";
 import KinhTeXaHoi from "./pages/KinhTeXaHoi";
 import CongTacChinhQuyen from "./pages/CongTacChinhQuyen";
+import AdminLayout from "./layouts/AdminLayout";
+import QuanLyTaiKhoan from "./pages/QuanLyTaiKhoan";
 
 export const router = createBrowserRouter([
   {
@@ -22,12 +24,13 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       { path: "/login", element: <Login /> },
+      { path: "*", element: <NotFound /> },
     ],
   },
   {
-    element: <App />,
+    element: <AdminLayout />,
     children: [
-      { path: "*", element: <NotFound /> },
+      { path: "/admin/quan-ly-tai-khoan", element: <QuanLyTaiKhoan /> },
     ],
   },
 ]);

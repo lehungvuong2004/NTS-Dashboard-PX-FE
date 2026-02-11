@@ -16,7 +16,7 @@ export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const { showConfirm } = useConfirmDialog();
-  const { isAuthenticated, logout, hydrate } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<TabID>();
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
@@ -24,9 +24,6 @@ export default function Header() {
     // init active tab
     const currentPath = tabs.find((tab) => tab.path === location.pathname);
     setActiveTab(currentPath?.id || 'tongquan');
-
-    // đồng bộ lại auth từ localStorage nếu có
-    hydrate();
 
     // // lấy ticker data
     // setTickerData([

@@ -15,12 +15,16 @@ interface GenerralState {
   isLoading: boolean;
   toast: GenerralToast | null;
   Confirmation: GenerralConfirmation | null;
+  currentAdminPageName: string;
+  isSidebarExpand: boolean;
 }
 
 const initialState: GenerralState = {
   isLoading: false,
   toast: null,
   Confirmation: null,
+  currentAdminPageName: '',
+  isSidebarExpand: true,
 };
 
 const generralSlice = createSlice({
@@ -36,8 +40,14 @@ const generralSlice = createSlice({
     setConfirmation: (state, action: PayloadAction<GenerralConfirmation | null>) => {
       state.Confirmation = action.payload;
     },
+    setCurrentAdminPageName: (state, action: PayloadAction<string>) => {
+      state.currentAdminPageName = action.payload;
+    },
+    setIsSidebarExpand: (state, action: PayloadAction<boolean>) => {
+      state.isSidebarExpand = action.payload;
+    },
   },
 });
 
-export const { setLoading, setToast, setConfirmation } = generralSlice.actions;
+export const { setLoading, setToast, setConfirmation, setCurrentAdminPageName, setIsSidebarExpand } = generralSlice.actions;
 export default generralSlice.reducer;

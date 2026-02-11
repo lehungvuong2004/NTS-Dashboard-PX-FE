@@ -1,9 +1,12 @@
 import { Outlet } from "react-router-dom";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-
+import { useAuth } from "../../features/auth/authHook";
+import { useEffect } from "react";
 
 export default function MainLayout() {
+  const { hydrate } = useAuth();
+  useEffect(() => { hydrate() }, []);
   return (
     <div className="min-h-screen flex flex-col overflow-hidden">
       <Header />
