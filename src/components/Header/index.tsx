@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useConfirmDialog } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
+import { TEN_DON_VI } from "../../constants";
 
 type TabID = 'tongquan' | 'congtacdang' | 'kinhtexahoi' | 'congtacchinhquyen';
 const tabs: { id: TabID; label: string; path: string }[] = [
@@ -44,17 +45,21 @@ export default function Header() {
   };
 
   const handlePressLogin = () => {
-    if (isAuthenticated) {
-      showConfirm({
-        title: 'Đăng xuất',
-        description: 'Bạn có chắc?',
-        onConfirm: () => {
-          logout();
-        },
-      });
-    } else {
-      navigate('/login');
-    }
+    navigate('/login');
+  }
+
+  const handlePressLogout = () => {
+    showConfirm({
+      title: 'Đăng xuất',
+      description: 'Bạn có chắc?',
+      onConfirm: () => {
+        logout();
+      },
+    });
+  }
+
+  const handlePressDataManagement = () => {
+    navigate('/admin/quan-ly-tai-khoan');
   }
 
   return (
@@ -64,7 +69,7 @@ export default function Header() {
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-white">UBND PHƯỜNG BÌNH HƯNG HÒA</h1>
+          <h1 className="text-xl font-bold text-white">UBND {TEN_DON_VI.toUpperCase()}</h1>
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
@@ -79,9 +84,18 @@ export default function Header() {
           </button>
         ))}
       </div>
-      <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer" onClick={handlePressLogin}>
-        <Icon className="text-white" icon={isAuthenticated ? 'material-symbols:logout' : 'material-symbols:login'} width="1.5rem" height="1.5rem" />
+      {isAuthenticated
+      ? <div className="flex items-center gap-4">
+        <div className="cursor-pointer" onClick={handlePressDataManagement}>
+          <Icon className="text-gray-100" icon="fluent:data-usage-edit-24-regular" width="2rem" height="2rem" />
+        </div>
+        <div className="bg-red-600 rounded-lg p-2 border border-red-600 cursor-pointer" onClick={handlePressLogout}>
+          <Icon className="text-white" icon="material-symbols:logout" width="1.5rem" height="1.5rem" />
+        </div>
       </div>
+      : <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer" onClick={handlePressLogin}>
+        <Icon className="text-red-50" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
+      </div>}
 
       {/* <div className="overflow-hidden bg-amber-50 py-1">
         <div className="ticker flex whitespace-nowrap text-gray-700">

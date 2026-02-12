@@ -2,38 +2,11 @@ import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { useSidebar } from "../../features/generral/generralHooks";
+import { MENU_ITEMS, TEN_DON_VI } from "../../constants";
 
-type MenuItemLeaf = {
-  id: string;
-  name: string;
-  path: string;
-};
-
-type MenuItemWithChildren = {
-  id: string;
-  name: string;
-  children: MenuItemLeaf[];
-};
-
-type MenuItem = MenuItemLeaf | MenuItemWithChildren;
-
-function isItemWithChildren(item: MenuItem): item is MenuItemWithChildren {
+const isItemWithChildren = (item: any) => {
   return "children" in item;
 }
-
-const menuItems: MenuItem[] = [
-  { id: "0", name: "Quản lý dữ liệu Công tác Đảng", path: "/admin/quan-ly-du-lieu-cong-tac-dang" },
-  { id: "1", name: "Quản lý dữ liệu Kinh tế xã hội", path: "/admin/quan-ly-du-lieu-kinh-te-xa-hoi" },
-  { id: "2", name: "Quản lý dữ liệu Công tác chính quyền", path: "/admin/quan-ly-du-lieu-cong-tac-chinh-quyen" },
-  {
-    id: "3",
-    name: "Hệ thống",
-    children: [
-      { id: "3_0", name: "Quản lý tài khoản", path: "/admin/quan-ly-tai-khoan" },
-      { id: "3_1", name: "Phân quyền", path: "/admin/phan-quyen" },
-    ],
-  },
-];
 
 export default function AdminSidebar() {
   const location = useLocation();
@@ -42,9 +15,9 @@ export default function AdminSidebar() {
 
   // Tự mở parent khi path trùng với child
   useEffect(() => {
-    for (const item of menuItems) {
+    for (const item of MENU_ITEMS) {
       if (isItemWithChildren(item)) {
-        const hasActiveChild = item.children.some((c) => c.path === location.pathname);
+        const hasActiveChild = item.children?.some((c) => c.path === location.pathname);
         if (hasActiveChild) {
           setExpandedIds((prev) => new Set(prev).add(item.id));
         }
@@ -70,24 +43,17 @@ export default function AdminSidebar() {
             <div className="min-w-0 leading-none text-gray-700">
               <span className="text-sm">ỦY BAN NHÂN DÂN</span>
               <br />
-              <span className="whitespace-nowrap text-xl font-bold">Phường Bình Hưng Hòa</span>
-              {/* <span className="whitespace-nowrap text-xl font-bold">Phường Văn Miếu - Quốc Tử Giám</span> */}
+              <span className="whitespace-nowrap text-xl font-bold">{TEN_DON_VI}</span>
             </div>
           </div>
         )}
-        <button
-          type="button"
-          onClick={() => (isSidebarExpand ? closeSidebar() : openSidebar())}
-          className="rounded p-2 text-gray-500 hover:bg-gray-100"
-        >
-          {isSidebarExpand
-          ? <Icon icon="mdi:menu-open" width="2rem" height="2rem" />
-          : <Icon icon="mdi:menu" width="1.5rem" height="1.5rem" />}
-        </button>
+        {isSidebarExpand
+        ? <button type="button" onClick={() => closeSidebar()} className="rounded p-2 text-gray-500 cursor-pointer"><Icon icon="mdi:menu-open" width="2rem" height="2rem" /></button>
+        : <button type="button" onClick={() => openSidebar()} className="rounded p-3 text-gray-500 cursor-pointer"><Icon icon="mdi:menu" width="2rem" height="2rem" /></button>}
       </div>
 
       <nav className="flex-1 overflow-y-auto py-2">
-        {menuItems.map((item) => {
+        {MENU_ITEMS.map((item) => {
           if (isItemWithChildren(item)) {
             const isExpanded = expandedIds.has(item.id);
             return (
@@ -95,27 +61,29 @@ export default function AdminSidebar() {
                 <button
                   type="button"
                   onClick={() => (isSidebarExpand ? toggleExpand(item.id) : openSidebar())}
-                  className="flex w-full min-w-0 items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left font-medium text-gray-700 hover:bg-gray-100"
+                  className="flex w-full min-w-0 items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left font-bold text-gray-700 hover:bg-gray-100"
                 >
-                  <span className={`min-w-0 truncate ${isSidebarExpand ? "" : "hidden"}`}>{item.name}</span>
-                  {isSidebarExpand
-                  ? <Icon icon={isExpanded ? "mdi:chevron-up" : "mdi:chevron-down"} width="1.25rem" height="1.25rem" className="text-gray-500" />
-                  : <Icon icon="mdi:folder-outline" width="1.25rem" height="1.25rem" className="text-gray-500 shrink-0" />}
+                  <div className="flex items-center gap-2">
+                    <Icon icon={item.icon} width="1.5rem" height="1.5rem" className="text-gray-900 shrink-0" />
+                    <span className={`min-w-0 truncate ${isSidebarExpand ? "" : "hidden"}`}>{item.name}</span>
+                  </div>
+                  {isSidebarExpand && <Icon icon={isExpanded ? "mdi:chevron-down" : "mdi:chevron-right"} width="1.25rem" height="1.25rem" className="text-gray-500" />}
                 </button>
                 {isSidebarExpand && isExpanded && (
                   <div className="ml-3 mt-1 space-y-0.5 border-l border-gray-200 pl-3">
-                    {item.children.map((child) => (
+                    {item.children?.map((child) => (
                       <NavLink
                         key={child.id}
-                        to={child.path}
-                className={({ isActive }) =>
-                  `block min-w-0 truncate rounded px-3 py-2 ${
-                    isActive
-                      ? "bg-blue-50 font-medium text-blue-700"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                  }`
-                }
+                        to={child.path ?? ""}
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 min-w-0 truncate rounded-lg px-3 py-2 ${
+                            isActive
+                              ? "bg-blue-50 font-medium text-blue-700"
+                              : "text-gray-900 hover:bg-gray-50"
+                          }`
+                        }
                       >
+                        <Icon icon={child.icon} width="1.5rem" height="1.5rem" className="shrink-0" />
                         {child.name}
                       </NavLink>
                     ))}
@@ -128,7 +96,7 @@ export default function AdminSidebar() {
           return (
             <div key={item.id} className="px-2">
               <NavLink
-                to={item.path}
+                to={item.path ?? ""}
                 className={({ isActive }) =>
                   `flex min-w-0 items-center rounded-lg px-3 py-2.5 ${
                     isActive
@@ -138,9 +106,12 @@ export default function AdminSidebar() {
                 }
               >
                 {!isSidebarExpand ? (
-                  <Icon icon="mdi:file-document-outline" width="1.25rem" height="1.25rem" className="shrink-0" />
+                  <Icon icon={item.icon} width="1.5rem" height="1.5rem" className="text-gray-900 shrink-0" />
                 ) : (
-                  <span className="min-w-0 truncate">{item.name}</span>
+                  <div className="flex items-center gap-2">
+                    <Icon icon={item.icon} width="1.5rem" height="1.5rem" className="text-gray-900 shrink-0" />
+                    <span className="min-w-0 truncate">{item.name}</span>
+                  </div>
                 )}
               </NavLink>
             </div>

@@ -1,6 +1,6 @@
+import { useEffect } from "react";
 import { useAuth } from "../../features/auth/authHook";
 import { useNavigate, Outlet } from "react-router-dom";
-import { useEffect } from "react";
 import AdminHeader from "../../components/AdminHeader";
 import AdminSidebar from "../../components/AdminSidebar";
 

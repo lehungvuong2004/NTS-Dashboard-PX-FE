@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useAuth } from "../../features/auth/authHook";
@@ -10,12 +9,7 @@ export type LoginForm = {
 };
 
 export function useLogin() {
-  const navigate = useNavigate();
-  const { isAuthenticated, login } = useAuth();
-  
-  if (isAuthenticated) {
-    navigate("/", { replace: true });
-  }
+  const { login } = useAuth();
 
   const formik = useFormik<LoginForm>({
     initialValues: {

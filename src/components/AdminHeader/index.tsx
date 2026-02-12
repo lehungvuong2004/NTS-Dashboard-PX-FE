@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useConfirmDialog, useCurrentAdminPageName } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
@@ -19,6 +19,7 @@ const menuItems = [
 ]
 
 export default function AdminHeader() {
+  const navigate = useNavigate();
   const location = useLocation();
   const { currentAdminPageName, setCurrentAdminPageName } = useCurrentAdminPageName();
   const { showConfirm } = useConfirmDialog();
@@ -38,7 +39,7 @@ export default function AdminHeader() {
   //   console.log("🚀 ~ AdminHeader ~ currentAdminPageName:", currentAdminPageName);
   // }, [currentAdminPageName]);
 
-  const handlePressLogin = () => {
+  const handlePressLogout = () => {
     showConfirm({
       title: 'Đăng xuất',
       description: 'Bạn có chắc?',
@@ -48,18 +49,27 @@ export default function AdminHeader() {
     });
   }
 
+  const handlePressDashboard = () => {
+    navigate('/');
+  }
+
   return (
-    <header className="flex justify-between items-center bg-white shadow-md px-4 py-2">
+    <header className="flex justify-between items-center bg-white shadow-md px-8 py-4">
       <div className="flex items-center gap-3">
-        <div className="text-xl font-bold text-gray-600">{currentAdminPageName}</div>
+        <div className="text-2xl font-bold text-gray-600">{currentAdminPageName}</div>
       </div>
       <div className="flex items-center gap-6">
         <div className="text-lg text-gray-700 border-r-2 border-gray-300 pr-5">
           👋 xin chào,{" "}
-          <span className="text-xl font-bold">{user?.username}</span>
+          <span className="text-xl font-bold hover:underline cursor-pointer">{user?.username}</span>
         </div>
-        <div className="bg-red-600/20 rounded-lg p-2 border border-red-600/20 cursor-pointer" onClick={handlePressLogin}>
-          <Icon className="text-red-600" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
+        <div className="flex items-center gap-4">
+          <div className="cursor-pointer" onClick={handlePressDashboard}>
+            <Icon className="text-gray-600" icon="hugeicons:pie-chart-02" width="2rem" height="2rem" />
+          </div>
+          <div className="bg-red-600/20 rounded-lg p-2 border border-red-600/20 cursor-pointer" onClick={handlePressLogout}>
+            <Icon className="text-red-600" icon="material-symbols:logout" width="1.5rem" height="1.5rem" />
+          </div>
         </div>
       </div>
     </header>

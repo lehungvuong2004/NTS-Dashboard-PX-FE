@@ -9,28 +9,34 @@ import KinhTeXaHoi from "./pages/KinhTeXaHoi";
 import CongTacChinhQuyen from "./pages/CongTacChinhQuyen";
 import AdminLayout from "./layouts/AdminLayout";
 import QuanLyTaiKhoan from "./pages/QuanLyTaiKhoan";
+import AuthLayout from "./layouts/AuthLayout";
 
 export const router = createBrowserRouter([
   {
-    element: <MainLayout />,
-    children: [
-      { path: "/", element: <Home /> },
-      { path: "/cong-tac-dang", element: <CongTacDang /> },
-      { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
-      { path: "/cong-tac-chinh-quyen", element: <CongTacChinhQuyen /> },
-    ],
-  },
-  {
     element: <App />,
     children: [
-      { path: "/login", element: <Login /> },
+      {
+        element: <AuthLayout />,
+        children: [
+          { path: "/login", element: <Login /> },
+        ],
+      },
+      {
+        element: <MainLayout />,
+        children: [
+          { path: "/", element: <Home /> },
+          { path: "/cong-tac-dang", element: <CongTacDang /> },
+          { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
+          { path: "/cong-tac-chinh-quyen", element: <CongTacChinhQuyen /> },
+        ],
+      },
+      {
+        element: <AdminLayout />,
+        children: [
+          { path: "/admin/quan-ly-tai-khoan", element: <QuanLyTaiKhoan /> },
+        ],
+      },
       { path: "*", element: <NotFound /> },
-    ],
-  },
-  {
-    element: <AdminLayout />,
-    children: [
-      { path: "/admin/quan-ly-tai-khoan", element: <QuanLyTaiKhoan /> },
     ],
   },
 ]);
