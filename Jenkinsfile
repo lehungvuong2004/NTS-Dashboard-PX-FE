@@ -6,7 +6,8 @@ pipeline {
         IMAGE_NAME = "nts_dashboard_fe"
         ENV = "latest"
         // Tên đơn vị - có thể đổi theo môi trường hoặc dùng Jenkins parameter
-        VITE_TEN_DON_VI = "Phường Bình Hưng Hòa"
+        VITE_TEN_DON_VI = "Phường ABC"
+        // VITE_TEN_DON_VI = "Phường Bình Hưng Hòa"
     }
 
     stages {
