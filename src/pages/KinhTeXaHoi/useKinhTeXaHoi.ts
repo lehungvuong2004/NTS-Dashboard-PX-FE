@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { waitFor } from "../../utils";
+import { getRootFontSizePx, waitFor } from "../../utils";
 import { useLoading } from "../../features/generral/generralHooks";
 
 export const useKinhTeXaHoi = () => {
@@ -9,6 +9,9 @@ export const useKinhTeXaHoi = () => {
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
   const [tongDauTuCong, setTongDauTuCong] = useState<any>(null);
   const [dauTuCongList, setDauTuCongList] = useState<any>([]);
+  const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
+  const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
+  const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
 
   useEffect(() => { (async () => {
     showLoading();
@@ -36,6 +39,48 @@ export const useKinhTeXaHoi = () => {
     );
     setTongDauTuCong(tongDauTuValue);
     setDauTuCongList(dauTuCongItems);
+
+    // cchc chuyen doi so mock
+    setCchcChuyenDoiSoData(!cchcChuyenDoiSoMock ? null : {
+      tongSoHoSo: cchcChuyenDoiSoMock.tongSoHoSo,
+      tyLeDungHan: cchcChuyenDoiSoMock.tyLeDungHan,
+      tyLeQuaHan: cchcChuyenDoiSoMock.tyLeQuaHan,
+      vneidKichHoat: cchcChuyenDoiSoMock.vneidKichHoat,
+      soHoaHoSo: cchcChuyenDoiSoMock.soHoaHoSo,
+      dichVuMuc4: cchcChuyenDoiSoMock.dichVuMuc4,
+      tyLeSoHoa: cchcChuyenDoiSoMock.tyLeSoHoa,
+      phienCdsCongDong: cchcChuyenDoiSoMock.phienCdsCongDong,
+      tongSoNopTrucTuyen: cchcChuyenDoiSoMock.tongSoNopTrucTuyen,
+      tongSoNopTrucTiep: cchcChuyenDoiSoMock.tongSoNopTrucTiep,
+      chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
+    });
+
+    // phan anh kien nghi mock
+    setPhanAnhKienNghiData(!phanAnhKienNghiMock ? null : {
+      tongSoPhanAnh: phanAnhKienNghiMock.tongSoPhanAnh,
+      daXuLy: phanAnhKienNghiMock.daXuLy,
+      tyLe: phanAnhKienNghiMock.tyLe,
+      danhGiaChung: phanAnhKienNghiMock.danhGiaChung,
+      phanLoaiPhanAnhList: phanAnhKienNghiMock.phanLoaiPhanAnh.map((item: any, index: number) => ({
+        loai: item.loai,
+        soLuong: item.soLuong,
+        color: phanLoaiColors[index % phanLoaiColors.length],
+      })),
+      phanLoaiPhanAnhOption: getPhanLoaiPhanAnhOption(phanAnhKienNghiMock.phanLoaiPhanAnh),
+    });
+
+    // khieu nai mock
+    setKhieuNaiData(!khieuNaiMock ? null : {
+      tong: khieuNaiMock.tong,
+      dangXuLy: khieuNaiMock.dangXuLy,
+      daXuLy: khieuNaiMock.daXuLy,
+      thuocThamQuyen: khieuNaiMock.dangXuLy + khieuNaiMock.daXuLy,
+      khongThuocThamQuyen: khieuNaiMock.khongThuocThamQuyen,
+      dangXuLyTrongHan: khieuNaiMock.dangXuLyTrongHan,
+      dangXuLyQuaHan: khieuNaiMock.dangXuLyQuaHan,
+      daXuLyDungHan: khieuNaiMock.daXuLyDungHan,
+      daXuLyQuaHan: khieuNaiMock.daXuLyQuaHan,
+    });
   })() }, []);
 
   return {
@@ -44,6 +89,9 @@ export const useKinhTeXaHoi = () => {
     chiTietThuList,
     tongDauTuCong,
     dauTuCongList,
+    cchcChuyenDoiSoData,
+    phanAnhKienNghiData,
+    khieuNaiData,
   }
 }
 
@@ -87,6 +135,46 @@ const createThuNganSachOption = (data: any) => {
   }
 };
 
+const getPhanLoaiPhanAnhOption = (data: any) => {
+  const rem = getRootFontSizePx();
+  const list = Array.isArray(data) ? data : [];
+  const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
+  return {
+    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+    graphic: [
+      {
+        type: "text",
+        left: "44%",
+        top: "43%",
+        style: {
+          text: String(tongPhanLoai),
+          fontSize: 2 * rem,
+          fontWeight: "bold",
+          fill: "#111827",
+          textAlign: "center",
+        },
+      },
+    ],
+    series: [
+      {
+        type: "pie",
+        radius: ["50%", "90%"],
+        center: ["50%", "50%"],
+        padAngle: 3,
+        itemStyle: {  borderRadius: .5 * rem },
+        avoidLabelOverlap: false,
+        label: { show: false },
+        labelLine: { show: false },
+        data: list.map((item: any, index: number) => ({
+          value: item.soLuong,
+          name: item.loai,
+          itemStyle: { color: phanLoaiColors[index % phanLoaiColors.length] },
+        })),
+      },
+    ],
+  }
+}
+
 
 
 // MOCK DATA
@@ -128,3 +216,62 @@ const dauTuCongItems = [
     trangThai: "Đang thực hiện",
   },
 ];
+
+const cchcChuyenDoiSoMock = {
+  tongSoHoSo: 8318,
+  tyLeDungHan: 99.3,
+  tyLeQuaHan: 0,
+  vneidKichHoat: 42840,
+  soHoaHoSo: 42000,
+  dichVuMuc4: 810,
+  tyLeSoHoa: 35,
+  phienCdsCongDong: 3,
+  tongSoNopTrucTuyen: 1306,
+  tongSoNopTrucTiep: 7012,
+  chiTieuKTXH: [
+    'Hộ gia đình văn hóa: 34.711/34.879 (99,5%)',
+    'Khu phố văn hóa: 91/92 (98,9%)',
+    'Thu gom rác: 100%'
+  ],
+};
+
+const phanLoaiColors = ["#0ea5e9", "#38bdf8", "#1d4ed8", "#60a5fa", "#bfdbfe"];
+const phanAnhKienNghiMock = {
+  tongSoPhanAnh: 480,
+  daXuLy: 463,
+  tyLe: 96.5,
+  phanLoaiPhanAnh: [
+    {
+      loai: 'Đô thị',
+      soLuong: 190,
+    },
+    {
+      loai: 'Môi trường',
+      soLuong: 120,
+    },
+    {
+      loai: 'ATTT',
+      soLuong: 70,
+    },
+    {
+      loai: 'Hạ tầng',
+      soLuong: 50,
+    },
+    {
+      loai: 'Khác',
+      soLuong: 50,
+    },
+  ],
+  danhGiaChung: 'Tỷ lệ xử lý phản ánh đạt 96,5%, cao hơn năm 2025 cùng kỳ (95,89%).',
+};
+
+const khieuNaiMock = {
+  tong: 255,
+  khongThuocThamQuyen: 32,
+  dangXuLy: 4,
+  dangXuLyTrongHan: 4,
+  dangXuLyQuaHan: 0,
+  daXuLy: 219,
+  daXuLyDungHan: 219,
+  daXuLyQuaHan: 0,
+};

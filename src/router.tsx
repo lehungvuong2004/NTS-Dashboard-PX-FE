@@ -4,9 +4,9 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import MainLayout from "./layouts/MainLayout";
-import CongTacDang from "./pages/CongTacDang";
+// import CongTacDang from "./pages/CongTacDang";
 import KinhTeXaHoi from "./pages/KinhTeXaHoi";
-import CongTacChinhQuyen from "./pages/CongTacChinhQuyen";
+import QuocPhongAnNinh from "./pages/QuocPhongAnNinh";
 import AdminLayout from "./layouts/AdminLayout";
 import QuanLyTaiKhoan from "./pages/QuanLyTaiKhoan";
 import AuthLayout from "./layouts/AuthLayout";
@@ -27,7 +27,7 @@ export const router = createBrowserRouter([
           { path: "/", element: <Home /> },
           // { path: "/cong-tac-dang", element: <CongTacDang /> },
           { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
-          { path: "/cong-tac-chinh-quyen", element: <CongTacChinhQuyen /> },
+          { path: "/quoc-phong-an-ninh", element: <QuocPhongAnNinh /> },
         ],
       },
       {
