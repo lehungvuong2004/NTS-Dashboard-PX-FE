@@ -306,7 +306,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex gap-4">
+          {/* <div className="flex gap-4">
             <Icon icon="solar:flag-2-bold" width="3rem" height="3rem"
               className="text-yellow-600 bg-yellow-100 rounded-full p-3" />
             <div className="flex flex-col">
@@ -315,7 +315,7 @@ export default function Home() {
                 Đạt <span className="font-semibold text-red-600">35,35%</span> trong công tác phát triển Đảng viên mới, đúng lộ trình đề ra.
               </span>
             </div>
-          </div>
+          </div> */}
           <div className="flex gap-4">
             <Icon icon="solar:chart-bold" width="3rem" height="3rem"
               className="text-orange-600 bg-orange-100 rounded-full p-3" />
