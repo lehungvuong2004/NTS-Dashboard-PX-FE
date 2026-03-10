@@ -25,7 +25,7 @@ export const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           { path: "/", element: <Home /> },
-          { path: "/cong-tac-dang", element: <CongTacDang /> },
+          // { path: "/cong-tac-dang", element: <CongTacDang /> },
           { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
           { path: "/cong-tac-chinh-quyen", element: <CongTacChinhQuyen /> },
         ],
