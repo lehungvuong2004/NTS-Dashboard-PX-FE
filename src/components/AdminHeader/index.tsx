@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { useConfirmDialog, useCurrentAdminPageName } from "../../features/generral/generralHooks";
+import { useConfirmationActions, useCurrentAdminPageNameActions, useCurrentAdminPageNameSelector } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
 
 const menuItems = [
@@ -21,8 +21,9 @@ const menuItems = [
 export default function AdminHeader() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { currentAdminPageName, setCurrentAdminPageName } = useCurrentAdminPageName();
-  const { showConfirm } = useConfirmDialog();
+  const currentAdminPageName = useCurrentAdminPageNameSelector();
+  const { setCurrentAdminPageName } = useCurrentAdminPageNameActions();
+  const { showConfirm } = useConfirmationActions();
   const { logout, user } = useAuth();
 
   const menuItemsRef = useRef<any>(null);

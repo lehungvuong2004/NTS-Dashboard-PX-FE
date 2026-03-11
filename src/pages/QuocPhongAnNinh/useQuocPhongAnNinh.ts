@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { waitFor } from "../../utils";
-import { useLoading } from "../../features/generral/generralHooks";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 
 export const useQuocPhongAnNinh = () => {
-  const { showLoading, hideLoading } = useLoading();
+  const { showLoading, hideLoading } = useLoadingActions();
 
   const [congAnData, setCongAnData] = useState<any>(null);
   const [quanSuData, setQuanSuData] = useState<any>(null);

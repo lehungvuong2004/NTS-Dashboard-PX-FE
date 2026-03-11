@@ -1,7 +1,8 @@
-import { useConfirmDialog } from "../../features/generral/generralHooks";
+import { useConfirmationSelector, useConfirmationActions } from "../../features/generral/generralHooks";
 
 export default function ConfirmDialog() {
-  const { confirmation, hideConfirm } = useConfirmDialog();
+  const confirmation = useConfirmationSelector();
+  const { hideConfirm } = useConfirmationActions();
 
   if (!confirmation) return null;
 

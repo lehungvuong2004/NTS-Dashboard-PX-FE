@@ -1,57 +1,44 @@
-import { useAppDispatch } from "../../app/hooks";
-import { useAppSelector } from "../../app/hooks";
-import { setLoading, setConfirmation, setCurrentAdminPageName, setIsSidebarExpand } from "./generralSlice";
+import { useGenerralStore } from "./generralStore";
 
-export const useLoading = () => {
-  const dispatch = useAppDispatch();
-  const isLoading = useAppSelector((state) => state.generral.isLoading);
+export const useLoadingSelector = () => useGenerralStore((s) => s.isLoading);
+export const useLoadingActions = () => {
+  const setLoading = useGenerralStore.getState().setLoading;
+  return {
+    showLoading: () => setLoading(true),
+    hideLoading: () => setLoading(false),
+  };
+};
 
-  const showLoading = () => dispatch(setLoading(true));
-  const hideLoading = () => dispatch(setLoading(false));
-
-  return { isLoading, showLoading, hideLoading };
-}
-
-export const useConfirmDialog = () => {
-  const dispatch = useAppDispatch();
-  const confirmation = useAppSelector((state) => state.generral.Confirmation);
-
-  const showConfirm = (params: {
-    title: string;
-    description: string;
-    onConfirm?: () => void;
-  }) => {
-    dispatch(
+export const useConfirmationSelector = () => useGenerralStore((s) => s.Confirmation);
+export const useConfirmationActions = () => {
+  const setConfirmation = useGenerralStore.getState().setConfirmation;
+  return {
+    showConfirm: (params: {
+      title: string;
+      description: string;
+      onConfirm?: () => void;
+    }) => {
       setConfirmation({
         title: params.title,
         description: params.description,
         onConfirm: params.onConfirm,
-      }),
-    );
+      });
+    },
+    hideConfirm: () => setConfirmation(null),
   };
+};
 
-  const hideConfirm = () => {
-    dispatch(setConfirmation(null));
+export const useCurrentAdminPageNameSelector = () => useGenerralStore((s) => s.currentAdminPageName);
+export const useCurrentAdminPageNameActions = () => {
+  const setCurrentAdminPageName = useGenerralStore.getState().setCurrentAdminPageName;
+  return { setCurrentAdminPageName };
+};
+
+export const useSidebarSelector = () => useGenerralStore((s) => s.isSidebarExpand);
+export const useSidebarActions = () => {
+  const setIsSidebarExpand = useGenerralStore.getState().setIsSidebarExpand;
+  return {
+    openSidebar: () => setIsSidebarExpand(true),
+    closeSidebar: () => setIsSidebarExpand(false),
   };
-
-  return { confirmation, showConfirm, hideConfirm };
-}
-
-export const useCurrentAdminPageName = () => {
-  const dispatch = useAppDispatch();
-  const currentAdminPageName = useAppSelector((state) => state.generral.currentAdminPageName);
-
-  const setPageName = (name: string) => dispatch(setCurrentAdminPageName(name));
-
-  return { currentAdminPageName, setCurrentAdminPageName: setPageName };
-}
-
-export const useSidebar = () => {
-  const dispatch = useAppDispatch();
-  const isSidebarExpand = useAppSelector((state) => state.generral.isSidebarExpand);
-
-  const openSidebar = () => dispatch(setIsSidebarExpand(true));
-  const closeSidebar = () => dispatch(setIsSidebarExpand(false));
-
-  return { isSidebarExpand, openSidebar, closeSidebar };
-}
+};

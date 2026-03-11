@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Icon } from "@iconify/react";
-import { useSidebar } from "../../features/generral/generralHooks";
+import { useSidebarSelector, useSidebarActions } from "../../features/generral/generralHooks";
 import { MENU_ITEMS, TEN_DON_VI } from "../../constants";
 
 const isItemWithChildren = (item: any) => {
@@ -10,7 +10,8 @@ const isItemWithChildren = (item: any) => {
 
 export default function AdminSidebar() {
   const location = useLocation();
-  const { isSidebarExpand, openSidebar, closeSidebar } = useSidebar();
+  const isSidebarExpand = useSidebarSelector();
+  const { openSidebar, closeSidebar } = useSidebarActions();
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
   // Tự mở parent khi path trùng với child

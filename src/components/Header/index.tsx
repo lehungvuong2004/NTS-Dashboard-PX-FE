@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { useConfirmDialog } from "../../features/generral/generralHooks";
+import { useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
 import { TEN_DON_VI } from "../../constants";
 
@@ -16,7 +16,7 @@ const tabs: { id: TabID; label: string; path: string }[] = [
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { showConfirm } = useConfirmDialog();
+  const { showConfirm } = useConfirmationActions();
   const { isAuthenticated, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<TabID>();
   // const [tickerData, setTickerData] = useState<string[]>([]);

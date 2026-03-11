@@ -1,9 +1,8 @@
-import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { useAuthStore } from "./authStore";
 import { decodeJWT, waitFor } from "../../utils";
-import { clearAuth, setAuth } from "./authSlice";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { useLoading } from "../generral/generralHooks";
+import { useLoadingActions } from "../generral/generralHooks";
 
 type LoginPayload = {
   username: string;
@@ -12,20 +11,21 @@ type LoginPayload = {
 };
 
 export const useAuth = () => {
-  const dispatch = useAppDispatch();
-  const auth = useAppSelector((state) => state.auth);
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const token = useAuthStore((s) => s.token);
+  const user = useAuthStore((s) => s.user);
+  const setAuth = useAuthStore.getState().setAuth;
+  const clearAuth = useAuthStore.getState().clearAuth;
   const navigate = useNavigate();
-  const { showLoading, hideLoading } = useLoading();
+  const { showLoading, hideLoading } = useLoadingActions();
 
   const handleToken = (token: string) => {
     const payload = decodeJWT(token);
 
-    dispatch(
-      setAuth({
-        token,
-        user: payload,
-      }),
-    );
+    setAuth({
+      token,
+      user: payload,
+    });
 
     // Tạm thời vẫn lưu localStorage như cũ
     localStorage.setItem("token", token);
@@ -51,30 +51,28 @@ export const useAuth = () => {
   };
 
   const logout = () => {
-    dispatch(clearAuth());
+    clearAuth();
     localStorage.clear();
   };
 
   const hydrate = (): boolean => {
     const token = localStorage.getItem("token");
-    if (token && !auth.isAuthenticated) {
+    if (token && !isAuthenticated) {
       const payload = decodeJWT(token);
-      dispatch(
-        setAuth({
-          token,
-          user: payload,
-        }),
-      );
+      setAuth({
+        token,
+        user: payload,
+      });
       return true; // đã khôi phục session từ localStorage
     }
     return false;
   };
 
   return {
-    auth,
-    isAuthenticated: auth.isAuthenticated,
-    user: auth.user,
-    token: auth.token,
+    auth: { isAuthenticated, token, user },
+    isAuthenticated,
+    user,
+    token,
     login,
     logout,
     hydrate,
@@ -82,4 +80,3 @@ export const useAuth = () => {
 };
 
 const MOCK_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiIiLCJpYXQiOm51bGwsImV4cCI6MTgwMjMyOTQ1NCwiYXVkIjoiIiwic3ViIjoiIiwidXNlcm5hbWUiOiJhZG1pbiIsImRvbl92aV9pZCI6InBodW9uZ19iaW5oX2h1bmdfaG9hIn0.JectFsmefzI19kLIfe4Tvos-tat8gHKsA_6ZKyo-Um8";
-

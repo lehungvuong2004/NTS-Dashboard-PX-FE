@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
-import { useLoading } from "../../features/generral/generralHooks";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 
 export const useHome = () => {
-  const { showLoading, hideLoading } = useLoading();
+  const { showLoading, hideLoading } = useLoadingActions();
   const [kinhTeXaHoiOption, setKinhTeXaHoiOption] = useState<any>(null);
   const [congAnOption, setCongAnOption] = useState<any>(null);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);

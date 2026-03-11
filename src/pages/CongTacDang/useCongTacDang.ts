@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
-import { useLoading } from "../../features/generral/generralHooks";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 
 export const useCongTacDang = () => {
-  const { showLoading, hideLoading } = useLoading();
+  const { showLoading, hideLoading } = useLoadingActions();
   const [congTacDangData, setCongTacDangData] = useState<any>(null);
   const [congTacDangPieOption, setCongTacDangPieOption] = useState<any>(null);
   const maxCongTacDangValueRef = useRef<number>(0);
