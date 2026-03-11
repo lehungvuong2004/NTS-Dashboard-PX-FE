@@ -131,7 +131,7 @@ export default function KinhTeXaHoi() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="flex-1">
-                        <ProgressBarPercent value={item.tienDo} color="#2563eb" height={2} />
+                        <ProgressBarPercent value={item.tienDo} color="#2563eb" height={4} />
                       </div>
                       <div className="w-10 text-right text-sm text-gray-700">{item.tienDo}%</div>
                     </div>

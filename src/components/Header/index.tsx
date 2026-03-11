@@ -8,7 +8,7 @@ import { TEN_DON_VI } from "../../constants";
 type TabID = 'tongquan' | 'congtacdang' | 'kinhtexahoi' | 'quocphonganninh';
 const tabs: { id: TabID; label: string; path: string }[] = [
   { id: 'tongquan', label: 'Tổng quan', path: '' },
-  // { id: 'congtacdang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
+  { id: 'congtacdang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
   { id: 'kinhtexahoi', label: 'Kinh tế - Xã hội', path: '/kinh-te-xa-hoi' },
   { id: 'quocphonganninh', label: 'Quốc phòng - An ninh', path: '/quoc-phong-an-ninh' },
 ];

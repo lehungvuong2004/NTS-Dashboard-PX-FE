@@ -7,6 +7,9 @@ export const useHome = () => {
   const [kinhTeXaHoiOption, setKinhTeXaHoiOption] = useState<any>(null);
   const [congAnOption, setCongAnOption] = useState<any>(null);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
+  const [thuNganSachData, setThuNganSachData] = useState<any>(null);
+  const [chiNganSachOption, setChiNganSachOption] = useState<any>(null);
+  const [chiNganSachData, setChiNganSachData] = useState<any>(null);
   const [hoSoHanhChinhOption, setHoSoHanhChinhOption] = useState<any>(null);
   const [phanAnhOption, setPhanAnhOption] = useState<any>(null);
   const [phanAnhTreHanOption, setPhanAnhTreHanOption] = useState<any>(null);
@@ -68,33 +71,12 @@ export const useHome = () => {
     ]));
     
     // lấy dữ liệu thu ngần sách
-    setThuNganSachOption(getKinhTeXaHoiOption([
-      {
-        value: 7398,
-        name: "Các khoản thu xã hưởng 100%",
-        color: "#22d3ee",
-      },
-      {
-        value: 28157,
-        name: "Các khoản thu phân chia theo tỷ lệ",
-        color: "#3b82f6",
-      },
-      {
-        value: 272604,
-        name: "Thu bổ sung cân đối",
-        color: "#22d3ee",
-      },
-      {
-        value: 256624,
-        name: "Thu bổ sung từ ngân sách cấp trên để thực hiện cải cách tiền lương",
-        color: "#7c3aed",
-      },
-      {
-        value: 188540,
-        name: "Thu bổ sung có mục tiêu",
-        color: "#8b5cf6",
-      },
-    ]));
+    setThuNganSachOption(getThuNganSachOption(thuNganSachMock));
+    setThuNganSachData(thuNganSachMock);
+    
+    // lấy dữ liệu thu ngần sách
+    setChiNganSachOption(getChiNganSachOption(chiNganSachMock));
+    setChiNganSachData(chiNganSachMock);
 
     // lấy dữ liệu hồ sơ hành chính
     setHoSoHanhChinhOption(getHoSoHanhChinhOption([
@@ -121,6 +103,9 @@ export const useHome = () => {
     kinhTeXaHoiOption,
     congAnOption,
     thuNganSachOption,
+    thuNganSachData,
+    chiNganSachOption,
+    chiNganSachData,
     hoSoHanhChinhOption,
     phanAnhOption,
     phanAnhTreHanOption,
@@ -230,10 +215,10 @@ const getHoSoHanhChinhOption = (data: { value: number, name: string, color: stri
         type: "pie",
         radius: ["50%", "90%"],
         center: ["50%", "50%"],
-        // padAngle: 3,
-        // itemStyle: {
-        //   borderRadius: 10
-        // },
+        padAngle: 3,
+        itemStyle: {
+          borderRadius: .5 * rem
+        },
         avoidLabelOverlap: false,
         label: { show: false },
         labelLine: { show: false },
@@ -278,10 +263,10 @@ const getPhanAnhOption = (data: { value: number, name: string, color: string }[]
         type: "pie",
         radius: ["50%", "90%"],
         center: ["50%", "50%"],
-        // padAngle: 3,
-        // itemStyle: {
-        //   borderRadius: 10
-        // },
+        padAngle: 3,
+        itemStyle: {
+          borderRadius: .5 * rem
+        },
         avoidLabelOverlap: false,
         label: { show: false },
         labelLine: { show: false },
@@ -331,29 +316,73 @@ const getPhanAnhTreHanOption = (data: { value: number, name: string }[]) => {
   };
 }
 
-// const getThuNganSachOption = (value: any[]) => {
-//   const rem = getRootFontSizePx();
-//   const data = value.map((item) => ({
-//     value: item.value,
-//     name: item.name,
-//     itemStyle: { color: item.color },
-//   }));
-//   return {
-//     tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
-//     series: [
-//       {
-//         type: "pie",
-//         radius: ["30%", "80%"],
-//         center: ["50%", "55%"],
-//         avoidLabelOverlap: false,
-//         label: { show: false },
-//         labelLine: { show: false },
-//         padAngle: 3,
-//         itemStyle: {
-//           borderRadius: .5 * rem
-//         },
-//         data,
-//       },
-//     ],
-//   }
-// }
+const getThuNganSachOption = (value: any[]) => {
+  const rem = getRootFontSizePx();
+  const data = value.map((item) => ({
+    value: item.value,
+    name: item.name,
+    itemStyle: { color: item.color },
+  }));
+  return {
+    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+    series: [
+      {
+        type: "pie",
+        radius: ["30%", "80%"],
+        center: ["50%", "55%"],
+        avoidLabelOverlap: false,
+        label: { show: false },
+        labelLine: { show: false },
+        padAngle: 3,
+        itemStyle: {
+          borderRadius: .5 * rem
+        },
+        data,
+      },
+    ],
+  }
+}
+
+const getChiNganSachOption = (value: any[]) => {
+  const rem = getRootFontSizePx();
+  const data = value.map((item) => ({
+    value: item.value,
+    name: item.name,
+    itemStyle: { color: item.color },
+  }));
+  return {
+    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+    series: [
+      {
+        type: "pie",
+        radius: ["30%", "80%"],
+        center: ["50%", "55%"],
+        avoidLabelOverlap: false,
+        label: { show: false },
+        labelLine: { show: false },
+        padAngle: 3,
+        itemStyle: {
+          borderRadius: .5 * rem
+        },
+        data,
+      },
+    ],
+  }
+}
+
+// mock data
+const thuNganSachMock = [
+  { value: 7.398, name: "Các khoản thu xã hưởng 100%", color: "#22d3ee" },
+  { value: 28.157, name: "Các khoản thu phân chia theo tỷ lệ", color: "#3b82f6" },
+  { value: 272.604, name: "Thu bổ sung cân đối", color: "#22d3ee" },
+  { value: 256.624, name: "Thu bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
+  { value: 188.540, name: "Thu bổ sung có mục tiêu", color: "#8b5cf6" },
+];
+
+const chiNganSachMock = [
+  { value: 950, name: "Chi đầu tư phát triển", color: "#22d3ee" },
+  { value: 286.165, name: "Tổng chi cân đối NSĐP", color: "#3b82f6" },
+  { value: 187.590, name: "Chi các chương trình mục tiêu", color: "#22d3ee" },
+  { value: 256.624, name: "Chi bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
+  { value: 21.994, name: "Dự phòng", color: "#8b5cf6" },
+];

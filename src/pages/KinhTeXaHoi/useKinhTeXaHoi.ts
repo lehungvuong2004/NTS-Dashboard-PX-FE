@@ -129,8 +129,8 @@ const createThuNganSachOption = (data: any) => {
       splitLine: { lineStyle: { color: "#e5e7eb" } },
     },
     series: [
-      { name: "Kế hoạch", type: "bar", barWidth: 24, data: yAxisDataKeHoach, itemStyle: { color: "#c3e1f8", borderRadius: [4, 4, 0, 0] } },
-      { name: "Thực hiện", type: "bar", barWidth: 24, data: yAxisDataThucHien, itemStyle: { color: "#415DC3", borderRadius: [4, 4, 0, 0] } },
+      { name: "Kế hoạch", type: "bar", barWidth: 30, data: yAxisDataKeHoach, itemStyle: { color: "#6376be", borderRadius: [4, 4, 0, 0] } },
+      { name: "Thực hiện", type: "bar", barWidth: 30, data: yAxisDataThucHien, itemStyle: { color: "#3b8465", borderRadius: [4, 4, 0, 0] } },
     ],
   }
 };

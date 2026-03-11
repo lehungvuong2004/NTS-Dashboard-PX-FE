@@ -5,7 +5,7 @@ import { useConfirmDialog, useCurrentAdminPageName } from "../../features/generr
 import { useAuth } from "../../features/auth/authHook";
 
 const menuItems = [
-  // { id: '0', name: 'Quản lý dữ liệu Công tác Đảng', path: '/admin/quan-ly-du-lieu-cong-tac-dang' },
+  { id: '0', name: 'Quản lý dữ liệu Công tác Đảng', path: '/admin/quan-ly-du-lieu-cong-tac-dang' },
   { id: '1', name: 'Quản lý dữ liệu Kinh tế xã hội', path: '/admin/quan-ly-du-lieu-kinh-te-xa-hoi' },
   { id: '2', name: 'Quản lý dữ liệu Công tác chính quyền', path: '/admin/quan-ly-du-lieu-cong-tac-chinh-quyen' },
   {
