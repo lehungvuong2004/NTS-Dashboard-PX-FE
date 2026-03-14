@@ -10,6 +10,7 @@ import QuocPhongAnNinh from "./pages/QuocPhongAnNinh";
 import AdminLayout from "./layouts/AdminLayout";
 import QuanLyTaiKhoan from "./pages/QuanLyTaiKhoan";
 import AuthLayout from "./layouts/AuthLayout";
+import QuanLyDanhMuc from "./pages/QuanLyDanhMuc";
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
+          { path: "/admin/quan-ly-danh-muc", element: <QuanLyDanhMuc /> },
           { path: "/admin/quan-ly-tai-khoan", element: <QuanLyTaiKhoan /> },
         ],
       },

@@ -1,3 +1,5 @@
+import type { BaseResponse } from "../types/api";
+
 export const waitFor = (ms: number) => {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -48,4 +50,44 @@ export const decodeJWT = (accessToken: string) => {
     console.error('No accessToken available'); // Xử lý lỗi khi không có accessToken
     return null;
   }
+}
+
+/**
+ * Mock API data list.
+ * @param data - data
+ * @param pageSize - pageSize > 0
+ * @param pageNumber - pageNumber > 0
+ * @returns BaseResponse<T[]>
+ */
+export async function getMockApiDataList<T>(data: T[], pageSize: number = 0, pageNumber: number = 1): Promise<BaseResponse<T[]>> {
+  if (pageSize <= 0 || pageNumber <= 0) {
+    return Promise.resolve({
+      status: 400,
+      message: "pageSize or pageNumber is not valid (pageSize > 0, pageNumber > 0)",
+      data: null,
+      pageNumber: null,
+      pageSize: null,
+      itemCount: null,
+      pageCount: null,
+    });
+  }
+
+  const itemCount = data.length;
+  const pageCount = pageSize > 0 ? Math.ceil(itemCount / pageSize) : 1;
+  const safePage = Math.max(1, Math.min(pageNumber, pageCount || 1));
+
+  const slicedData =
+    pageSize > 0
+      ? data.slice((safePage - 1) * pageSize, safePage * pageSize)
+      : data;
+
+  return Promise.resolve({
+    status: 200,
+    message: "Success",
+    data: slicedData,
+    pageCount,
+    itemCount,
+    pageSize,
+    pageNumber: safePage,
+  });
 }

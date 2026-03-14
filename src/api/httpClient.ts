@@ -1,0 +1,85 @@
+import { useAuthStore } from "../features/auth/authStore";
+
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+const DEFAULT_TIMEOUT = 15000
+
+interface RequestOptions extends RequestInit {
+  timeout?: number
+}
+
+const getToken = (): string | null => useAuthStore.getState().token;
+
+async function request<T>(url: string, options: RequestOptions = {}): Promise<T> {
+
+  const { timeout = DEFAULT_TIMEOUT, ...fetchOptions } = options
+
+  const controller = new AbortController()
+  const id = setTimeout(() => controller.abort(), timeout)
+
+  try {
+    const token = getToken();
+    const response = await fetch(BASE_URL + url, {
+      ...fetchOptions,
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: token ? `Bearer ${token}` : "",
+        ...(fetchOptions.headers || {})
+      }
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`HTTP ${response.status}: ${text}`);
+    }
+
+    const contentType = response.headers.get("content-type");
+    if (contentType?.includes("application/json")) {
+      return await response.json();
+    }
+
+    return (await response.blob()) as unknown as T;
+  } catch (error) {
+    if ((error as any).name === "AbortError") throw new Error("Request timeout");
+    throw error;
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+//#region fetch with auth token
+export const get = <T>(url: string) => request<T>(url, { method: "GET" });
+
+export const post = <T>(url: string, body?: unknown) => request<T>(url, { method: "POST", body: JSON.stringify(body) });
+
+export const put = <T>(url: string, body?: unknown) => request<T>(url, { method: "PUT", body: JSON.stringify(body) });
+
+export const del = <T>(url: string) => request<T>(url, { method: "DELETE" });
+
+export const upload = async <T>(url: string, formData: FormData) => {
+  const token = getToken();
+  const response = await fetch(BASE_URL + url, {
+    method: "POST",
+    headers: {
+      Authorization: token ? `Bearer ${token}` : ""
+    },
+    body: formData
+  });
+
+  if (!response.ok) throw new Error("Upload failed");
+
+  return response.json() as Promise<T>;
+}
+
+export const download = async (url: string, filename: string) => {
+  const response = await fetch(BASE_URL + url);
+  if (!response.ok) throw new Error("Download failed");
+
+  const blob = await response.blob();
+
+  const link = document.createElement("a");
+  link.href = window.URL.createObjectURL(blob);
+  link.download = filename;
+  link.click();
+}
+//#endregion

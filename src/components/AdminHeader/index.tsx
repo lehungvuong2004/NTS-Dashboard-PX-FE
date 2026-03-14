@@ -3,20 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useConfirmationActions, useCurrentAdminPageNameActions, useCurrentAdminPageNameSelector } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
+import { MENU_ITEMS } from "../../constants";
 
-const menuItems = [
-  { id: '0', name: 'Quản lý dữ liệu Công tác Đảng', path: '/admin/quan-ly-du-lieu-cong-tac-dang' },
-  { id: '1', name: 'Quản lý dữ liệu Kinh tế xã hội', path: '/admin/quan-ly-du-lieu-kinh-te-xa-hoi' },
-  { id: '2', name: 'Quản lý dữ liệu Công tác chính quyền', path: '/admin/quan-ly-du-lieu-cong-tac-chinh-quyen' },
-  {
-    id: '3',
-    name: 'Hệ thống',
-    children: [
-      { id: '3_0', name: 'Quản lý tài khoản', path: '/admin/quan-ly-tai-khoan' },
-      { id: '3_1', name: 'Phân quyền', path: '/admin/phan-quyen' },
-    ],
-  }
-]
+const menuItems = MENU_ITEMS;
 
 export default function AdminHeader() {
   const navigate = useNavigate();
@@ -55,7 +44,7 @@ export default function AdminHeader() {
   }
 
   return (
-    <header className="flex justify-between items-center bg-white shadow-md px-8 py-4">
+    <header className="flex justify-between items-center bg-white shadow-md pl-4 pr-8 py-4">
       <div className="flex items-center gap-3">
         <div className="text-2xl font-bold text-gray-600">{currentAdminPageName}</div>
       </div>
