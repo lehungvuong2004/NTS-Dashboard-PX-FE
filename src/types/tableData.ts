@@ -1,12 +1,12 @@
 export interface FilterOptions {
-  searchText: string;
-  pageSize: number;
-  pageNumber: number;
+  keyword: string;
+  size: number;
+  page: number;
 }
 
 export interface Pagination {
-  itemCount: number;
-  pageCount: number;
+  countItems: number;
+  countPages: number;
   pageNumber: number;
   pageSize: number;
 }

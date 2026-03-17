@@ -67,14 +67,14 @@ export async function getMockApiDataList<T>(data: T[], pageSize: number = 0, pag
       data: null,
       pageNumber: null,
       pageSize: null,
-      itemCount: null,
-      pageCount: null,
+      countItems: null,
+      countPages: null,
     });
   }
 
-  const itemCount = data.length;
-  const pageCount = pageSize > 0 ? Math.ceil(itemCount / pageSize) : 1;
-  const safePage = Math.max(1, Math.min(pageNumber, pageCount || 1));
+  const countItems = data.length;
+  const countPages = pageSize > 0 ? Math.ceil(countItems / pageSize) : 1;
+  const safePage = Math.max(1, Math.min(pageNumber, countPages || 1));
 
   const slicedData =
     pageSize > 0
@@ -85,8 +85,8 @@ export async function getMockApiDataList<T>(data: T[], pageSize: number = 0, pag
     status: 200,
     message: "Success",
     data: slicedData,
-    pageCount,
-    itemCount,
+    countPages,
+    countItems,
     pageSize,
     pageNumber: safePage,
   });

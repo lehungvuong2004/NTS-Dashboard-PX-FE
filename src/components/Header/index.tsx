@@ -4,33 +4,38 @@ import { Icon } from '@iconify/react';
 import { useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
 import { CATEGORIES, TEN_DON_VI } from "../../constants";
-
-type TabID = 'tong_quan' | 'cong_tac_dang' | 'kinh_te_xa_hoi' | 'quoc_phong_an_ninh';
-const MockTabs: { id: TabID; label: string; path: string }[] = [
-  { id: 'tong_quan', label: 'Tổng quan', path: '' },
-  { id: 'cong_tac_dang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
-  { id: 'kinh_te_xa_hoi', label: 'Kinh tế - Xã hội', path: '/kinh-te-xa-hoi' },
-  { id: 'quoc_phong_an_ninh', label: 'Quốc phòng - An ninh', path: '/quoc-phong-an-ninh' },
-];
+import { getDanhMucDashboardList } from "../../api/danhMucApi";
+import { ResponseStatus } from "../../enums";
+import type { CategoryID } from "../../types";
 
 export default function Header() {
-  const [tabs, setTabs] = useState<{ id: TabID; label: string; path: string; icon: string }[]>([]);
+  const [tabs, setTabs] = useState<{ id: CategoryID; label: string; path: string; icon: string }[]>([]);
   const navigate = useNavigate();
   const location = useLocation();
   const { showConfirm } = useConfirmationActions();
   const { isAuthenticated, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<TabID>();
+  const [activeTab, setActiveTab] = useState<CategoryID>();
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
-    setTabs(MockTabs.map((tab) => ({ ...tab, icon: CATEGORIES.find((category) => category.id === tab.id)?.icon || '' })));
-
-    // init active tab
-    const currentPath = tabs.find((tab) => tab.path === location.pathname);
-    setActiveTab(currentPath?.id || 'tong_quan');
+    (async () => {
+      const response = await getDanhMucDashboardList();
+      if (response.status === ResponseStatus.SUCCESS) {
+        const maDanhMucList: CategoryID[] = response.data.filter((item: any) => item.isHienThi).map((item: any) => item.ma as CategoryID);
+        const preTabs = CATEGORIES.filter(item => maDanhMucList.includes(item.id));
+        setTabs(preTabs);
+        const currentPath = preTabs.find((tab) => tab.path === location.pathname);
+        if (!currentPath) {
+          navigate('/');
+          setActiveTab('tong_quan');
+        } else {
+          setActiveTab(currentPath.id);
+        }
+      }
+    })();
   }, []);
 
-  const selectTab = (tabId: TabID) => {
+  const selectTab = (tabId: CategoryID) => {
     setActiveTab(tabId);
     navigate(tabs.find((tab) => tab.id === tabId)?.path || '');
   };
@@ -50,7 +55,7 @@ export default function Header() {
   }
 
   const handlePressDataManagement = () => {
-    navigate('/admin/quan-ly-tai-khoan');
+    navigate('/admin/quan-ly-danh-muc');
   }
 
   const renderDesktop = () => 

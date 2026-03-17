@@ -1,45 +1,71 @@
-import { useState, useCallback, useEffect } from "react";
-import { getDanhMucList } from "../../api/danhMucApi";
+import { useState, useEffect } from "react";
+import { getDanhMucList, updateDanhMuc } from "../../api/danhMucApi";
 import type { FilterOptions, Pagination } from "../../types/tableData";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
+import { toast } from "sonner";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 
 export const useQuanLyDanhMuc = () => {
+  const { showLoading, hideLoading } = useLoadingActions();
   const [data, setData] = useState<any>([]);
   const [paginatedData, setPaginatedData] = useState<Pagination>({
     pageSize: DEFAULT_PAGE_SIZE,
     pageNumber: 1,
-    pageCount: 0,
-    itemCount: 0,
+    countPages: 0,
+    countItems: 0,
   });
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({
-    searchText: "",
-    pageSize: DEFAULT_PAGE_SIZE,
-    pageNumber: 1,
+    keyword: "",
+    size: DEFAULT_PAGE_SIZE,
+    page: 1,
   });
 
   useEffect(() => {
     (async () => {
-      const res = await getDanhMucList(filterOptions.searchText, filterOptions.pageSize, filterOptions.pageNumber);
-      const prePaginatedData = {
-        pageSize: res.pageSize ?? DEFAULT_PAGE_SIZE,
-        pageNumber: res.pageNumber ?? 1,
-        pageCount: res.pageCount ?? 0,
-        itemCount: res.itemCount ?? 0,
-      };
-      const preData = res?.data?.map((item: any, index: number) => ({ ...item, index: (index + 1) + (prePaginatedData.pageNumber - 1) * (prePaginatedData.pageSize ?? DEFAULT_PAGE_SIZE) })) ?? [];
-      setPaginatedData({ ...prePaginatedData });
-      setData([ ...preData ]);
+      showLoading();
+      await handleGetData();
+      hideLoading();
     })();
-  }, [filterOptions]);
+  }, []);
 
-  const handleSearch = useCallback(async (searchText: string) => {
-    setFilterOptions({ ...filterOptions, searchText: searchText, pageNumber: 1 });
-  }, []);
-  const handlePageChange = useCallback((page: number) => setFilterOptions({ ...filterOptions, pageNumber: page }), []);
-  const handleToggleHienThi = useCallback(async (id: string) => {
-    console.log("id:", id);
-    // update data
-  }, []);
+  const handleGetData = async () => {
+    const response = await getDanhMucList(filterOptions.keyword, filterOptions.size, filterOptions.page);
+    const prePaginatedData = {
+      pageSize: response.pageSize ?? DEFAULT_PAGE_SIZE,
+      pageNumber: response.pageNumber ?? 1,
+      countPages: response.countPages ?? 0,
+      countItems: response.countItems ?? 0,
+    };
+    const preData = response?.data?.map((item: any, index: number) => ({ ...item, index: (index + 1) + (prePaginatedData.pageNumber - 1) * (prePaginatedData.pageSize ?? DEFAULT_PAGE_SIZE) })) ?? [];
+    setPaginatedData({ ...prePaginatedData });
+    setData([ ...preData ]);
+  };
+
+  const handleSearch = async () => {
+    showLoading();
+    await handleGetData();
+    hideLoading();
+  };
+
+  const handlePageChange = async (page: number) => {
+    showLoading();
+    setFilterOptions({ ...filterOptions, page: page });
+    await handleGetData();
+    hideLoading();
+  };
+
+  const handleToggleHienThi = async (id: string) => {
+    const danhMuc = data.find((item: any) => item.id === id);
+    if (danhMuc) {
+      showLoading();
+      const response = await updateDanhMuc(id, { isHienThi: !danhMuc.isHienThi, cauHinh: danhMuc.cauHinh });
+      if (response.status === 200) {
+        toast.success("Cập nhật thành công");
+        await handleGetData();
+      }
+      hideLoading();
+    }
+  };
 
   return {
     data,

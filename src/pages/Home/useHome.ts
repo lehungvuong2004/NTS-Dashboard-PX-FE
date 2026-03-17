@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
-import { getHoSoById } from "./api";
 
 export const useHome = () => {
   const { showLoading, hideLoading } = useLoadingActions();
@@ -16,13 +15,6 @@ export const useHome = () => {
   const [phanAnhTreHanOption, setPhanAnhTreHanOption] = useState<any>(null);
 
   useEffect(() => {
-    const test = async () => {
-      const response = await getHoSoById("6b47fa5b-5278-4d74-98aa-cd589ba920dc");
-      console.log("testtttttttt:", response);
-    };
-    test();
-
-
     showLoading();
     setTimeout(() => hideLoading(), 2000)
     

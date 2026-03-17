@@ -171,8 +171,8 @@ export default function Home() {
             />}
           </div>
           <div className="flex flex-col gap-2 flex-1">
-            {thuNganSachData?.map((item: any) => (
-              <div className="flex justify-between gap-2">
+            {thuNganSachData?.map((item: any, index: number) => (
+              <div key={index} className="flex justify-between gap-2">
                 <span className="text-gray-800">
                   <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: item.color }} />
                   {item.name}
@@ -197,8 +197,8 @@ export default function Home() {
             />}
           </div>
           <div className="flex flex-col gap-2 flex-1">
-            {chiNganSachData?.map((item: any) => (
-              <div className="flex justify-between gap-2">
+            {chiNganSachData?.map((item: any, index: number) => (
+              <div key={index} className="flex justify-between gap-2">
                 <span className="text-gray-800">
                   <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: item.color }} />
                   {item.name}

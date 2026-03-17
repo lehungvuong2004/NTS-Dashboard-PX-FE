@@ -1,17 +1,9 @@
-import { getMockApiDataList } from "../utils";
+import { get, put } from "./httpClient";
+import type { BaseResponse } from "../types";
+import { DEFAULT_PAGE_SIZE } from "../constants";
 
-export const getDanhMucList = async (searchValue: string, pageSize: number = 0, pageNumber: number = 1) => {
-    const response = await getMockApiDataList(MOCK_DATA, pageSize, pageNumber);
-    const dataRes = response.data;
-    return {
-        ...response,
-        data: dataRes?.filter((item: { ten: string; }) => item.ten.toLowerCase().includes(searchValue.toLowerCase())),
-    };
-}
+const MA_DON_VI = import.meta.env.VITE_MA_DON_VI ?? '';
 
-const MOCK_DATA = [
-    { id: "1", ten: "Tổng quan", duongDan: "/tong-quan", isHienThi: true },
-    { id: "2", ten: "Công tác Đảng", duongDan: "/cong-tac-dang", isHienThi: true },
-    { id: "3", ten: "Kinh tế xã hội", duongDan: "/kinh-te-xa-hoi", isHienThi: true },
-    { id: "4", ten: "Quốc phòng - An ninh", duongDan: "/quoc-phong-an-ninh", isHienThi: true },
-  ]
+export const getDanhMucDashboardList = async (): Promise<BaseResponse<any>> => await get<BaseResponse<any>>(`/danh-muc?maDonVi=${MA_DON_VI}`);
+export const getDanhMucList = async (keyword: string, size: number = DEFAULT_PAGE_SIZE, page: number = 1): Promise<BaseResponse<any>> => await get<BaseResponse<any>>(`/danh-muc/search?maDonVi=${MA_DON_VI}&keyword=${keyword}&size=${size}&page=${page}`);
+export const updateDanhMuc = async (id: string, data: { isHienThi: boolean, cauHinh: string }): Promise<BaseResponse<any>> => await put<BaseResponse<any>>(`/danh-muc/${id}`, data);

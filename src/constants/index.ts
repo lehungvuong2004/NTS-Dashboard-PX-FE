@@ -1,11 +1,10 @@
-/**
- * Tên đơn vị (phường/xã) - lấy từ .env, dùng cho Header, Sidebar, Login, ...
- */
+import type { CategoryID } from "../types";
+
 export const TEN_DON_VI = import.meta.env.VITE_TEN_DON_VI ?? "Phường A Bê Xê";
 
 export const DEFAULT_PAGE_SIZE = 20;
 
-export const MENU_ITEMS = [
+export const MENU_ITEMS_DRAFT = [
   { id: "0", name: "Quản lý danh mục", path: "/admin/quan-ly-danh-muc", icon: "mdi:file-document-outline" },
   { id: "1", name: "Quản lý dữ liệu Công tác Đảng", path: "/admin/quan-ly-du-lieu-cong-tac-dang", icon: "mdi:file-document-outline" },
   { id: "2", name: "Quản lý dữ liệu Kinh tế xã hội", path: "/admin/quan-ly-du-lieu-kinh-te-xa-hoi", icon: "mdi:file-document-outline" },
@@ -21,9 +20,13 @@ export const MENU_ITEMS = [
   },
 ];
 
-export const CATEGORIES = [
-  { id: "tong_quan", name: "Tổng quan", path: "", icon: "ix:element-filled" },
-  { id: "cong_tac_dang", name: "Công tác Đảng", path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
-  { id: "kinh_te_xa_hoi", name: "Kinh tế - Xã hội", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
-  { id: "quoc_phong_an_ninh", name: "Quốc phòng - An ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
+export const MENU_ITEMS = [
+  { id: "0", name: "Quản lý danh mục", path: "/admin/quan-ly-danh-muc", icon: "mdi:file-document-outline" },
+];
+
+export const CATEGORIES: { id: CategoryID; label: string; path: string; icon: string }[] = [
+  { id: "tong_quan", label: "Tổng quan", path: "", icon: "ix:element-filled" },
+  { id: "cong_tac_dang", label: "Công tác Đảng", path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
+  { id: "kinh_te_xa_hoi", label: "Kinh tế - Xã hội", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
+  { id: "quoc_phong_an_ninh", label: "Quốc phòng - An ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
 ];

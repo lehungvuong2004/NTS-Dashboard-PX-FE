@@ -4,6 +4,6 @@ export interface BaseResponse<T> {
   data: T | null;
   pageNumber?: number | null;
   pageSize?: number | null;
-  itemCount?: number | null;
-  pageCount?: number | null;
+  countItems?: number | null;
+  countPages?: number | null;
 }

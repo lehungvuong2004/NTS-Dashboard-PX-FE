@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import IKnowPopup from "../../components/IKnowPopup";
 import { useAuth } from "../../features/auth/authHook";
 import { useEffect } from "react";
 
@@ -16,6 +17,7 @@ export default function MainLayout() {
         </main>
       </div>
       <Footer />
+      <IKnowPopup />
     </div>
   );
 }

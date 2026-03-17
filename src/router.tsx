@@ -35,7 +35,6 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { path: "/admin/quan-ly-danh-muc", element: <QuanLyDanhMuc /> },
-          { path: "/admin/quan-ly-tai-khoan", element: <QuanLyTaiKhoan /> },
         ],
       },
       { path: "*", element: <NotFound /> },
