@@ -28,12 +28,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="grid grid-cols-3 gap-4">
-      <div className="col-span-1 flex flex-col pr-3 border-r border-white/50">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 md:mb-0">
+      <div className="col-span-1 md:col-span-1 flex flex-col pr-3 border-r border-white/50">
         <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
         <span className="text-gray-700">{date}</span>
       </div>
-      <div className="col-span-2 flex justify-end gap-2 text-base">
+      <div className="col-span-1 md:col-span-2 flex justify-end gap-2 text-base">
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">
           <Icon className="text-blue-600" icon="si:bar-chart-fill" width="1rem" height="1rem" />
           Hồ sơ đúng hạn:
@@ -45,7 +45,7 @@ export default function Home() {
           <span className="font-semibold text-green-600">0 vụ hình sự</span>
         </div>
       </div>
-      <div className="col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600 shrink-0" icon="solar:users-group-two-rounded-bold" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Công tác Đảng</span>
@@ -89,7 +89,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Đầu tư công</span>
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="ri:police-badge-fill" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Công an - Quốc phòng an ninh</span>
@@ -157,7 +157,7 @@ export default function Home() {
           />}
         </div>
       </div>
-      <div className="col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Thu ngân sách <span className="text-base font-normal italic">(triệu VNĐ)</span></span>
@@ -183,7 +183,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Chi ngân sách <span className="text-base font-normal italic">(triệu VNĐ)</span></span>
@@ -209,7 +209,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="icon-park-solid:folder" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Hồ sơ hành chính</span>
@@ -256,28 +256,28 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-3 card p-4">
+      <div className="col-span-1 md:col-span-3 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="line-md:chat-filled" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Phản ánh kiến nghị</span>
         </div>
-        <div className="flex gap-16">
+        <div className="flex flex-col md:flex-row gap-16">
           <div className="flex flex-col gap-2 pl-4">
-            <div className="h-55 w-55">
+            <div className="h-55 w-full">
               {phanAnhOption != null && <ReactECharts
                 option={phanAnhOption}
                   style={{ height: "100%", width: "100%" }}
                   opts={{ renderer: "canvas" }}
                 />}
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between md:mx-0 mx-40">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-teal-500" />
                 <span className="text-gray-700">Đã xử lý</span>
               </div>
               <span className="font-semibold text-gray-900">111</span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between md:mx-0 mx-40">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-teal-200" />
                 <span className="text-gray-700">Đang xử lý</span>
@@ -297,12 +297,12 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-3 card p-4">
+      <div className="col-span-1 md:col-span-3 card p-4">
         <div className="flex items-center gap-2 mb-8">
           <Icon className="text-blue-600" icon="streamline-sharp:star-badge-solid" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Đánh giá chung &amp; Điểm nổi bật {year}</span>
         </div>
-        <div className="grid grid-flow-col grid-rows-3 gap-8 text-sm">
+        <div className="grid grid-cols-1 md:grid-flow-col md:grid-rows-3 gap-8 text-sm">
           <div className="flex gap-4">
             <Icon icon="solar:chat-square-arrow-bold" width="3rem" height="3rem"
               className="text-green-600 bg-green-100 rounded-full p-3" />

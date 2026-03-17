@@ -3,17 +3,18 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth } from "../../features/auth/authHook";
-import { TEN_DON_VI } from "../../constants";
+import { CATEGORIES, TEN_DON_VI } from "../../constants";
 
-type TabID = 'tongquan' | 'congtacdang' | 'kinhtexahoi' | 'quocphonganninh';
-const tabs: { id: TabID; label: string; path: string }[] = [
-  { id: 'tongquan', label: 'Tổng quan', path: '' },
-  { id: 'congtacdang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
-  { id: 'kinhtexahoi', label: 'Kinh tế - Xã hội', path: '/kinh-te-xa-hoi' },
-  { id: 'quocphonganninh', label: 'Quốc phòng - An ninh', path: '/quoc-phong-an-ninh' },
+type TabID = 'tong_quan' | 'cong_tac_dang' | 'kinh_te_xa_hoi' | 'quoc_phong_an_ninh';
+const MockTabs: { id: TabID; label: string; path: string }[] = [
+  { id: 'tong_quan', label: 'Tổng quan', path: '' },
+  { id: 'cong_tac_dang', label: 'Công tác Đảng', path: '/cong-tac-dang' },
+  { id: 'kinh_te_xa_hoi', label: 'Kinh tế - Xã hội', path: '/kinh-te-xa-hoi' },
+  { id: 'quoc_phong_an_ninh', label: 'Quốc phòng - An ninh', path: '/quoc-phong-an-ninh' },
 ];
 
 export default function Header() {
+  const [tabs, setTabs] = useState<{ id: TabID; label: string; path: string; icon: string }[]>([]);
   const navigate = useNavigate();
   const location = useLocation();
   const { showConfirm } = useConfirmationActions();
@@ -22,21 +23,11 @@ export default function Header() {
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
+    setTabs(MockTabs.map((tab) => ({ ...tab, icon: CATEGORIES.find((category) => category.id === tab.id)?.icon || '' })));
+
     // init active tab
     const currentPath = tabs.find((tab) => tab.path === location.pathname);
-    setActiveTab(currentPath?.id || 'tongquan');
-
-    // // lấy ticker data
-    // setTickerData([
-    //   "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
-    //   "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
-    //   "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
-    //   "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
-    //   "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
-    //   "📊 Thu ngân sách đạt 15,2% kế hoạch (64,9/427 tỷ)",
-    //   "✅ Tỷ lệ hồ sơ đúng hạn: 99,3%",
-    //   "🔒 An ninh trật tự: 0 vụ hình sự, 11/12 tin báo đã xử lý",
-    // ]);
+    setActiveTab(currentPath?.id || 'tong_quan');
   }, []);
 
   const selectTab = (tabId: TabID) => {
@@ -62,8 +53,8 @@ export default function Header() {
     navigate('/admin/quan-ly-tai-khoan');
   }
 
-  return (
-    <header className="flex justify-between items-center gap-4 bg-blue-900 px-8">
+  const renderDesktop = () => 
+    <header className="hidden md:flex justify-between items-center gap-4 bg-blue-900 px-8">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
@@ -102,6 +93,50 @@ export default function Header() {
           {tickerData.map((item, index) => <span key={index} className="mx-8">{item}</span>)}
         </div>
       </div> */}
-    </header>
+    </header>;
+
+  const renderMobile = () => 
+    <header className="relative flex md:hidden justify-between items-center gap-4 px-8 py-4 shadow-md">
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 rounded-full">
+          <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
+        </div>
+        <div className="flex flex-col">
+          <h1 className="text-xl font-bold text-blue-900">UBND {TEN_DON_VI.toUpperCase()}</h1>
+          <span className="text-base text-blue-900">BẢNG THÔNG TIN TỔNG HỢP</span>
+        </div>
+      </div>
+      {/* {isAuthenticated
+      ? <div className="flex items-center gap-4">
+        <div className="cursor-pointer" onClick={handlePressDataManagement}>
+          <Icon className="text-blue-900" icon="fluent:data-usage-edit-24-regular" width="2rem" height="2rem" />
+        </div>
+        <div className="bg-red-600 rounded-lg p-2 border border-red-600 cursor-pointer" onClick={handlePressLogout}>
+          <Icon className="text-red-50" icon="material-symbols:logout" width="1.5rem" height="1.5rem" />
+        </div>
+      </div>
+      : <div className="rounded-lg p-2 border border-blue-900 cursor-pointer" onClick={handlePressLogin}>
+          <Icon className="text-blue-900" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
+      </div>} */}
+      <div className="absolute bottom-[calc(-100vh+6rem)] left-0 w-full z-10 px-4 overflow-x-auto scrollbar-hide">
+        <div className="flex items-center gap-2 bg-white border-t-2 border-gray-100 shadow-md rounded-xl p-2 min-w-max">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => selectTab(tab.id)}
+              className={`flex items-center justify-center flex-1 gap-2 text-sm text-blue-900 rounded-xl min-w-fit px-4 py-2 ${ activeTab === tab.id ? 'text-white bg-blue-900' : '' }`}>
+              <Icon className={`${ activeTab === tab.id ? 'text-white' : 'text-blue-900' }`} icon={tab.icon} width="1.5rem" height="1.5rem" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </header>;
+
+  return (
+    <>
+      {renderDesktop()}
+      {renderMobile()}
+    </>
   );
 }

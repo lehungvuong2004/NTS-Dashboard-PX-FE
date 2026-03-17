@@ -1,6 +1,6 @@
 import { getMockApiDataList } from "../utils";
 
-export const getQuanLyDanhMucList = async (searchValue: string, pageSize: number = 0, pageNumber: number = 1) => {
+export const getDanhMucList = async (searchValue: string, pageSize: number = 0, pageNumber: number = 1) => {
     const response = await getMockApiDataList(MOCK_DATA, pageSize, pageNumber);
     const dataRes = response.data;
     return {

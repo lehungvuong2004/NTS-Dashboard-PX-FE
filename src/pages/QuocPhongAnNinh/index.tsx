@@ -78,7 +78,7 @@ export default function QuocPhongAnNinh() {
     </div>
   );
 
-  return <div className="grid grid-cols-2 gap-4">
+  return <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16 md:mb-0">
     {renderCongAn()}
     {renderQuanSu()}
   </div>;

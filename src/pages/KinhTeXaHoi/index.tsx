@@ -17,7 +17,7 @@ export default function KinhTeXaHoi() {
   } = useKinhTeXaHoi();
 
   const renderOverview = () => <>
-    <div className="col-span-2 card p-6 flex flex-col gap-2">
+    <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
       <div className="text-gray-600">Kế hoạch năm 2026</div>
       <div className="text-4xl font-bold text-gray-900">
         {overviewData?.keHoach ? formatToTy(overviewData?.keHoach) : '---'}
@@ -28,11 +28,11 @@ export default function KinhTeXaHoi() {
           </span>}
       </div>
     </div>
-    <div className="col-span-2 card p-6 flex flex-col gap-2">
+    <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
       <div className="text-gray-600">Thực hiện</div>
       <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatToTy(overviewData?.thucHien) : '---'}</div>
     </div>
-    <div className="col-span-2 card p-6 flex justify-between items-end bg-blue-50/50!">
+    <div className="col-span-2 md:col-span-2 card p-6 flex justify-between items-end bg-blue-50/50!">
       <div className="flex flex-col gap-2">
         <div className="text-gray-600">TỶ LỆ HOÀN THÀNH</div>
         <div className="text-4xl font-bold text-blue-800/85">{overviewData?.tyLe ?? '---'}%</div>
@@ -45,16 +45,16 @@ export default function KinhTeXaHoi() {
   </>
 
   const renderThuNganSach = () => (
-    <div className="col-span-6 card p-4">
+    <div className="col-span-2 md:col-span-6 card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Chi tiết thu ngân sách (Phân tích theo khoản mục)</div>
       </div>
-      <div className="grid grid-cols-5 gap-4">
-        <div className="col-span-3 min-h-[280px]">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="col-span-1 md:col-span-3 min-h-[280px]">
           {thuNganSachOption != null && <ReactECharts option={thuNganSachOption ?? { series: [] }} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}
         </div>
-        <div className="col-span-2 flex flex-col">
+        <div className="col-span-1 md:col-span-2 flex flex-col">
           {chiTietThuList.map((item: any, index: number) => {
             let statusTextClass = '';
             let statusBgClass = '';
@@ -87,7 +87,7 @@ export default function KinhTeXaHoi() {
   )
 
   const renderDauTuCong = () => (
-    <div className="col-span-6 card p-4">
+    <div className="col-span-2 md:col-span-6 card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">
@@ -102,7 +102,7 @@ export default function KinhTeXaHoi() {
               <th className="px-4 py-2 text-left">THÔNG TIN DỰ ÁN</th>
               <th className="px-4 py-2 text-center">NGÂN SÁCH</th>
               <th className="px-4 py-2 text-left">TIẾN ĐỘ THI CÔNG</th>
-              <th className="px-4 py-2 text-right">TRẠNG THÁI</th>
+              <th className="px-4 py-2 text-right min-w-35">TRẠNG THÁI</th>
             </tr>
           </thead>
           <tbody>
@@ -154,7 +154,7 @@ export default function KinhTeXaHoi() {
   )
 
   const renderChuyenDoiSo = () => (
-    <div className="col-span-3 card p-4">
+    <div className="col-span-2 md:col-span-3 card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Chuyển đổi số</div>
@@ -296,7 +296,6 @@ export default function KinhTeXaHoi() {
           </div>
         </div>
       </div>
-
       <div className="text-base text-gray-900 mb-2">Đang xử lý: <span className="text-2xl font-bold ml-2">{khieuNaiData?.dangXuLy ?? '---'}</span></div>
       <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3 mb-4">
         <div className="flex-1 text-center border-r border-gray-200">
@@ -319,64 +318,16 @@ export default function KinhTeXaHoi() {
           <div className="text-xl font-bold text-red-600">{khieuNaiData?.daXuLyQuaHan ?? '---'}</div>
         </div>
       </div>
-
-      {/* <div className="text-sm mb-6">
-        <div className="flex justify-between items-center">
-          <span className="text-base font-bold text-gray-900 mb-3">Đang xử lý</span>
-          <span className="text-base font-bold text-blue-900">{khieuNaiData?.dangXuLy ?? '---'}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-yellow-600">Trong hạn</span>
-          <span className="font-semibold text-yellow-600">{khieuNaiData?.dangXuLyTrongHan ?? '---'}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-red-600">Trễ hạn</span>
-          <span className="font-semibold text-red-600">{khieuNaiData?.dangXuLyQuaHan ?? '---'}</span>
-        </div>
-      </div>
-      <div className="text-sm mb-6">
-        <div className="flex justify-between items-center">
-          <span className="text-base font-bold text-gray-900 mb-3">Đã xử lý</span>
-          <span className="text-base font-bold text-blue-900">{khieuNaiData?.daXuLy ?? '---'}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-green-600">Đúng hạn</span>
-          <span className="font-semibold text-green-600">{khieuNaiData?.daXuLyDungHan ?? '---'}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-red-600">Trễ hạn</span>
-          <span className="font-semibold text-red-600">{khieuNaiData?.daXuLyQuaHan ?? '---'}</span>
-        </div>
-      </div> */}
-
-
-      {/* <div className="grid grid-cols-2 gap-3 mb-4">
-        <div className="flex flex-col gap-1 bg-blue-50 rounded-xl border border-blue-100 p-4">
-          <div className="flex items-center gap-2 text-xs font-medium text-blue-800 uppercase tracking-wide">
-            <Icon icon="mdi:earth" width="1rem" height="1rem" />
-            ĐANG XỬ LÝ
-          </div>
-          <div className="text-2xl font-bold text-blue-700">{khieuNaiData.dangXuLy ?? '---'}</div>
-        </div>
-        <div className="flex flex-col gap-1 bg-gray-50 rounded-xl border border-gray-200 p-4">
-          <div className="flex items-center gap-2 text-xs font-medium text-gray-600 uppercase tracking-wide">
-            <Icon icon="mdi:office-building-outline" width="1rem" height="1rem" />
-            ĐÃ XỬ LÝ
-          </div>
-          <div className="text-2xl font-bold text-gray-800">{khieuNaiData.daXuLy ?? '---'}</div>
-        </div>
-      </div> */}
-      
     </div>
   )
 
   return (
-    <div className="grid grid-cols-6 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
       {renderOverview()}
       {renderThuNganSach()}
       {renderDauTuCong()}
       {renderChuyenDoiSo()}
-      <div className="col-span-3 flex flex-col gap-4">
+      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
         {renderPhanAnhKienNghi()}
         {renderKhieuNai()}
       </div>

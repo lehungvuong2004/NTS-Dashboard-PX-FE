@@ -99,13 +99,15 @@ const createThuNganSachOption = (data: any) => {
   const xAxisData = data.map((item: any) => item.label);
   const yAxisDataKeHoach = data.map((item: any) => Math.round((item.keHoach / 1_000_000_000) * 10) / 10);
   const yAxisDataThucHien = data.map((item: any) => Math.round((item.thucHien / 1_000_000_000) * 10) / 10);
+  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
+  const rotateLabels = windowWidth <= 430;
 
   return {
     grid: { left: 48, right: 16, top: 24, bottom: 56 },
     tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
     legend: {
       data: ["Kế hoạch", "Thực hiện"],
-      bottom: 8,
+      bottom: 0,
       itemGap: 16,
       textStyle: { fontSize: 11 },
       itemWidth: 12,
@@ -116,7 +118,7 @@ const createThuNganSachOption = (data: any) => {
       data: xAxisData,
       axisTick: { alignWithLabel: true },
       axisLine: { lineStyle: { color: "#e5e7eb" } },
-      axisLabel: { color: "#4b5563", fontSize: 10, interval: 0 },
+      axisLabel: { color: "#4b5563", fontSize: 10, interval: 0, ...(rotateLabels && { rotate: 45 }) },
     },
     yAxis: {
       type: "value",
@@ -129,8 +131,8 @@ const createThuNganSachOption = (data: any) => {
       splitLine: { lineStyle: { color: "#e5e7eb" } },
     },
     series: [
-      { name: "Kế hoạch", type: "bar", barWidth: 30, data: yAxisDataKeHoach, itemStyle: { color: "#6376be", borderRadius: [4, 4, 0, 0] } },
-      { name: "Thực hiện", type: "bar", barWidth: 30, data: yAxisDataThucHien, itemStyle: { color: "#3b8465", borderRadius: [4, 4, 0, 0] } },
+      { name: "Kế hoạch", type: "bar", barWidth: 20, data: yAxisDataKeHoach, itemStyle: { color: "#6376be", borderRadius: [4, 4, 0, 0] } },
+      { name: "Thực hiện", type: "bar", barWidth: 20, data: yAxisDataThucHien, itemStyle: { color: "#3b8465", borderRadius: [4, 4, 0, 0] } },
     ],
   }
 };
@@ -139,12 +141,14 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
   const rem = getRootFontSizePx();
   const list = Array.isArray(data) ? data : [];
   const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
+  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
+  const rotateLabels = windowWidth <= 430;
   return {
     tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
     graphic: [
       {
         type: "text",
-        left: "44%",
+        left: rotateLabels ? "40%" : "44%",
         top: "43%",
         style: {
           text: String(tongPhanLoai),

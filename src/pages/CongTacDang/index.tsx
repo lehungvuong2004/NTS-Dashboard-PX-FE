@@ -72,8 +72,8 @@ export default function CongTacDang() {
   const { congTacDangData, maxCongTacDangValue, congTacDangPieOption } = useCongTacDang();
 
   return (
-    <div className="grid grid-cols-12 gap-4">
-      <div className="col-span-3 card p-4 flex justify-between items-center">
+    <div className="grid grid-cols-2 md:grid-cols-12 gap-4 mb-16 md:mb-0">
+      <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">TỔNG ĐẢNG VIÊN</div>
           <div className="text-2xl font-bold text-gray-900">3.304</div>
@@ -82,7 +82,7 @@ export default function CongTacDang() {
           <Icon icon="lucide:users" width="2.5rem" height="2.5rem" className="text-blue-600 p-2 bg-blue-200 rounded-xl" />
         </div>
       </div>
-      <div className="col-span-3 card p-4 flex justify-between items-center">
+      <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">KẾT NẠP</div>
           <div className="text-2xl font-bold text-gray-900">
@@ -94,7 +94,7 @@ export default function CongTacDang() {
           <Icon icon="lucide:user-plus" width="2.5rem" height="2.5rem" className="text-green-600 p-2 bg-green-200 rounded-xl" />
         </div>
       </div>
-      <div className="col-span-3 card p-4 flex justify-between items-center">
+      <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">NGUỒN BỒI DƯỠNG</div>
           <div className="text-2xl font-bold text-gray-900">200</div>
@@ -103,7 +103,7 @@ export default function CongTacDang() {
           <Icon icon="lucide:graduation-cap" width="2.5rem" height="2.5rem" className="text-orange-600 p-2 bg-orange-200 rounded-xl" />
         </div>
       </div>
-      <div className="col-span-3 card p-4 flex justify-between items-center">
+      <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">SỐ LƯỢNG CHI BỘ</div>
           <div className="text-2xl font-bold text-gray-900">42</div>
@@ -112,7 +112,7 @@ export default function CongTacDang() {
           <Icon icon="material-symbols:apartment" width="2.5rem" height="2.5rem" className="text-purple-600 p-2 bg-purple-200 rounded-xl" />
         </div>
       </div>
-      <div className="col-span-6 card p-4">
+      <div className="col-span-2 md:col-span-6 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon icon="heroicons:arrow-trending-up-solid" width="1.5rem" height="1.5rem" className="text-green-600" />
           <span className="text-base font-bold text-gray-900">Biến động Đảng viên</span>
@@ -160,7 +160,7 @@ export default function CongTacDang() {
           </div>
         </div>
       </div>
-      <div className="col-span-6 card p-4 flex flex-col gap-2">
+      <div className="col-span-2 md:col-span-6 card p-4 flex flex-col gap-2">
         <div className="flex items-center gap-2 mb-4">
           <Icon icon="solar:folder-with-files-outline" width="1.25rem" height="1.25rem" className="text-blue-600" />
           <h3 className="text-base font-bold text-gray-900">Nguồn phát triển Đảng viên</h3>
@@ -173,12 +173,12 @@ export default function CongTacDang() {
           />
         </div>
       </div>
-      <div className="col-span-8 card p-4">
+      <div className="col-span-2 md:col-span-8 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon icon="solar:calendar-outline" width="1.5rem" height="1.5rem" className="text-blue-600" />
           <div className="text-base font-bold text-gray-900">Cơ cấu tuổi Đảng</div>
         </div>
-        <div className="flex items-center justify-center">
+        <div className="flex flex-col md:flex-row items-center justify-center">
           <div className="w-100 h-60 self-center">
             {congTacDangPieOption !== null && <ReactECharts
               option={congTacDangPieOption}
@@ -186,11 +186,11 @@ export default function CongTacDang() {
               opts={{ renderer: "canvas" }}
             />}
           </div>
-          <div className="grid grid-cols-12 flex-1 items-center gap-4">
+          <div className="grid grid-cols-12 flex-1 items-center md:gap-4 gap-2">
             {
               congTacDangData !== null && congTacDangData.map((item: any, index: number) => <React.Fragment key={index}>
-                <div key={index + '_name'} className="col-span-2">{item.name}</div>
-                <div key={index + '_value'} className="col-span-10">
+                <div key={index + '_name'} className="col-span-3 md:col-span-2">{item.name}</div>
+                <div key={index + '_value'} className="col-span-9 md:col-span-10">
                   <ProgressBarNumber value={item.value} max={maxCongTacDangValue ?? 0} height={8} color={item.color} valueColor='#FFFFFF' />
                 </div>
               </React.Fragment>)
@@ -198,7 +198,7 @@ export default function CongTacDang() {
           </div>
         </div>
       </div>
-      <div className="col-span-4 card p-4 flex flex-col justify-center items-center gap-2">
+      <div className="col-span-2 md:col-span-4 card p-4 flex flex-col justify-center items-center gap-2">
         <Icon icon="stash:user-group-light" width="5rem" height="5rem" />
         <div className="text-sm font-bold text-gray-900">TỔNG SỐ ĐẢNG VIÊN</div>
         <div className="text-5xl font-bold text-blue-700">1027</div>

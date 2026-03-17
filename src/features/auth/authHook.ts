@@ -3,6 +3,7 @@ import { decodeJWT, waitFor } from "../../utils";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { useLoadingActions } from "../generral/generralHooks";
+import { login as loginApi } from "../../api/authApi";
 
 type LoginPayload = {
   username: string;
@@ -35,13 +36,10 @@ export const useAuth = () => {
   };
 
   const login = async (values: LoginPayload) => {
-    // fake login
-    console.log("Login submit:", values);
     showLoading();
-    await waitFor(2000);
-    if (values.username === "admin" && values.password === "admin123") {
-      const accessToken = MOCK_TOKEN;
-      handleToken(accessToken);
+    const response = await loginApi(values.username, values.password, values.remember);
+    if (response.status === 200 && response.data) {
+      handleToken(response.data.access_token);
       navigate("/");
       toast.success("Đăng nhập thành công");
     } else {

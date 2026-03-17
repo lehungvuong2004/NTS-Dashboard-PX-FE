@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { getQuanLyDanhMucList } from "../../api/quanLyDanhMucApi";
+import { getDanhMucList } from "../../api/danhMucApi";
 import type { FilterOptions, Pagination } from "../../types/tableData";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 
@@ -19,7 +19,7 @@ export const useQuanLyDanhMuc = () => {
 
   useEffect(() => {
     (async () => {
-      const res = await getQuanLyDanhMucList(filterOptions.searchText, filterOptions.pageSize, filterOptions.pageNumber);
+      const res = await getDanhMucList(filterOptions.searchText, filterOptions.pageSize, filterOptions.pageNumber);
       const prePaginatedData = {
         pageSize: res.pageSize ?? DEFAULT_PAGE_SIZE,
         pageNumber: res.pageNumber ?? 1,

@@ -1,5 +1,6 @@
 import { useAuthStore } from "../features/auth/authStore";
 
+const PREFIX_URL = "/api/v1";
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 const DEFAULT_TIMEOUT = 15000
 
@@ -18,7 +19,7 @@ async function request<T>(url: string, options: RequestOptions = {}): Promise<T>
 
   try {
     const token = getToken();
-    const response = await fetch(BASE_URL + url, {
+    const response = await fetch(BASE_URL + PREFIX_URL + url, {
       ...fetchOptions,
       signal: controller.signal,
       headers: {
@@ -48,17 +49,17 @@ async function request<T>(url: string, options: RequestOptions = {}): Promise<T>
 }
 
 //#region fetch with auth token
-export const get = <T>(url: string) => request<T>(url, { method: "GET" });
+export const get = <T>(url: string): Promise<T> => request<T>(url, { method: "GET" });
 
-export const post = <T>(url: string, body?: unknown) => request<T>(url, { method: "POST", body: JSON.stringify(body) });
+export const post = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "POST", body: JSON.stringify(body) });
 
-export const put = <T>(url: string, body?: unknown) => request<T>(url, { method: "PUT", body: JSON.stringify(body) });
+export const put = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "PUT", body: JSON.stringify(body) });
 
-export const del = <T>(url: string) => request<T>(url, { method: "DELETE" });
+export const del = <T>(url: string): Promise<T> => request<T>(url, { method: "DELETE" });
 
 export const upload = async <T>(url: string, formData: FormData) => {
   const token = getToken();
-  const response = await fetch(BASE_URL + url, {
+  const response = await fetch(BASE_URL + PREFIX_URL + url, {
     method: "POST",
     headers: {
       Authorization: token ? `Bearer ${token}` : ""
@@ -72,7 +73,7 @@ export const upload = async <T>(url: string, formData: FormData) => {
 }
 
 export const download = async (url: string, filename: string) => {
-  const response = await fetch(BASE_URL + url);
+  const response = await fetch(BASE_URL + PREFIX_URL + url);
   if (!response.ok) throw new Error("Download failed");
 
   const blob = await response.blob();
