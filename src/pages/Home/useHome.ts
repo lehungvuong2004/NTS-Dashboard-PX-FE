@@ -213,7 +213,7 @@ const getHoSoHanhChinhOption = (data: { value: number, name: string, color: stri
     series: [
       {
         type: "pie",
-        radius: ["50%", "90%"],
+        radius: ["60%", "90%"],
         center: ["50%", "50%"],
         padAngle: 3,
         itemStyle: {
@@ -261,7 +261,7 @@ const getPhanAnhOption = (data: { value: number, name: string, color: string }[]
     series: [
       {
         type: "pie",
-        radius: ["50%", "90%"],
+        radius: ["60%", "90%"],
         center: ["50%", "50%"],
         padAngle: 3,
         itemStyle: {

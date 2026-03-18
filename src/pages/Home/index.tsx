@@ -16,7 +16,8 @@ export default function Home() {
     const updateClock = () => {
       const now = new Date();
       // const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const dateStr = now.toLocaleDateString('vi-VN', { weekday: 'long',day: '2-digit', month: '2-digit', year: 'numeric' });
+      // const dateStr = now.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+      const dateStr = now.toLocaleDateString('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric' });
       // setTime(timeStr);
       setDate(dateStr);
       setYear(dateStr.split('/')[2]);
@@ -31,7 +32,7 @@ export default function Home() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-1 flex flex-col pr-3 border-r border-white/50">
         <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
-        <span className="text-gray-700">{date}</span>
+        <span className="text-gray-700">Cập nhật ngày: {date}</span>
       </div>
       <div className="col-span-1 md:col-span-2 flex justify-end gap-2 text-base">
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">
@@ -263,7 +264,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col md:flex-row gap-16">
           <div className="flex flex-col gap-2 pl-4">
-            <div className="h-55 w-full">
+            <div className="h-55 w-full md:w-55">
               {phanAnhOption != null && <ReactECharts
                 option={phanAnhOption}
                   style={{ height: "100%", width: "100%" }}
@@ -302,7 +303,7 @@ export default function Home() {
           <Icon className="text-blue-600" icon="streamline-sharp:star-badge-solid" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Đánh giá chung &amp; Điểm nổi bật {year}</span>
         </div>
-        <div className="grid grid-cols-1 md:grid-flow-col md:grid-rows-3 gap-8 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-none md:grid-flow-col md:grid-rows-3 gap-8 text-sm">
           <div className="flex gap-4">
             <Icon icon="solar:chat-square-arrow-bold" width="3rem" height="3rem"
               className="text-green-600 bg-green-100 rounded-full p-3" />
