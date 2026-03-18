@@ -1,3 +1,5 @@
+import { ResponseStatus } from "../enums";
+import { useAuth } from "../features/auth/authHook";
 import { useAuthStore } from "../features/auth/authStore";
 
 const PREFIX_URL = "/api/v1";
@@ -11,9 +13,7 @@ interface RequestOptions extends RequestInit {
 const getToken = (): string | null => useAuthStore.getState().token;
 
 async function request<T>(url: string, options: RequestOptions = {}): Promise<T> {
-
   const { timeout = DEFAULT_TIMEOUT, ...fetchOptions } = options
-
   const controller = new AbortController()
   const id = setTimeout(() => controller.abort(), timeout)
 
@@ -28,10 +28,12 @@ async function request<T>(url: string, options: RequestOptions = {}): Promise<T>
         ...(fetchOptions.headers || {})
       }
     });
-
-    if (!response.ok) {
-      const text = await response.text();
-      throw new Error(`HTTP ${response.status}: ${text}`);
+    
+    if (response.status === ResponseStatus.UNAUTHORIZED && window.location.pathname !== "/login") {
+      console.error("Unauthorized");
+      useAuthStore.getState().clearAuth();
+      localStorage.clear()
+      window.location.href = "/login";
     }
 
     const contentType = response.headers.get("content-type");

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useConfirmationActions } from "../../features/generral/generralHooks";
-import { useAuth } from "../../features/auth/authHook";
+import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
 import { CATEGORIES, TEN_DON_VI } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
 import { ResponseStatus } from "../../enums";
@@ -13,7 +13,8 @@ export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const { showConfirm } = useConfirmationActions();
-  const { isAuthenticated, logout } = useAuth();
+  const { logout } = useAuth();
+  const isAuthenticated = useIsAuthenticatedSelector();
   const [activeTab, setActiveTab] = useState<CategoryID>();
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
@@ -129,8 +130,8 @@ export default function Header() {
             <button
               key={tab.id}
               onClick={() => selectTab(tab.id)}
-              className={`flex items-center justify-center flex-1 gap-2 text-sm text-blue-900 rounded-xl min-w-fit px-4 py-2 ${ activeTab === tab.id ? 'text-white bg-blue-900' : '' }`}>
-              <Icon className={`${ activeTab === tab.id ? 'text-white' : 'text-blue-900' }`} icon={tab.icon} width="1.5rem" height="1.5rem" />
+              className={`flex items-center justify-center flex-1 gap-2 text-blue-900 rounded-xl min-w-fit px-4 py-2 ${ activeTab === tab.id ? 'text-white bg-blue-900' : '' }`}>
+              <Icon className={`${ activeTab === tab.id ? 'text-white' : 'text-blue-900' }`} icon={tab.icon} width="2rem" height="2rem" />
               {tab.label}
             </button>
           ))}

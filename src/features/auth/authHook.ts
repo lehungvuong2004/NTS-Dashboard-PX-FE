@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { useLoadingActions } from "../generral/generralHooks";
 import { login as loginApi } from "../../api/authApi";
+import { CATEGORIES } from "../../constants";
 
 type LoginPayload = {
   username: string;
@@ -11,10 +12,11 @@ type LoginPayload = {
   remember: boolean;
 };
 
+export const useIsAuthenticatedSelector = () => useAuthStore((s) => s.isAuthenticated);
+export const useTokenSelector = () => useAuthStore((s) => s.token);
+export const useUserSelector = () => useAuthStore((s) => s.user);
+
 export const useAuth = () => {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const token = useAuthStore((s) => s.token);
-  const user = useAuthStore((s) => s.user);
   const setAuth = useAuthStore.getState().setAuth;
   const clearAuth = useAuthStore.getState().clearAuth;
   const navigate = useNavigate();
@@ -40,7 +42,7 @@ export const useAuth = () => {
     const response = await loginApi(values.username, values.password, values.remember);
     if (response.status === 200 && response.data) {
       handleToken(response.data.access_token);
-      navigate("/");
+      navigate("/admin/quan-ly-danh-muc");
       toast.success("Đăng nhập thành công");
     } else {
       toast.error("tài khoản/mật khẩu không đúng");
@@ -51,26 +53,29 @@ export const useAuth = () => {
   const logout = () => {
     clearAuth();
     localStorage.clear();
+    if (!CATEGORIES.some((category) => category.path === window.location.pathname)) {
+      navigate("/");
+    }
   };
 
   const hydrate = (): boolean => {
     const token = localStorage.getItem("token");
-    if (token && !isAuthenticated) {
-      const payload = decodeJWT(token);
-      setAuth({
-        token,
-        user: payload,
-      });
-      return true; // đã khôi phục session từ localStorage
+    if (token) {
+      try {
+        const payload = decodeJWT(token);
+        setAuth({
+          token,
+          user: payload,
+        });
+        return true; // đã khôi phục session từ localStorage
+      } catch (error) {
+        return false;
+      }
     }
     return false;
   };
 
   return {
-    auth: { isAuthenticated, token, user },
-    isAuthenticated,
-    user,
-    token,
     login,
     logout,
     hydrate,

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useConfirmationActions, useCurrentAdminPageNameActions, useCurrentAdminPageNameSelector } from "../../features/generral/generralHooks";
-import { useAuth } from "../../features/auth/authHook";
+import { useAuth, useUserSelector } from "../../features/auth/authHook";
 import { MENU_ITEMS } from "../../constants";
 
 const menuItems = MENU_ITEMS;
@@ -13,7 +13,8 @@ export default function AdminHeader() {
   const currentAdminPageName = useCurrentAdminPageNameSelector();
   const { setCurrentAdminPageName } = useCurrentAdminPageNameActions();
   const { showConfirm } = useConfirmationActions();
-  const { logout, user } = useAuth();
+  const { logout } = useAuth();
+  const user = useUserSelector();
 
   const menuItemsRef = useRef<any>(null);
 
@@ -22,12 +23,6 @@ export default function AdminHeader() {
     const curMenuItem = menuItemsRef.current.find((menuItem: { path?: string }) => menuItem.path === location.pathname);
     setCurrentAdminPageName(curMenuItem?.name || "");
   }, [location.pathname, setCurrentAdminPageName]);
-
-  // useEffect(() => {
-  //   console.log("🚀 ~ AdminHeader ~ user:", user)
-  //   console.log("🚀 ~ AdminHeader ~ location.pathname:", location.pathname)
-  //   console.log("🚀 ~ AdminHeader ~ currentAdminPageName:", currentAdminPageName);
-  // }, [currentAdminPageName]);
 
   const handlePressLogout = () => {
     showConfirm({
@@ -51,7 +46,7 @@ export default function AdminHeader() {
       <div className="flex items-center gap-6">
         <div className="text-lg text-gray-700 border-r-2 border-gray-300 pr-5">
           👋 xin chào,{" "}
-          <span className="text-xl font-bold hover:underline cursor-pointer">{user?.username}</span>
+          <span className="font-bold hover:underline cursor-pointer">{user?.ho_va_ten}</span>
         </div>
         <div className="flex items-center gap-4">
           <div className="cursor-pointer" onClick={handlePressDashboard}>

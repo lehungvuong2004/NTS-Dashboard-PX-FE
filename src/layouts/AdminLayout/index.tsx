@@ -1,18 +1,18 @@
 import { useEffect } from "react";
-import { useAuth } from "../../features/auth/authHook";
-import { useNavigate, Outlet } from "react-router-dom";
+import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
+import { Outlet } from "react-router-dom";
 import AdminHeader from "../../components/AdminHeader";
 import AdminSidebar from "../../components/AdminSidebar";
 
 export default function AdminLayout() {
-  const navigate = useNavigate();
-  const { isAuthenticated, hydrate } = useAuth();
+  const { hydrate, logout } = useAuth();
+  const isAuthenticated = useIsAuthenticatedSelector();
 
   useEffect(() => {
     if (!isAuthenticated) {
       const restored = hydrate();
       if (!restored) {
-        navigate("/login", { replace: true });
+        logout();
       }
     }
   }, []);

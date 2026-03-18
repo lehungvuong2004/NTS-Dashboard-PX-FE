@@ -1,6 +1,5 @@
 import { create } from "zustand";
-
-export type AuthUser = Record<string, string | number | boolean | null>;
+import type { AuthUser } from "../../types";
 
 interface AuthState {
   isAuthenticated: boolean;

@@ -8,8 +8,9 @@ import { useHome } from "./useHome";
 export default function Home() {
   const { kinhTeXaHoiOption, congAnOption, hoSoHanhChinhOption, phanAnhOption, phanAnhTreHanOption, thuNganSachOption, chiNganSachOption, thuNganSachData, chiNganSachData } = useHome();
 
-  const [date, setDate] = useState<string>('--');
+  // const [date, setDate] = useState<string>('--');
   const [year, setYear] = useState<string>('--');
+  const [updatedTime, setUpdatedTime] = useState<string>('');
 
   useEffect(() => {
     // đếm giờ
@@ -19,10 +20,11 @@ export default function Home() {
       // const dateStr = now.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
       const dateStr = now.toLocaleDateString('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric' });
       // setTime(timeStr);
-      setDate(dateStr);
+      // setDate(dateStr);
       setYear(dateStr.split('/')[2]);
     };
     updateClock();
+    setUpdatedTime('18/03/2026 11:43');
     const interval = setInterval(updateClock, 1000);
 
     return () => clearInterval(interval);
@@ -32,7 +34,7 @@ export default function Home() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-1 flex flex-col pr-3 border-r border-white/50">
         <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
-        <span className="text-gray-700">Cập nhật ngày: {date}</span>
+        <span className="text-gray-700">Thời gian cập nhật dữ liệu: {updatedTime}</span>
       </div>
       <div className="col-span-1 md:col-span-2 flex justify-end gap-2 text-base">
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">

@@ -6,8 +6,13 @@ import { useAuth } from "../../features/auth/authHook";
 import { useEffect } from "react";
 
 export default function MainLayout() {
-  const { hydrate } = useAuth();
-  useEffect(() => { hydrate() }, []);
+  const { hydrate, logout } = useAuth();
+  useEffect(() => {
+    const restored = hydrate();
+    if (!restored) {
+      logout();
+    }
+  }, []);
   return (
     <div className="min-h-screen flex flex-col overflow-hidden">
       <Header />
