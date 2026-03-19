@@ -43,6 +43,7 @@ export const useSidebarActions = () => {
   };
 };
 
+export const getCurrentInfo = () => useGenerralStore.getState().info;
 export const useInfoSelector = () => useGenerralStore((s) => s.info);
 export const useInfoActions = () => {
   const setInfo = useGenerralStore.getState().setInfo;

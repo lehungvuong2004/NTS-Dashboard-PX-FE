@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { useConfirmationActions } from "../../features/generral/generralHooks";
+import { getCurrentInfo, useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
-import { CATEGORIES, TEN_DON_VI } from "../../constants";
+import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
 import { ResponseStatus } from "../../enums";
 import type { CategoryID } from "../../types";
@@ -66,7 +66,7 @@ export default function Header() {
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-white">UBND {TEN_DON_VI.toUpperCase()}</h1>
+          <h1 className="text-xl font-bold text-white">UBND {getCurrentInfo().tenDonVi.toUpperCase()}</h1>
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
@@ -108,7 +108,7 @@ export default function Header() {
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-blue-900">UBND {TEN_DON_VI.toUpperCase()}</h1>
+          <h1 className="text-xl font-bold text-blue-900">UBND {getCurrentInfo().tenDonVi.toUpperCase()}</h1>
           <span className="text-base text-blue-900">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>

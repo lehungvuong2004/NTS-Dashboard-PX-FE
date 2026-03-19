@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { useSidebarSelector, useSidebarActions } from "../../features/generral/generralHooks";
-import { MENU_ITEMS, TEN_DON_VI } from "../../constants";
+import { MENU_ITEMS } from "../../constants";
+import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 const isItemWithChildren = (item: any) => {
   return "children" in item;
@@ -44,7 +45,7 @@ export default function AdminSidebar() {
             <div className="min-w-0 leading-none text-gray-700">
               <span className="text-sm">ỦY BAN NHÂN DÂN</span>
               <br />
-              <span className="whitespace-nowrap text-xl font-bold">{TEN_DON_VI}</span>
+              <span className="whitespace-nowrap text-xl font-bold">{getCurrentInfo().tenDonVi}</span>
             </div>
           </div>
         )}

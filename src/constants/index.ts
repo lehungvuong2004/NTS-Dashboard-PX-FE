@@ -1,8 +1,9 @@
 import type { CategoryID } from "../types";
 
-export const TEN_DON_VI = import.meta.env.VITE_TEN_DON_VI ?? "Phường A Bê Xê";
+export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
+
 
 export const MENU_ITEMS_DRAFT = [
   { id: "0", name: "Quản lý danh mục", path: "/admin/danh-muc", icon: "mdi:file-document-outline" },

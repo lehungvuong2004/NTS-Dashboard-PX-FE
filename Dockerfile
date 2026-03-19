@@ -3,11 +3,6 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Build args - truyền khi docker build: --build-arg VITE_TEN_DON_VI="Phường Bình Hưng Hòa"
-ARG VITE_TEN_DON_VI="Phường ABC"
-# ARG VITE_TEN_DON_VI="Phường Bình Hưng Hòa"
-ENV VITE_TEN_DON_VI=$VITE_TEN_DON_VI
-
 # Copy package files
 COPY package.json package-lock.json ./
 
