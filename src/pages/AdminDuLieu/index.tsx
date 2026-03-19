@@ -3,7 +3,22 @@ import useAdminDuLieu from "./useAdminDuLieu";
 import AdminPaginatedTable from "../../components/AdminPaginatedTable";
 
 export default function AdminDuLieu() {
-  const { historyData, paginatedHistory, handlePageChange } = useAdminDuLieu();
+  const {
+    historyData,
+    paginatedHistory,
+    handlePageChange,
+
+    file,
+    inputRef,
+    uploadStatus,
+    handleUpload,
+    handleCancel,
+    handleFileChange,
+    handleDragOver,
+    handleDrop,
+    handleClickUpload,
+  } = useAdminDuLieu();
+
   return (
     <div className="grid grid-cols-3 gap-4 p-4">
       <div className="col-span-1 flex flex-col items-center justify-center gap-4 bg-white rounded-xl text-center border border-gray-200 p-8">
@@ -16,15 +31,42 @@ export default function AdminDuLieu() {
         </button>
       </div>
       <div className="col-span-2 bg-white rounded-xl border border-gray-200 p-3">
-        <div className="flex flex-col items-center justify-center gap-4 h-100 rounded-xl text-center border-dashed border-2 border-gray-300 p-8">
-          <Icon icon="dashicons:cloud-upload" width="6rem" height="6rem" className="text-blue-800 m-4" />
-          <h3 className="text-2xl font-bold">Kéo và thả tệp tại đây</h3>
-          <p className="text-lg">hoặc nhấn chọn để tải lên tệp từ máy tính của bạn</p>
-          <button className="flex items-center justify-center gap-4 px-8 py-4 rounded-xl text-xl bg-gray-200 text-gray-800 cursor-pointer">
-            <Icon icon="icon-park-solid:check-one" width="1.5rem" height="1.5rem" className="text-blue-800" />
-            .XLSX
-          </button>
-        </div>
+        {file
+          ? <div className="flex flex-col items-center justify-center gap-4 h-100 rounded-xl text-center border-dashed border-2 border-gray-300 p-8 cursor-pointer">
+            {uploadStatus === "notyet" && <Icon icon="line-md:arrow-up-circle" width="6rem" height="6rem" className="text-gray-400" />}
+            {uploadStatus === "pending" && <Icon icon="line-md:uploading-loop" width="6rem" height="6rem" className="text-blue-800" />}
+            {uploadStatus === "success" && <Icon icon="line-md:confirm-circle" width="6rem" height="6rem" className="text-green-800" />}
+            {uploadStatus === "error" && <Icon icon="line-md:close-circle" width="6rem" height="6rem" className="text-red-700" />}
+            <p className={`text-${uploadStatus === "success" ? "green" : uploadStatus === "error" ? "red" : uploadStatus === "pending" ? "blue" : "gray"}-800 font-semibold text-xl`}>{file.name}</p>
+            <div className="flex gap-4">
+              <button type="button" className="flex items-center justify-center gap-4 px-8 py-4 rounded-xl text-xl border border-dashed border-blue-800 text-blue-800 cursor-pointer" onClick={handleUpload} disabled={uploadStatus === "pending" || uploadStatus === "success"}>
+                <Icon icon="line-md:upload-loop" width="2.5rem" height="2.5rem" className="text-blue-800" />
+                UPLOAD
+              </button>
+              <button type="button" className="flex items-center justify-center gap-4 px-8 py-4 rounded-xl text-xl border border-dashed border-red-700 text-red-700 cursor-pointer" onClick={handleCancel} disabled={uploadStatus === "pending" || uploadStatus === "success"}>
+                <Icon icon="line-md:upload-off-loop" width="2.5rem" height="2.5rem" className="text-red-700" />
+                HỦY
+              </button>
+            </div>
+          </div>
+          : <div className="flex flex-col items-center justify-center gap-4 h-100 rounded-xl text-center border-dashed border-2 border-gray-300 p-8 cursor-pointer" onDragOver={handleDragOver} onDrop={handleDrop} onClick={handleClickUpload} >
+            <Icon icon="dashicons:cloud-upload" width="6rem" height="6rem" className="text-blue-800 m-4" />
+            <h3 className="text-2xl font-bold">Kéo và thả tệp tại đây</h3>
+            <p className="text-lg">hoặc nhấn chọn để tải lên tệp từ máy tính của bạn</p>
+            <button type="button" className="flex items-center justify-center gap-4 px-8 py-4 rounded-xl text-xl bg-gray-200 text-gray-800 cursor-pointer">
+              <Icon icon="icon-park-solid:check-one" width="1.5rem" height="1.5rem" className="text-blue-800" />
+              .XLSX
+            </button>
+          </div>
+        }
+        {/* input ẩn */}
+        <input
+          type="file"
+          accept=".xlsx"
+          ref={inputRef}
+          onChange={handleFileChange}
+          className="hidden"
+        />
       </div>
       <div className="col-span-3 flex flex-col bg-white rounded-xl border border-gray-200">
         <div className="flex items-center gap-4 p-8">

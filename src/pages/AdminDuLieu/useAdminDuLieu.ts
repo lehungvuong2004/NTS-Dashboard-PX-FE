@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 import type { Pagination } from "../../types/tableData";
+import { uploadExcel } from "../../api/duLieu";
+import { ResponseStatus } from "../../enums";
+import { toast } from "sonner";
+import { waitFor } from "../../utils";
 
 export default function useAdminDuLieu() {
   const [historyData, setHistoryData] = useState<any>([]);
@@ -28,10 +32,89 @@ export default function useAdminDuLieu() {
     });
   }
 
+  //#region file upload
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const [file, setFile] = useState<File | null>(null)
+  const [uploadStatus, setUploadStatus] = useState<"notyet" | "pending" | "success" | "error">("notyet")
+
+  // chọn file
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0]
+    if (!selectedFile) return
+    if (!selectedFile.name.endsWith(".xlsx")) {
+      toast.warning("Chỉ cho phép file .xlsx")
+      return
+    }
+    setFile(selectedFile)
+    setUploadStatus("notyet")
+  }
+
+  // drag over
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault()
+  }
+
+  // drop file
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    const droppedFile = e.dataTransfer.files[0]
+    if (!droppedFile) return
+    if (!droppedFile.name.endsWith(".xlsx")) {
+      toast.warning("Chỉ cho phép file .xlsx")
+      return
+    }
+    setFile(droppedFile)
+    setUploadStatus("notyet")
+  }
+
+  // click chọn file
+  const handleClickUpload = () => {
+    inputRef.current?.click()
+  }
+
+  // upload API
+  const handleUpload = async () => {
+    if (!file) return
+    setUploadStatus("pending")
+    await waitFor(1000)
+    const formData = new FormData()
+    formData.append("file", file)
+    const response = await uploadExcel(formData);
+    if (response.status === ResponseStatus.SUCCESS) {
+      toast.success("Upload thành công")
+      setUploadStatus("success")
+      await waitFor(3000)
+      setFile(null)
+      inputRef.current = null;
+      setUploadStatus("notyet")
+    } else {
+      toast.error(response.message)
+      setUploadStatus("error")
+    }
+  }
+
+  // hủy upload
+  const handleCancel = () => {
+    setFile(null);
+    inputRef.current = null;
+    setUploadStatus("notyet");
+  }
+  //#endregion
+
   return {
     historyData,
     paginatedHistory,
     handlePageChange,
+
+    file,
+    inputRef,
+    uploadStatus,
+    handleFileChange,
+    handleDragOver,
+    handleDrop,
+    handleClickUpload,
+    handleUpload,
+    handleCancel,
   }
 }
 
