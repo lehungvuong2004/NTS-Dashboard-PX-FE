@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import useAdminDuLieu from "./useAdminDuLieu";
 import AdminPaginatedTable from "../../components/AdminPaginatedTable";
+import ExcelPreview from "../../components/ExcelPreview";
 
 export default function AdminDuLieu() {
   const {
@@ -37,7 +38,7 @@ export default function AdminDuLieu() {
             {uploadStatus === "pending" && <Icon icon="line-md:uploading-loop" width="6rem" height="6rem" className="text-blue-800" />}
             {uploadStatus === "success" && <Icon icon="line-md:confirm-circle" width="6rem" height="6rem" className="text-green-800" />}
             {uploadStatus === "error" && <Icon icon="line-md:close-circle" width="6rem" height="6rem" className="text-red-700" />}
-            <p className={`text-${uploadStatus === "success" ? "green" : uploadStatus === "error" ? "red" : uploadStatus === "pending" ? "blue" : "gray"}-800 font-semibold text-xl`}>{file.name}</p>
+            <p className={`text-${uploadStatus === "success" ? "green" : uploadStatus === "error" ? "red" : uploadStatus === "pending" ? "blue" : "gray"}-800 font-semibold text-2xl`}>{file.name} <span className="text-blue-800 italic font-normal text-base">(<ExcelPreview file={file} />)</span></p>
             <div className="flex gap-4">
               <button type="button" className="flex items-center justify-center gap-4 px-8 py-4 rounded-xl text-xl border border-dashed border-blue-800 text-blue-800 cursor-pointer" onClick={handleUpload} disabled={uploadStatus === "pending" || uploadStatus === "success"}>
                 <Icon icon="line-md:upload-loop" width="2.5rem" height="2.5rem" className="text-blue-800" />
