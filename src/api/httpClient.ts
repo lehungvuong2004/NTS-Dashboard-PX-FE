@@ -1,5 +1,4 @@
 import { ResponseStatus } from "../enums";
-import { useAuth } from "../features/auth/authHook";
 import { useAuthStore } from "../features/auth/authStore";
 
 const PREFIX_URL = "/api/v1";

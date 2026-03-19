@@ -1,8 +1,8 @@
 import { Icon } from "@iconify/react";
-import { useQuanLyDanhMuc } from "./useQuanLyDanhMuc";
+import { useAdminDanhMuc } from "./useAdminDanhMuc";
 import AdminPaginatedTable from "../../components/AdminPaginatedTable";
 
-export default function QuanLyDanhMuc() {
+export default function AdminDanhMuc() {
   const {
     data,
     paginatedData,
@@ -11,7 +11,7 @@ export default function QuanLyDanhMuc() {
     handleSearch,
     handlePageChange,
     handleToggleHienThi,
-  } = useQuanLyDanhMuc();
+  } = useAdminDanhMuc();
 
   return (
     <div className="p-4 h-full flex flex-col gap-4">

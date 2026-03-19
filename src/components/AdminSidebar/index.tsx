@@ -18,7 +18,7 @@ export default function AdminSidebar() {
   useEffect(() => {
     for (const item of MENU_ITEMS) {
       if (isItemWithChildren(item)) {
-        const hasActiveChild = item.children?.some((c) => c.path === location.pathname);
+        const hasActiveChild = item.children?.some((c: any) => c.path === location.pathname);
         if (hasActiveChild) {
           setExpandedIds((prev) => new Set(prev).add(item.id));
         }
@@ -54,7 +54,7 @@ export default function AdminSidebar() {
       </div>
 
       <nav className="flex-1 overflow-y-auto py-2">
-        {MENU_ITEMS.map((item) => {
+        {MENU_ITEMS.map((item: any) => {
           if (isItemWithChildren(item)) {
             const isExpanded = expandedIds.has(item.id);
             return (
@@ -72,7 +72,7 @@ export default function AdminSidebar() {
                 </button>
                 {isSidebarExpand && isExpanded && (
                   <div className="ml-3 mt-1 space-y-0.5 border-l border-gray-200 pl-3">
-                    {item.children?.map((child) => (
+                    {item.children?.map((child: any) => (
                       <NavLink
                         key={child.id}
                         to={child.path ?? ""}

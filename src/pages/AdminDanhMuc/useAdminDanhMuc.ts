@@ -5,7 +5,7 @@ import { DEFAULT_PAGE_SIZE } from "../../constants";
 import { toast } from "sonner";
 import { useLoadingActions } from "../../features/generral/generralHooks";
 
-export const useQuanLyDanhMuc = () => {
+export const useAdminDanhMuc = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   const [data, setData] = useState<any>([]);
   const [paginatedData, setPaginatedData] = useState<Pagination>({

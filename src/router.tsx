@@ -8,9 +8,9 @@ import CongTacDang from "./pages/CongTacDang";
 import KinhTeXaHoi from "./pages/KinhTeXaHoi";
 import QuocPhongAnNinh from "./pages/QuocPhongAnNinh";
 import AdminLayout from "./layouts/AdminLayout";
-import QuanLyTaiKhoan from "./pages/QuanLyTaiKhoan";
+import AdminDuLieu from "./pages/AdminDuLieu";
 import AuthLayout from "./layouts/AuthLayout";
-import QuanLyDanhMuc from "./pages/QuanLyDanhMuc";
+import AdminDanhMuc from "./pages/AdminDanhMuc";
 
 export const router = createBrowserRouter([
   {
@@ -34,7 +34,8 @@ export const router = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
-          { path: "/admin/quan-ly-danh-muc", element: <QuanLyDanhMuc /> },
+          { path: "/admin/danh-muc", element: <AdminDanhMuc /> },
+          { path: "/admin/du-lieu", element: <AdminDuLieu /> },
         ],
       },
       { path: "*", element: <NotFound /> },

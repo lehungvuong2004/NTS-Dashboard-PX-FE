@@ -56,7 +56,7 @@ export default function Header() {
   }
 
   const handlePressDataManagement = () => {
-    navigate('/admin/quan-ly-danh-muc');
+    navigate('/admin/danh-muc');
   }
 
   const renderDesktop = () => 

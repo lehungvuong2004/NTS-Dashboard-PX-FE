@@ -42,7 +42,7 @@ export const useAuth = () => {
     const response = await loginApi(values.username, values.password, values.remember);
     if (response.status === 200 && response.data) {
       handleToken(response.data.access_token);
-      navigate("/admin/quan-ly-danh-muc");
+      navigate("/admin/danh-muc");
       toast.success("Đăng nhập thành công");
     } else {
       toast.error("tài khoản/mật khẩu không đúng");
