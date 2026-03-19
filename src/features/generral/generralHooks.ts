@@ -42,3 +42,9 @@ export const useSidebarActions = () => {
     closeSidebar: () => setIsSidebarExpand(false),
   };
 };
+
+export const useInfoSelector = () => useGenerralStore((s) => s.info);
+export const useInfoActions = () => {
+  const setInfo = useGenerralStore.getState().setInfo;
+  return { setInfo };
+};

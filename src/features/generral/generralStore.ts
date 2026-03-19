@@ -1,15 +1,5 @@
 import { create } from "zustand";
-
-export interface GenerralToast {
-  type: "success" | "error" | "warning" | "info";
-  message: string;
-}
-
-export interface GenerralConfirmation {
-  title: string;
-  description: string;
-  onConfirm?: () => void;
-}
+import type { GenerralToast, GenerralConfirmation } from "../../types";
 
 interface GenerralState {
   isLoading: boolean;
@@ -17,11 +7,13 @@ interface GenerralState {
   Confirmation: GenerralConfirmation | null;
   currentAdminPageName: string;
   isSidebarExpand: boolean;
+  info: { maDonVi: string, tenDonVi: string };
   setLoading: (value: boolean) => void;
   setToast: (toast: GenerralToast) => void;
   setConfirmation: (confirmation: GenerralConfirmation | null) => void;
   setCurrentAdminPageName: (name: string) => void;
   setIsSidebarExpand: (value: boolean) => void;
+  setInfo: (info: { maDonVi: string, tenDonVi: string }) => void;
 }
 
 export const useGenerralStore = create<GenerralState>((set) => ({
@@ -30,9 +22,11 @@ export const useGenerralStore = create<GenerralState>((set) => ({
   Confirmation: null,
   currentAdminPageName: "",
   isSidebarExpand: true,
+  info: { maDonVi: "", tenDonVi: "" },
   setLoading: (value) => set({ isLoading: value }),
   setToast: (toast) => set({ toast }),
   setConfirmation: (confirmation) => set({ Confirmation: confirmation }),
   setCurrentAdminPageName: (name) => set({ currentAdminPageName: name }),
   setIsSidebarExpand: (value) => set({ isSidebarExpand: value }),
+  setInfo: (info: { maDonVi: string, tenDonVi: string }) => set({ info }),
 }));
