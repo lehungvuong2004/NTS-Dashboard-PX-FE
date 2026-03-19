@@ -6,8 +6,6 @@ pipeline {
         IMAGE_NAME = "nts_dashboard_fe"
         ENV = "latest"
         // Tên đơn vị - có thể đổi theo môi trường hoặc dùng Jenkins parameter
-        VITE_TEN_DON_VI = "Phường ABC"
-        // VITE_TEN_DON_VI = "Phường Bình Hưng Hòa"
     }
 
     stages {
@@ -21,7 +19,6 @@ pipeline {
                 sh  """
                     # Build Image (truyền env từ Jenkins vào build)
                     docker build --rm \
-                            --build-arg VITE_TEN_DON_VI="${env.VITE_TEN_DON_VI}" \
                             -f "`pwd`/Dockerfile" \
                             -t $PUSH_PATH/$IMAGE_NAME:$ENV "`pwd`"
 

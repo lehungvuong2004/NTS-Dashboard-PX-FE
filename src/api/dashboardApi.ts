@@ -1,9 +1,9 @@
 import { get } from "./httpClient";
 import type { BaseResponse } from "../types";
-
-const MA_DON_VI = import.meta.env.VITE_MA_DON_VI ?? '';
+import { getCurrentInfo } from "../features/generral/generralHooks";
 
 export const getDanhMucList = async (): Promise<BaseResponse<any>> => {
-    const response = await get<BaseResponse<any>>(`/danh-muc?maDonVi=${MA_DON_VI}`);
+    const maDonVi = getCurrentInfo().maDonVi;
+    const response = await get<BaseResponse<any>>(`/danh-muc?maDonVi=${maDonVi}`);
     return response;
 }
