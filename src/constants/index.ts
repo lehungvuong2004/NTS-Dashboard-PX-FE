@@ -1,5 +1,4 @@
 import type { CategoryID } from "../types";
-import { getCurrentInfo } from "../features/generral/generralHooks";
 
 // export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
 export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
