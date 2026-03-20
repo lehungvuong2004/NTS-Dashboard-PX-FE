@@ -6,17 +6,15 @@ import { useInfoActions } from "./features/generral/generralHooks";
 
 export default function App() {
   const { setInfo } = useInfoActions();
-  const [isReady, setIsReady] = useState(false);
   useEffect(() => {
     (async () => {
       try {
         const info = await getCurrentInfo();
         setInfo(info);
-        setIsReady(true);
       } catch (error) {
         console.error(error);
       }
     })();
   }, []);
-  return isReady ? <Outlet /> : <></>;
+  return <Outlet />;
 }
