@@ -4,7 +4,7 @@ pipeline {
         IMAGE_VERSION = "1.0.${BUILD_NUMBER}"
         PUSH_PATH = "tiennguyencodeff"
         IMAGE_NAME = "nts_dashboard_fe"
-        ENV = "latest"
+        ENV = "prod"
         // Tên đơn vị - có thể đổi theo môi trường hoặc dùng Jenkins parameter
     }
 
