@@ -234,7 +234,7 @@ export default function KinhTeXaHoi() {
       </div>
       {hocTapData && hocTapData.map((item: any) => <div className="flex items-center justify-between">
         <div className="flex flex-col gap-2">
-          <span className="text-gray-600">{item.tieuChi} ({item.soThucTe} / {item.keHoach})</span>
+          <span className="text-gray-600">{item.tieuChi} ({item.thucTe} / {item.keHoach})</span>
         </div>
         {item.tyLe < 50 && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4 py-1">Đạt {item.tyLe}%</div>}
         {item.tyLe >= 50 && item.tyLe < 80 && <div className="text-orange-700 bg-orange-50 rounded-full border border-orange-700 px-4 py-1">Đạt {item.tyLe}%</div>}
