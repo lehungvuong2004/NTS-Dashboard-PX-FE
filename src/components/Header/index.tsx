@@ -3,13 +3,14 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { getCurrentInfo, useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
-import { CATEGORIES } from "../../constants";
+import { getCategories } from "../../constants"; // TODO: trường hợp bình hưng hòa
+// import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
 import { ResponseStatus } from "../../enums";
 import type { CategoryID } from "../../types";
 
 export default function Header() {
-  const [tabs, setTabs] = useState<{ id: CategoryID; label: string; path: string; icon: string }[]>([]);
+  const [tabs, setTabs] = useState<any[]>([]);
   const navigate = useNavigate();
   const location = useLocation();
   const { showConfirm } = useConfirmationActions();
@@ -23,14 +24,14 @@ export default function Header() {
       const response = await getDanhMucDashboardList();
       if (response.status === ResponseStatus.SUCCESS) {
         const maDanhMucList: CategoryID[] = response.data.filter((item: any) => item.isHienThi).map((item: any) => item.ma as CategoryID);
-        const preTabs = CATEGORIES.filter(item => maDanhMucList.includes(item.id));
+        const preTabs = getCategories().filter((item: any) => maDanhMucList.includes(item.id)); // TODO: trường hợp bình hưng hòa
         setTabs(preTabs);
         const currentPath = preTabs.find((tab) => tab.path === location.pathname);
         if (!currentPath) {
           navigate('/');
           setActiveTab('tong_quan');
         } else {
-          setActiveTab(currentPath.id);
+          setActiveTab(currentPath.id as CategoryID);
         }
       }
     })();
