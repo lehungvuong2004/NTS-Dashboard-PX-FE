@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import ReactECharts from "echarts-for-react";
 import { Icon } from '@iconify/react';
-import ProgressBarPercent from "../../components/ProgressBarPercent";
-import color from "tailwindcss/colors";
+// import ProgressBarPercent from "../../components/ProgressBarPercent";
+// import color from "tailwindcss/colors";
 import { useHome } from "./useHome";
 
 export default function Home() {

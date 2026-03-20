@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import MainLayout from "./layouts/MainLayout";
-import CongTacDang from "./pages/CongTacDang";
+// import CongTacDang from "./pages/CongTacDang";
 import KinhTeXaHoi from "./pages/KinhTeXaHoi";
 import QuocPhongAnNinh from "./pages/QuocPhongAnNinh";
 import AdminLayout from "./layouts/AdminLayout";
