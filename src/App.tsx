@@ -1,11 +1,12 @@
 import './App.css'
 import { Outlet } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getCurrentInfo } from "./api/authApi";
 import { useInfoActions } from "./features/generral/generralHooks";
 
 export default function App() {
   const { setInfo } = useInfoActions();
+  const [isReady, setIsReady] = useState(false);
   useEffect(() => {
     (async () => {
       try {
@@ -14,7 +15,8 @@ export default function App() {
       } catch (error) {
         console.error(error);
       }
+      setIsReady(true);
     })();
   }, []);
-  return <Outlet />;
+  return isReady ? <Outlet /> : <></>;
 }
