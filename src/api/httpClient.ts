@@ -2,7 +2,7 @@ import { ResponseStatus } from "../enums";
 import { useAuthStore } from "../features/auth/authStore";
 
 const PREFIX_URL = "/api/v1";
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "https://api-dashboard.hcmict.com.vn";
 const DEFAULT_TIMEOUT = 15000
 
 interface RequestOptions extends RequestInit {
