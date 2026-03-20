@@ -11,6 +11,6 @@ export const getCurrentInfo = async (): Promise<any> => {
     const hostname = window.location.hostname;
     const maDonVi = hostname.split('-')[0];
     const response = await get<BaseResponse<any>>(`/donvi/info/${maDonVi}`);
-    if (response.status === 200 && response.data) return response.data;
+    if (response.status === 200 && response.data) return { maDonVi: response.data.ma, tenDonVi: response.data.ten };
     return DEFAULT_INFO;
 };
