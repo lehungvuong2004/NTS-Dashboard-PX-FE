@@ -34,14 +34,3 @@ export const CATEGORIES: { id: CategoryID; label: string; path: string; icon: st
   { id: "kinh_te_xa_hoi", label: "Kinh tế - Xã hội", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
   { id: "quoc_phong_an_ninh", label: "Quốc phòng - An ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
 ];
-
-export const getCategories = () => { // TODO: trường hợp bình hưng hòa
-  if (getCurrentInfo().maDonVi === 'phuongbinhhunghoa') {
-    return [
-      { id: "tong_quan", label: "Tổng quan", path: "/", icon: "ix:element-filled" },
-      { id: "kinh_te_xa_hoi", label: "Kinh tế - Xã hội", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
-      { id: "quoc_phong_an_ninh", label: "Quốc phòng - An ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
-    ];
-  }
-  return CATEGORIES;
-}
