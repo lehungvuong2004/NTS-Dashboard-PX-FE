@@ -1,6 +1,6 @@
 import type { CategoryID } from "../types";
 
-export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
+export const DEFAULT_INFO = { maDonVi: 'phuongbinhhungha', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
 
