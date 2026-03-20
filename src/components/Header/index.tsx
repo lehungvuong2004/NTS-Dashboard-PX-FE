@@ -67,7 +67,7 @@ export default function Header() {
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-white">UBND {getCurrentInfo().tenDonVi.toUpperCase()}</h1>
+          <h1 className="text-xl font-bold text-white uppercase">UBND {getCurrentInfo().tenDonVi}</h1>
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
@@ -77,8 +77,8 @@ export default function Header() {
             key={tab.id}
             onClick={() => selectTab(tab.id)}
             className={`py-5 my-1 flex items-center justify-center text-base transition-colors border-b-2 text-white
-              ${ activeTab === tab.id ? 'font-bold' : 'border-transparent font-normal' }`}>
-            {tab.label.toUpperCase()}
+              ${ activeTab === tab.id ? 'font-bold' : 'border-transparent font-normal' } uppercase`}>
+            {tab.label}
           </button>
         ))}
       </div>
@@ -109,7 +109,7 @@ export default function Header() {
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-blue-900">UBND {getCurrentInfo().tenDonVi.toUpperCase()}</h1>
+          <h1 className="text-xl font-bold text-blue-900 uppercase">UBND {getCurrentInfo().tenDonVi}</h1>
           <span className="text-base text-blue-900">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
