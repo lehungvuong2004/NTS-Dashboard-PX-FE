@@ -12,6 +12,9 @@ export const useKinhTeXaHoi = () => {
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
+  const [hocTapData, setHocTapData] = useState<any>(null);
+  const [moiTruongData, setMoiTruongData] = useState<any>(null);
+  const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
 
   useEffect(() => { (async () => {
     showLoading();
@@ -81,6 +84,21 @@ export const useKinhTeXaHoi = () => {
       daXuLyDungHan: khieuNaiMock.daXuLyDungHan,
       daXuLyQuaHan: khieuNaiMock.daXuLyQuaHan,
     });
+
+    // hoc tap data
+    setHocTapData(hocTapMock);
+
+    setMoiTruongData({
+      textHoDanDungNuocSach: "1354/1354",
+      tyLeHoDanDungNuocSach: 100,
+      textCoSoKiemTraMoiTruong: "48/48",
+      tyLeCoSoKiemTraMoiTruong: 100,
+      textRacThaiThuGom: "5463/5463",
+      tyLeRacThaiThuGom: 100,
+    });
+
+    setMoiTruongOption(createMoiTruongOption(moiTruongItems));
+
   })() }, []);
 
   return {
@@ -92,6 +110,9 @@ export const useKinhTeXaHoi = () => {
     cchcChuyenDoiSoData,
     phanAnhKienNghiData,
     khieuNaiData,
+    hocTapData,
+    moiTruongData,
+    moiTruongOption,
   }
 }
 
@@ -179,6 +200,49 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
   }
 }
 
+const createMoiTruongOption = (data: any) => {
+  console.log("🚀 ~ createMoiTruongOption ~ data:", data)
+  const xAxisData = data.map((item: any) => item.label);
+  const yAxisDataKeHoach = data.map((item: any) => item.keHoach);
+  const yAxisDataThucHien = data.map((item: any) => item.thucHien);
+  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
+  const rotateLabels = windowWidth <= 430;
+
+  return {
+    grid: { left: 48, right: 16, top: 24, bottom: 56 },
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    legend: {
+      data: ["Kế hoạch", "Thực hiện"],
+      bottom: 0,
+      itemGap: 16,
+      textStyle: { fontSize: 11 },
+      itemWidth: 12,
+      itemHeight: 12,
+    },
+    xAxis: {
+      type: "category",
+      data: xAxisData,
+      axisTick: { alignWithLabel: true },
+      axisLine: { lineStyle: { color: "#e5e7eb" } },
+      axisLabel: { color: "#4b5563", fontSize: 10, interval: 0, ...(rotateLabels && { rotate: 45 }) },
+    },
+    yAxis: {
+      type: "value",
+      min: 0,
+      max: Math.max(...data.map((item: any) => item.keHoach)),
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: "#9ca3af", fontSize: 11 },
+      splitLine: { lineStyle: { color: "#e5e7eb" } },
+    },
+    series: [
+      { name: "Kế hoạch", type: "bar", barWidth: 20, data: yAxisDataKeHoach, itemStyle: { color: "#6376be", borderRadius: [4, 4, 0, 0] } },
+      { name: "Thực hiện", type: "bar", barWidth: 20, data: yAxisDataThucHien, itemStyle: { color: "#3b8465", borderRadius: [4, 4, 0, 0] } },
+    ],
+  }
+};
+
 
 
 // MOCK DATA
@@ -240,6 +304,7 @@ const cchcChuyenDoiSoMock = {
 };
 
 const phanLoaiColors = ["#0ea5e9", "#38bdf8", "#1d4ed8", "#60a5fa", "#bfdbfe"];
+
 const phanAnhKienNghiMock = {
   tongSoPhanAnh: 480,
   daXuLy: 463,
@@ -279,3 +344,50 @@ const khieuNaiMock = {
   daXuLyDungHan: 219,
   daXuLyQuaHan: 0,
 };
+
+const hocTapMock = [
+  {
+    tieuChi: 'Trẻ 5 tuổi vận động đến lớp',
+    soKeHoach: 1068,
+    soThucTe: 1068,
+    tyLe: 101.2,
+  },
+  {
+    tieuChi: 'Trẻ 6 tuổi huy động đên lớp',
+    soKeHoach: 1417,
+    soThucTe: 1417,
+    tyLe: 100,
+  },
+  {
+    tieuChi: 'HS 11 tuổi hoàn thành Tiểu học',
+    soKeHoach: 1736,
+    soThucTe: 1736,
+    tyLe: 101,
+  },
+  {
+    tieuChi: 'Thanh niên 15-18 hoàn thành THCS',
+    soKeHoach: 6396,
+    soThucTe: 6395,
+    tyLe: 101.6,
+  },
+  {
+    tieuChi: 'Người 15-60 biêt chữ mức 1',
+    soKeHoach: 5807,
+    soThucTe: 5806,
+    tyLe: 99.94,
+  },
+  {
+    tieuChi: 'Duy trì chuẩn xóa mù chữ',
+    soKeHoach: 69.468,
+    soThucTe: 69.447,
+    tyLe: 100,
+  },
+];
+
+const moiTruongItems = [
+  { label: "Thu gom rác theo quy định", thucHien: 1354, keHoach: 1354 },
+  { label: "Tuyến, kênh thu gom", thucHien: 54, keHoach: 54 },
+  { label: "Khu dân cư xanh sạch", thucHien: 34, keHoach: 170 },
+  { label: "Phân loại nguồn", thucHien: 34, keHoach: 98 },
+  { label: "Không vi phạm ra ngoài", thucHien: 4, keHoach: 4 },
+];
