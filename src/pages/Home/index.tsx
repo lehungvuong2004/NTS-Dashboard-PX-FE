@@ -499,7 +499,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="col-span-1 md:col-span-1 card p-4">
+      <div className="col-span-1 md:col-span-2 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="ri:police-badge-fill" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Công an - Quốc phòng an ninh</span>
