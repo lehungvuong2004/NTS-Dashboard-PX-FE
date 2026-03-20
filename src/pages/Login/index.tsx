@@ -23,7 +23,7 @@ export default function Login() {
             <img src="/logo-48.png" alt="Avatar" className="h-20 w-20 object-cover mb-4" />
             <div className="text-center text-xl font-bold text-slate-400 uppercase tracking-[0.25rem] mb-2">
               ỦY BAN NHÂN DÂN<br />
-              {getCurrentInfo().tenDonVi.toUpperCase()}
+              {getCurrentInfo().tenDonVi}
             </div>
             <div className="h-px w-12 bg-slate-300 mx-auto" />
           </div>
