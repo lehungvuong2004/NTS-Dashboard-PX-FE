@@ -48,7 +48,7 @@ export default function Home() {
           <span className="font-semibold text-green-600">0 vụ hình sự</span>
         </div>
       </div>
-      <div className="col-span-1 md:col-span-1 card p-4">
+      {/* <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600 shrink-0" icon="solar:users-group-two-rounded-bold" width="2rem" height="2rem" />
           <span className="text-2xl font-bold text-gray-900">Công tác Đảng</span>
@@ -91,7 +91,7 @@ export default function Home() {
             <div className="text-lg font-bold text-gray-900">3.264</div>
           </div>
         </div>
-      </div>
+      </div> */}
       <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
