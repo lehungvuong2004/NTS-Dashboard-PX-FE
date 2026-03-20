@@ -1,6 +1,6 @@
 import './App.css'
 import { Outlet } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getCurrentInfo } from "./api/authApi";
 import { useInfoActions } from "./features/generral/generralHooks";
 
