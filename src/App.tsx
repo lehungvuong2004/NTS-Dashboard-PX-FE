@@ -3,7 +3,6 @@ import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getCurrentInfo } from "./api/authApi";
 import { useInfoActions } from "./features/generral/generralHooks";
-import { waitFor } from "./utils";
 
 export default function App() {
   const { setInfo } = useInfoActions();

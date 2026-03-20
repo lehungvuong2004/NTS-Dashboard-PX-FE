@@ -33,42 +33,43 @@ export default function AdminDanhMuc() {
           Tìm kiếm
         </button>
       </div>
-
-      <AdminPaginatedTable
-        list={data}
-        pagination={paginatedData}
-        onPageChange={handlePageChange}
-        maxHeight="calc(100vh-15rem)"
-        headerElement={
-          <tr>
-            <th className="px-4 py-3 text-center w-20">STT</th>
-            <th className="px-4 py-3 text-left">Danh mục</th>
-            <th className="px-4 py-3 text-center w-28">Hiển thị</th>
-          </tr>
-        }
-        bodyElement={(item) => (
-          <tr key={item.id} className="hover:bg-gray-100">
-            <td className="px-4 py-3 text-center text-gray-600">{item.index}</td>
-            <td className="px-4 py-3 font-normal text-gray-900">{item.ten}</td>
-            <td className="px-4 py-3 text-center">
-              {item.ma === 'tong_quan'
-                ? <input
-                  type="checkbox"
-                  checked={true}
-                  className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                  disabled={true}
-                />
-                : <input
-                  type="checkbox"
-                  checked={item.isHienThi}
-                  onChange={() => handleToggleHienThi(item.id)}
-                  className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                />
-              }
-            </td>
-          </tr>
-        )}
-      />
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 pt-2">
+        <AdminPaginatedTable
+          list={data}
+          pagination={paginatedData}
+          onPageChange={handlePageChange}
+          maxHeight="10rem"
+          headerElement={
+            <tr>
+              <th className="px-4 py-3 text-center w-20">STT</th>
+              <th className="px-4 py-3 text-left">Danh mục</th>
+              <th className="px-4 py-3 text-center w-28">Hiển thị</th>
+            </tr>
+          }
+          bodyElement={(item) => (
+            <tr key={item.id} className="hover:bg-gray-100">
+              <td className="px-4 py-3 text-center text-gray-600">{item.index}</td>
+              <td className="px-4 py-3 font-normal text-gray-900">{item.ten}</td>
+              <td className="px-4 py-3 text-center">
+                {item.ma === 'tong_quan'
+                  ? <input
+                    type="checkbox"
+                    checked={true}
+                    className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    disabled={true}
+                  />
+                  : <input
+                    type="checkbox"
+                    checked={item.isHienThi}
+                    onChange={() => handleToggleHienThi(item.id)}
+                    className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  />
+                }
+              </td>
+            </tr>
+          )}
+        />
+      </div>
     </div>
   );
 }
