@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 import type { Pagination } from "../../types/tableData";
 import { uploadExcel } from "../../api/duLieu";
-import { ResponseStatus } from "../../enums";
+import { EResponseStatus } from "../../enums";
 import { toast } from "sonner";
 import { waitFor } from "../../utils";
 
@@ -80,7 +80,7 @@ export default function useAdminDuLieu() {
     const formData = new FormData()
     formData.append("file", file)
     const response = await uploadExcel(formData);
-    if (response.status === ResponseStatus.SUCCESS) {
+    if (response.status === EResponseStatus.SUCCESS) {
       toast.success("Upload thành công")
       setUploadStatus("success")
       await waitFor(3000)

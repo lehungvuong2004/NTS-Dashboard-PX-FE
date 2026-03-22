@@ -1,4 +1,4 @@
-import { ResponseStatus } from "../enums";
+import { EResponseStatus } from "../enums";
 import { useAuthStore } from "../features/auth/authStore";
 
 const PREFIX_URL = "/api/v1";
@@ -11,7 +11,7 @@ interface RequestOptions extends RequestInit {
 
 const getToken = (): string | null => useAuthStore.getState().token;
 
-async function request<T>(url: string, options: RequestOptions = {}): Promise<T> {
+async function request<T>(url: string, options: RequestOptions = {}, isAuth: boolean): Promise<T> {
   const { timeout = DEFAULT_TIMEOUT, ...fetchOptions } = options
   const controller = new AbortController()
   const id = setTimeout(() => controller.abort(), timeout)
@@ -23,12 +23,12 @@ async function request<T>(url: string, options: RequestOptions = {}): Promise<T>
       signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
-        Authorization: token ? `Bearer ${token}` : "",
+        Authorization: isAuth ? (token ? `Bearer ${token}` : "") : "",
         ...(fetchOptions.headers || {})
       }
     });
     
-    if (response.status === ResponseStatus.UNAUTHORIZED && window.location.pathname !== "/login") {
+    if (response.status === EResponseStatus.UNAUTHORIZED && window.location.pathname !== "/login") {
       console.error("Unauthorized");
       useAuthStore.getState().clearAuth();
       localStorage.clear()
@@ -50,13 +50,13 @@ async function request<T>(url: string, options: RequestOptions = {}): Promise<T>
 }
 
 //#region fetch with auth token
-export const get = <T>(url: string): Promise<T> => request<T>(url, { method: "GET" });
+export const get = <T>(url: string): Promise<T> => request<T>(url, { method: "GET" }, false);
 
-export const post = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "POST", body: JSON.stringify(body) });
+export const post = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "POST", body: JSON.stringify(body) }, false);
 
-export const put = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "PUT", body: JSON.stringify(body) });
+export const put = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "PUT", body: JSON.stringify(body) }, false);
 
-export const del = <T>(url: string): Promise<T> => request<T>(url, { method: "DELETE" });
+export const del = <T>(url: string): Promise<T> => request<T>(url, { method: "DELETE" }, false);
 
 export const upload = async <T>(url: string, formData: FormData) => {
   const token = getToken();
@@ -84,4 +84,12 @@ export const download = async (url: string, filename: string) => {
   link.download = filename;
   link.click();
 }
+
+export const getWithAuth = <T>(url: string): Promise<T> => request<T>(url, { method: "GET" }, true);
+
+export const postWithAuth = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "POST", body: JSON.stringify(body) }, true);
+
+export const putWithAuth = <T>(url: string, body?: unknown): Promise<T> => request<T>(url, { method: "PUT", body: JSON.stringify(body) }, true);
+
+export const delWithAuth = <T>(url: string): Promise<T> => request<T>(url, { method: "DELETE" }, true);
 //#endregion
