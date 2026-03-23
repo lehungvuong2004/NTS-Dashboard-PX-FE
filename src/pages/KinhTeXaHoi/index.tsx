@@ -14,7 +14,7 @@ export default function KinhTeXaHoi() {
     cchcChuyenDoiSoData,
     phanAnhKienNghiData,
     khieuNaiData,
-    hocTapData,
+    vanHoaXaHoiData,
     moiTruongData,
     moiTruongOption,
   } = useKinhTeXaHoi();
@@ -164,7 +164,7 @@ export default function KinhTeXaHoi() {
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Chuyển đổi số</div>
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-xl bg-gray-50 border border-gray-200 mb-4">
+      {/* <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-xl bg-gray-50 border border-gray-200 mb-4">
         <div className="flex items-center gap-3">
           <Icon icon="solar:folder-with-files-outline" width="2rem" height="2rem" className="text-gray-500" />
           <div>
@@ -193,7 +193,7 @@ export default function KinhTeXaHoi() {
           <div className="text-2xl font-bold text-gray-800">{cchcChuyenDoiSoData?.tongSoNopTrucTiep ?? '---'}</div>
         </div>
       </div>
-      <div className="text-base font-bold text-gray-900 mb-3">Chuyển đổi số</div>
+      <div className="text-base font-bold text-gray-900 mb-3">Chuyển đổi số</div> */}
       <div className="space-y-2 text-sm mb-6">
         <div className="flex justify-between items-center">
           <span className="text-gray-700">VNEID kích hoạt</span>
@@ -216,13 +216,13 @@ export default function KinhTeXaHoi() {
           <span className="font-semibold text-blue-600">{cchcChuyenDoiSoData?.phienCdsCongDong ?? '---'} phiên</span>
         </div>
       </div>
-      <div className="text-base font-bold text-gray-900 mb-3">Chỉ tiêu KTXH</div>
+      {/* <div className="text-base font-bold text-gray-900 mb-3">Chỉ tiêu KTXH</div>
       {cchcChuyenDoiSoData?.chiTieuKTXH.map((item: any) => (
         <li key={item} className="flex items-start gap-2">
           <Icon icon="prime:check-circle" width="1.25rem" height="1.25rem" className="text-emerald-500 shrink-0 mt-0.5" />
           <span>{item}</span>
         </li>
-      ))}
+      ))} */}
     </div>
   )
 
@@ -230,16 +230,16 @@ export default function KinhTeXaHoi() {
     <div className="card p-4 space-y-2">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
-        <div className="text-lg font-bold text-gray-900">Học tập</div>
+        <div className="text-lg font-bold text-gray-900">Văn hóa - Xã hội</div>
       </div>
-      {hocTapData && hocTapData.map((item: any) => <div className="flex items-center justify-between">
+      {vanHoaXaHoiData && vanHoaXaHoiData.map((item: any) => <div className="flex items-center justify-between">
         <div className="flex flex-col gap-2">
-          <span className="text-gray-600">{item.tieuChi} ({item.thucTe} / {item.keHoach})</span>
+          <span className="text-gray-600">{item.tieuChi} <b>({item.thucTe} / {item.keHoach})</b></span>
         </div>
-        {item.tyLe < 50 && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4 py-1">Đạt {item.tyLe}%</div>}
-        {item.tyLe >= 50 && item.tyLe < 80 && <div className="text-orange-700 bg-orange-50 rounded-full border border-orange-700 px-4 py-1">Đạt {item.tyLe}%</div>}
-        {item.tyLe >= 80 && item.tyLe <= 100 && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4 py-1">Đạt {item.tyLe}%</div>}
-        {item.tyLe > 100 && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4 py-1">Vượt {item.tyLe - 100}%</div>}
+        {item.tyLe < 50 && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">Đạt {item.tyLe}%</div>}
+        {item.tyLe >= 50 && item.tyLe < 80 && <div className="text-orange-700 bg-orange-50 rounded-full border border-orange-700 px-4">Đạt {item.tyLe}%</div>}
+        {item.tyLe >= 80 && item.tyLe <= 100 && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">Đạt {item.tyLe}%</div>}
+        {item.tyLe > 100 && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">Vượt {item.tyLe - 100}%</div>}
       </div>)}
     </div>
   )
@@ -357,20 +357,20 @@ export default function KinhTeXaHoi() {
         </div>
       </div>
       <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
-        <div className="text-gray-600">Cơ sở kiểm tra môi trường</div>
+        <div className="text-gray-600">Thu gom chất thải y tế</div>
         <div className="text-4xl text-blue-800 font-bold">
           {moiTruongData?.textCoSoKiemTraMoiTruong}
-          <span className="text-xl ml-2 text-blue-900">cơ sở</span>
+          <span className="text-xl ml-2 text-blue-900"></span>
         </div>
         <div className="text-base">
           chỉ tiêu đạt {moiTruongData?.tyLeCoSoKiemTraMoiTruong}%
         </div>
       </div>
       <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
-        <div className="text-gray-600">Thu gom rác thải sinh hoạt</div>
+        <div className="text-gray-600">Thu gom chất thải rắn</div>
         <div className="text-4xl text-blue-800 font-bold">
           {moiTruongData?.textRacThaiThuGom}
-          <span className="text-xl ml-2 text-blue-900">tấn</span>
+          <span className="text-xl ml-2 text-blue-900"></span>
         </div>
         <div className="text-base">
           chỉ tiêu đạt {moiTruongData?.tyLeRacThaiThuGom}%
@@ -397,12 +397,12 @@ export default function KinhTeXaHoi() {
       {renderThuNganSach()}
       {renderDauTuCong()}
       <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
+        {renderPhanAnhKienNghi()}
         {renderChuyenDoiSo()}
-        {renderHocTap()}
       </div>
       <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-        {renderPhanAnhKienNghi()}
         {renderKhieuNai()}
+        {renderHocTap()}
       </div>
       {renderMoiTruongOverview()}
       {renderMoiTruongChart()}

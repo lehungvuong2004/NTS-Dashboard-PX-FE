@@ -12,7 +12,7 @@ export const useKinhTeXaHoi = () => {
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
-  const [hocTapData, setHocTapData] = useState<any>(null);
+  const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
   const [moiTruongData, setMoiTruongData] = useState<any>(null);
   const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
 
@@ -86,15 +86,15 @@ export const useKinhTeXaHoi = () => {
     });
 
     // hoc tap data
-    setHocTapData(hocTapMock);
+    setVanHoaXaHoiData(vanHoaXaHoiMock);
 
     setMoiTruongData({
-      textHoDanDungNuocSach: "1354/1354",
-      tyLeHoDanDungNuocSach: 100,
+      textHoDanDungNuocSach: "1354/1736",
+      tyLeHoDanDungNuocSach: 78,
       textCoSoKiemTraMoiTruong: "48/48",
       tyLeCoSoKiemTraMoiTruong: 100,
-      textRacThaiThuGom: "5463/5463",
-      tyLeRacThaiThuGom: 100,
+      textRacThaiThuGom: "375/546",
+      tyLeRacThaiThuGom: 68.7,
     });
 
     setMoiTruongOption(createMoiTruongOption(moiTruongItems));
@@ -110,7 +110,7 @@ export const useKinhTeXaHoi = () => {
     cchcChuyenDoiSoData,
     phanAnhKienNghiData,
     khieuNaiData,
-    hocTapData,
+    vanHoaXaHoiData,
     moiTruongData,
     moiTruongOption,
   }
@@ -345,49 +345,55 @@ const khieuNaiMock = {
   daXuLyQuaHan: 0,
 };
 
-const hocTapMock = [
+const vanHoaXaHoiMock = [
   {
-    tieuChi: 'Trẻ 5 tuổi vận động đến lớp',
-    keHoach: 1068,
-    soThucTe: 1068,
-    tyLe: 101,
+    tieuChi: 'Tỷ lệ người dân tham gia bảo hiểm y tế',
+    keHoach: 1000,
+    thucTe: 911,
+    tyLe: 91.07,
   },
   {
-    tieuChi: 'Trẻ 6 tuổi huy động đên lớp',
-    keHoach: 1417,
-    thucTe: 1417,
+    tieuChi: 'Tỷ lệ lực lượng lao động trong độ tuổi tham gia bảo hiểm xã hội',
+    keHoach: 1000,
+    thucTe: 260,
+    tyLe: 25.97,
+  },
+  {
+    tieuChi: 'Tỷ lệ trường Mầm non đạt chuẩn Quốc gia',
+    keHoach: 1000,
+    thucTe: 833,
+    tyLe: 83.33,
+  },
+  {
+    tieuChi: 'Tỷ lệ trường Tiểu học đạt chuẩn Quốc gia',
+    keHoach: 1000,
+    thucTe: 667,
+    tyLe: 66.67,
+  },
+  {
+    tieuChi: 'Tỷ lệ trường Trung học cơ sở đạt chuẩn Quốc gia',
+    keHoach: 1000,
+    thucTe: 1000,
     tyLe: 100,
   },
   {
-    tieuChi: 'HS 11 tuổi hoàn thành Tiểu học',
-    keHoach: 1736,
-    thucTe: 1736,
-    tyLe: 101,
+    tieuChi: 'Tỷ lệ trẻ em dưới 01 tuổi được tiêm chủng đầy đủ các loại vắc xin quy định',
+    keHoach: 1000,
+    thucTe: 250,
+    tyLe: 25,
   },
   {
-    tieuChi: 'Thanh niên 15-18 hoàn thành THCS',
-    keHoach: 6396,
-    thucTe: 6395,
-    tyLe: 102,
-  },
-  {
-    tieuChi: 'Người 15-60 biêt chữ mức 1',
-    keHoach: 5807,
-    thucTe: 5806,
-    tyLe: 99.94,
-  },
-  {
-    tieuChi: 'Duy trì chuẩn xóa mù chữ',
-    keHoach: 69.468,
-    thucTe: 69.447,
-    tyLe: 100,
+    tieuChi: 'Số lao động trên địa bàn được giới thiệu việc làm',
+    keHoach: 1110,
+    thucTe: 350,
+    tyLe: 31.53,
   },
 ];
 
 const moiTruongItems = [
-  { label: "Thu gom rác theo quy định", thucHien: 1354, keHoach: 1354 },
+  { label: "Thu gom rác theo quy định", thucHien: 1354, keHoach: 1736 },
   { label: "Tuyến, kênh thu gom", thucHien: 54, keHoach: 54 },
-  { label: "Khu dân cư xanh sạch", thucHien: 34, keHoach: 170 },
+  { label: "Khu dân cư xanh sạch", thucHien: 34, keHoach: 44 },
   { label: "Phân loại nguồn", thucHien: 34, keHoach: 98 },
   { label: "Không vi phạm ra ngoài", thucHien: 4, keHoach: 4 },
 ];
