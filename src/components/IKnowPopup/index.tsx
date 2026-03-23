@@ -3,12 +3,16 @@ import { Icon } from "@iconify/react";
 
 export default function IKnowPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const handleOpenWithNewTab = () => {
+    window.open("https://iknow.vnptai.io/genai", "_blank");
+  }
   return (
     <>
       <div className="group fixed bottom-12 right-6 z-200">
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
+          // onClick={() => setIsOpen(true)}
+          onClick={handleOpenWithNewTab}
           className="p-2 bg-white/80 hover:bg-gray-200/80 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 hover:duration-75 cursor-pointer animate-[bounce_1s_ease-in-out_infinite]"
           aria-label="Mở popup"
         >

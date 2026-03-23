@@ -1,5 +1,18 @@
 import type { CategoryID } from "../types";
 
+export {
+  BLUE_GRADIENT_COLORS,
+  RED_GRADIENT_COLORS,
+  ORANGE_GRADIENT_COLORS,
+  GREEN_GRADIENT_COLORS,
+  TEAL_GRADIENT_COLORS,
+  PINK_GRADIENT_COLORS,
+  PURPLE_GRADIENT_COLORS,
+  EARTH_TONE_GRADIENT_COLORS,
+  CYAN_GRADIENT_COLORS,
+  PASTEL_ROSE_GRADIENT_COLORS,
+} from "./gradientColor";
+
 // export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
 export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
 

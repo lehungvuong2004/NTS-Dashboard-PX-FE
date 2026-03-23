@@ -5,7 +5,7 @@ import { getCurrentInfo, useConfirmationActions } from "../../features/generral/
 import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
 import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
-import { ResponseStatus } from "../../enums";
+import { EResponseStatus } from "../../enums";
 import type { CategoryID } from "../../types";
 
 export default function Header() {
@@ -21,7 +21,7 @@ export default function Header() {
   useEffect(() => {
     (async () => {
       const response = await getDanhMucDashboardList();
-      if (response.status === ResponseStatus.SUCCESS) {
+      if (response.status === EResponseStatus.SUCCESS) {
         const maDanhMucList: CategoryID[] = response.data.filter((item: any) => item.isHienThi).map((item: any) => item.ma as CategoryID);
         const preTabs = CATEGORIES.filter((item: any) => maDanhMucList.includes(item.id));
         setTabs(preTabs);
