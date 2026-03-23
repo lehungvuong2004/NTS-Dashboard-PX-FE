@@ -3,7 +3,7 @@ import { getRootFontSizePx } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
 import { getDashboardQuocPhongAnNinh } from "../../api/dashboardApi";
 import { EDashboardQuocPhongAnNinh, EResponseStatus } from "../../enums";
-import { BLUE_GRADIENT_COLORS } from "../../constants";
+import { GOVERNMENT_STYLE_COOL_PALETTE } from "../../constants";
 
 export const useQuocPhongAnNinh = () => {
   const { showLoading, hideLoading } = useLoadingActions();
@@ -52,7 +52,7 @@ export const useQuocPhongAnNinh = () => {
       });
 
       // update state
-      const preSoLieuCongAnList = soLieuCongAn.map((item: any, index: number) => ({ ...item, color: BLUE_GRADIENT_COLORS[index % BLUE_GRADIENT_COLORS.length] }));
+      const preSoLieuCongAnList = soLieuCongAn.map((item: any, index: number) => ({ ...item, color: GOVERNMENT_STYLE_COOL_PALETTE[index % GOVERNMENT_STYLE_COOL_PALETTE.length] }));
       setSoLieuCongAnOption(createSoLieuCongAnOption(preSoLieuCongAnList));
       setCongAnData({
         soLieu: preSoLieuCongAnList,
@@ -74,7 +74,7 @@ const createSoLieuCongAnOption = (data: any) => {
   const rem = getRootFontSizePx();
   const list = Array.isArray(data) ? data : [];
   // const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
-  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
+  // const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
   // const rotateLabels = windowWidth <= 430;
   return {
     tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
