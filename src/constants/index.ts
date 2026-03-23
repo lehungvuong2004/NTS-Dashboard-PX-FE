@@ -48,10 +48,13 @@ export {
   BLUE_PURPLE_08,
   BLUE_PURPLE_09,
   BLUE_PURPLE_10,
+
+  // Qualitative palettes
+  QUALITATIVE_PALETTE,
 } from "./colors";
 
-// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
-export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
+export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
 

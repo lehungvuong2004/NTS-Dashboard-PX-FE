@@ -45,3 +45,6 @@ export const BLUE_PURPLE_07 = [ "#2EC4B6", "#3A86FF", "#4361EE", "#5E60CE", "#69
 export const BLUE_PURPLE_08 = [ "#48CAE4", "#00B4D8", "#0096C7", "#0077B6", "#4361EE", "#5E60CE", "#6930C3", "#7400B8", "#9D4EDD", "#C77DFF" ];
 export const BLUE_PURPLE_09 = [ "#56CFE1", "#5390D9", "#5E60CE", "#6930C3", "#7400B8", "#7B2CBF", "#9D4EDD", "#B5179E", "#C77DFF", "#E0AAFF" ];
 export const BLUE_PURPLE_10 = [ "#4EA8DE", "#4895EF", "#4361EE", "#3F37C9", "#480CA8", "#560BAD", "#7209B7", "#9D4EDD", "#B5179E", "#C77DFF" ];
+
+// Qualitative palettes
+export const QUALITATIVE_PALETTE = [ "#4C8DC1", "#F2A93B", "#E76F51", "#9AA6AF", "#6C9A8B", "#A06CD5", "#2A9D8F", "#E9C46A", "#457B9D", "#8AB17D" ];
