@@ -49,9 +49,9 @@ const getCongTacDangPieOption = (data: { value: number, name: string, color: str
 }
 
 const congTacDangMockData = [
-  { value: 150, name: "Dưới 5 năm", color: "#3498DB" },
-  { value: 280, name: "5-10 năm", color: "#A7D9F7" },
-  { value: 320, name: "10-20 năm", color: "#7FE8B1" },
-  { value: 180, name: "20-30 năm", color: "#D0EEF9" },
-  { value: 97, name: "Trên 30 năm", color: "#50B788" },
+  { value: 154, name: "Dưới 5 năm", color: "#3498DB" },
+  { value: 143, name: "5-10 năm", color: "#A7D9F7" },
+  { value: 227, name: "10-20 năm", color: "#7FE8B1" },
+  { value: 170, name: "20-30 năm", color: "#D0EEF9" },
+  { value: 101, name: "Trên 30 năm", color: "#50B788" },
 ];

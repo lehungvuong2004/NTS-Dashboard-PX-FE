@@ -4,6 +4,7 @@ import Footer from "../../components/Footer";
 import IKnowPopup from "../../components/IKnowPopup";
 import { useAuth } from "../../features/auth/authHook";
 import { useEffect } from "react";
+import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 export default function MainLayout() {
   const { hydrate, logout } = useAuth();
@@ -22,7 +23,8 @@ export default function MainLayout() {
         </main>
       </div>
       <Footer />
-      <IKnowPopup />
+      {getCurrentInfo().maDonVi !== 'xahoahoi' && <IKnowPopup />}
+      
     </div>
   );
 }

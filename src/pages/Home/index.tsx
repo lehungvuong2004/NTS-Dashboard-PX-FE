@@ -55,8 +55,8 @@ export default function Home() {
           <span className="text-2xl font-bold text-gray-900">Công tác Đảng</span>
         </div>
         <div className="text-base text-gray-500 mb-4">
-          <span className="text-6xl font-bold text-gray-900">3.304</span>
-          {' '}Tổng số Đảng viên (185 chi bộ)
+          <span className="text-6xl font-bold text-gray-900">804</span>
+          {' '}Tổng số Đảng viên (41 chi bộ)
         </div>
         <div className="mb-4">
           <div className="flex items-center justify-between gap-2 mb-1">
@@ -85,11 +85,11 @@ export default function Home() {
         <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">
           <div className="flex-1 text-center border-r border-gray-200">
             <div className="text-xs uppercase text-gray-700">Đầu kỳ</div>
-            <div className="text-lg font-bold text-gray-900">3.230</div>
+            <div className="text-lg font-bold text-gray-900">770</div>
           </div>
           <div className="flex-1 text-center">
             <div className="text-xs uppercase text-gray-700">Cuối kỳ</div>
-            <div className="text-lg font-bold text-gray-900">3.264</div>
+            <div className="text-lg font-bold text-gray-900">804</div>
           </div>
         </div>
       </div>

@@ -5,11 +5,11 @@ import { useCongTacDang } from "./useCongTacDang";
 import ProgressBarNumber from "../../components/ProgressBarNumber";
 
 const NGUON_PHAT_TRIEN = [
-  { name: "Cảm tình Đảng", value: 200, color: "#3498DB" },
-  { name: "Học lớp nhận thức", value: 150, color: "#A7D9F7" },
-  { name: "Đề nghị kết nạp", value: 60, color: "#7FE8B1" },
-  { name: "Kết nạp", value: 14, color: "#D0EEF9" },
-  { name: "Công nhận chính thức", value: 30, color: "#50B788" },
+  { name: "Cảm tình Đảng", value: 30, color: "#3498DB" },
+  { name: "Học lớp nhận thức", value: 25, color: "#A7D9F7" },
+  { name: "Đề nghị kết nạp", value: 45, color: "#7FE8B1" },
+  { name: "Kết nạp", value: 15, color: "#D0EEF9" },
+  { name: "Công nhận chính thức", value: 15, color: "#50B788" },
 ];
 const NGUON_PHAT_TRIEN_TOTAL = NGUON_PHAT_TRIEN.reduce((s, i) => s + i.value, 0);
 
@@ -76,7 +76,7 @@ export default function CongTacDang() {
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">TỔNG ĐẢNG VIÊN</div>
-          <div className="text-2xl font-bold text-gray-900">3.304</div>
+          <div className="text-2xl font-bold text-gray-900">804</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="lucide:users" width="2.5rem" height="2.5rem" className="text-blue-600 p-2 bg-blue-200 rounded-xl" />
@@ -86,8 +86,8 @@ export default function CongTacDang() {
         <div>
           <div className="text-base text-gray-500">KẾT NẠP</div>
           <div className="text-2xl font-bold text-gray-900">
-            3.304 {' '}
-            <span className="text-sm text-green-600">+12%</span>
+            49 {' '}
+            <span className="text-sm text-green-600">+6,3%</span>
           </div>
         </div>
         <div className="flex justify-end items-center">
@@ -97,7 +97,7 @@ export default function CongTacDang() {
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">NGUỒN BỒI DƯỠNG</div>
-          <div className="text-2xl font-bold text-gray-900">200</div>
+          <div className="text-2xl font-bold text-gray-900">130</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="lucide:graduation-cap" width="2.5rem" height="2.5rem" className="text-orange-600 p-2 bg-orange-200 rounded-xl" />
@@ -106,7 +106,7 @@ export default function CongTacDang() {
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">SỐ LƯỢNG CHI BỘ</div>
-          <div className="text-2xl font-bold text-gray-900">42</div>
+          <div className="text-2xl font-bold text-gray-900">41</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="material-symbols:apartment" width="2.5rem" height="2.5rem" className="text-purple-600 p-2 bg-purple-200 rounded-xl" />
@@ -128,11 +128,11 @@ export default function CongTacDang() {
           </div>
           <div className="flex items-center justify-between p-2.5 bg-blue-50 rounded">
             <span>Đầu kỳ</span>
-            <span className="font-bold">3.230</span>
+            <span className="font-bold">770</span>
           </div>
           <div className="flex items-center justify-between p-2.5 bg-blue-50 rounded">
             <span>Cuối kỳ</span>
-            <span className="font-bold">3.264</span>
+            <span className="font-bold">804</span>
           </div>
           <div className="col-span-2 flex items-center justify-between p-2.5 bg-green-50 rounded">
             <span className="text-sm">Kết nạp mới</span>
@@ -201,7 +201,7 @@ export default function CongTacDang() {
       <div className="col-span-2 md:col-span-4 card p-4 flex flex-col justify-center items-center gap-2">
         <Icon icon="stash:user-group-light" width="5rem" height="5rem" />
         <div className="text-sm font-bold text-gray-900">TỔNG SỐ ĐẢNG VIÊN</div>
-        <div className="text-5xl font-bold text-blue-700">1027</div>
+        <div className="text-5xl font-bold text-blue-700">804</div>
         <div className="text-sm text-gray-500">27% Đảng viên có tuổi Đảng trên 20 năm</div>
         <div className="text-sm text-gray-500">31,1% Đảng viên có tuổi Đảng từ 10 đến 20 năm</div>
         <div className="text-sm text-gray-500">41,9% Đảng viên có tuổi Đảng dưới 10 năm</div>
