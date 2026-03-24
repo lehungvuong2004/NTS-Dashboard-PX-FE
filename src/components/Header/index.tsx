@@ -67,11 +67,11 @@ export default function Header() {
         ? (
           <div className="flex flex-col">
             <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
-            <h1 className="text-xl font-bold text-white uppercase">UBND {getCurrentInfo().tenDonVi}</h1>
+            <h1 className="text-xl font-bold text-white uppercase">{getCurrentInfo().tenDonVi}</h1>
           </div>
         ) : (
           <div className="flex flex-col">
-            <h1 className="text-xl font-bold text-white uppercase">UBND {getCurrentInfo().tenDonVi}</h1>
+            <h1 className="text-xl font-bold text-white uppercase">{getCurrentInfo().tenDonVi}</h1>
             <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
           </div>
         )}
@@ -110,11 +110,11 @@ export default function Header() {
   const renderMobile = () => 
     <header className="relative flex md:hidden justify-between items-center gap-4 px-8 py-4 shadow-md">
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-full">
+        {getCurrentInfo().maDonVi === 'xahoahoi' && <div className="w-12 h-12 rounded-full">
           <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
-        </div>
+        </div>}
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-blue-900 uppercase">UBND {getCurrentInfo().tenDonVi}</h1>
+          <h1 className="text-xl font-bold text-blue-900 uppercase">{getCurrentInfo().tenDonVi}</h1>
           <span className="text-base text-blue-900">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
