@@ -25,7 +25,7 @@ export default function Home() {
       setYear(dateStr.split('/')[2]);
     };
     updateClock();
-    setUpdatedTime('18/03/2026 11:43');
+    setUpdatedTime('24/03/2026 09:07');
     const interval = setInterval(updateClock, 1000);
 
     return () => clearInterval(interval);
