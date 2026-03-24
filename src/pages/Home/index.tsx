@@ -105,7 +105,7 @@ export default function Home() {
           </div>
           <div className="flex-1 text-center">
             <div className="text-xs uppercase text-gray-700">Tổng mức đầu tư</div>
-            <div className="text-lg font-bold text-gray-900">5.420.880 tỷ</div>
+            <div className="text-lg font-bold text-gray-900">5.420,880 tỷ</div>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4 items-center">
