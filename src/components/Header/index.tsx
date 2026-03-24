@@ -66,8 +66,8 @@ export default function Header() {
         {getCurrentInfo().maDonVi === 'xahoahoi'
         ? (
           <div className="flex flex-col">
-            <h1 className="text-xl font-bold text-white uppercase">BẢNG THÔNG TIN TỔNG HỢP</h1>
-            <span className="text-base text-gray-200">UBND {getCurrentInfo().tenDonVi}</span>
+            <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
+            <h1 className="text-xl font-bold text-white uppercase">UBND {getCurrentInfo().tenDonVi}</h1>
           </div>
         ) : (
           <div className="flex flex-col">
