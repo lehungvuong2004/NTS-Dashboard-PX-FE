@@ -43,7 +43,7 @@ export default function AdminSidebar() {
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <img src="/logo.png" alt="logo" className="h-12 w-12 shrink-0" />
             <div className="min-w-0 leading-none text-gray-700">
-              <span className="text-sm">ỦY BAN NHÂN DÂN</span>
+              <span className="text-sm">QUẢN TRỊ</span>
               <br />
               <span className="whitespace-nowrap text-xl font-bold">{getCurrentInfo().tenDonVi}</span>
             </div>
