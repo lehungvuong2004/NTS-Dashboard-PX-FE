@@ -159,7 +159,7 @@ export default function KinhTeXaHoi() {
   )
 
   const renderChuyenDoiSo = () => (
-    <div className="card p-4">
+    <div className="card p-4 h-78">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Chuyển đổi số</div>
@@ -194,7 +194,7 @@ export default function KinhTeXaHoi() {
         </div>
       </div>
       <div className="text-base font-bold text-gray-900 mb-3">Chuyển đổi số</div> */}
-      <div className="space-y-2 text-sm mb-6">
+      <div className="space-y-2 mb-6">
         <div className="flex justify-between items-center">
           <span className="text-gray-700">VNEID kích hoạt</span>
           <span className="font-semibold text-blue-600">{cchcChuyenDoiSoData?.vneidKichHoat ?? '---'}</span>
@@ -269,7 +269,7 @@ export default function KinhTeXaHoi() {
         <div className="text-lg font-bold text-gray-900">Phân loại phản ánh</div>
       </div>
       <div className="grid grid-cols-2 gap-4 items-center">
-        <div className="h-52">
+        <div className="h-68">
           {phanAnhKienNghiData?.phanLoaiPhanAnhOption != null && (
             <ReactECharts
               option={phanAnhKienNghiData.phanLoaiPhanAnhOption ?? { series: [] }}
@@ -278,7 +278,7 @@ export default function KinhTeXaHoi() {
             />
           )}
         </div>
-        <div className="space-y-2 text-sm">
+        <div className="space-y-2">
           {(phanAnhKienNghiData?.phanLoaiPhanAnhList ?? []).map((item: any) => (
             <div key={item.loai} className="flex items-center justify-between">
               <div className="flex items-center gap-2">

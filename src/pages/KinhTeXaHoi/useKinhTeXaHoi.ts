@@ -184,7 +184,7 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
       {
         type: "pie",
         radius: ["50%", "90%"],
-        center: ["50%", "50%"],
+        center: ["50%", "47%"],
         padAngle: 3,
         itemStyle: {  borderRadius: .5 * rem },
         avoidLabelOverlap: false,
