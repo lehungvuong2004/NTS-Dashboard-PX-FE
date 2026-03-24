@@ -56,7 +56,7 @@ export default function Home() {
         </div>
         <div className="text-base text-gray-500 mb-4">
           <span className="text-6xl font-bold text-gray-900">804</span>
-          {' '}Tổng số Đảng viên (41 chi bộ)
+          {' '}Tổng số Đảng viên (42 chi bộ)
         </div>
         <div className="mb-4">
           <div className="flex items-center justify-between gap-2 mb-1">
@@ -79,7 +79,7 @@ export default function Home() {
             <Icon icon="heroicons:arrow-trending-down-solid" width="1.5rem" height="1.5rem" 
               className="absolute top-3 right-3 rounded-lg p-1 bg-red-700 text-red-100" />
             <div className="text-xs font-bold uppercase">Tổng giảm</div>
-            <div className="text-xl font-bold">-15</div>
+            <div className="text-xl font-bold">-3</div>
           </div>
         </div>
         <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">

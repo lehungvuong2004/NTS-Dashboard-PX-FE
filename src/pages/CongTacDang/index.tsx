@@ -106,7 +106,7 @@ export default function CongTacDang() {
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">SỐ LƯỢNG CHI BỘ</div>
-          <div className="text-2xl font-bold text-gray-900">41</div>
+          <div className="text-2xl font-bold text-gray-900">42</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="material-symbols:apartment" width="2.5rem" height="2.5rem" className="text-purple-600 p-2 bg-purple-200 rounded-xl" />
@@ -124,7 +124,7 @@ export default function CongTacDang() {
           </div>
           <div className="rounded-lg bg-red-600/70 p-2.5 flex justify-between items-center">
             <span className="uppercase tracking-wide text-white">TỔNG GIẢM</span>
-            <span className="font-bold text-white">-15</span>
+            <span className="font-bold text-white">-3</span>
           </div>
           <div className="flex items-center justify-between p-2.5 bg-blue-50 rounded">
             <span>Đầu kỳ</span>
@@ -140,15 +140,15 @@ export default function CongTacDang() {
           </div>
           <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
             <span className="text-sm">Xin ra Đảng</span>
-            <span className="font-bold text-red-600">-5</span>
+            <span className="font-bold text-red-600">-1</span>
           </div>
           <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
             <span className="text-sm">Xóa tên</span>
-            <span className="font-bold text-red-600">-3</span>
-          </div>
-          <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
-            <span className="text-sm">Khai trừ</span>
             <span className="font-bold text-red-600">-1</span>
+          </div>
+          <div className="col-span-2 flex items-center justify-between p-2.5 bg-gray-100 rounded">
+            <span className="text-sm">Khai trừ</span>
+            <span className="font-bold text-gray-600">0</span>
           </div>
           <div className="col-span-2 flex items-center justify-between p-2.5 bg-green-50 rounded">
             <span className="text-sm">Chuyển đến</span>
@@ -156,7 +156,7 @@ export default function CongTacDang() {
           </div>
           <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
             <span className="text-sm">Chuyển đi</span>
-            <span className="font-bold text-red-600">-6</span>
+            <span className="font-bold text-red-600">-1</span>
           </div>
         </div>
       </div>
@@ -201,7 +201,7 @@ export default function CongTacDang() {
       <div className="col-span-2 md:col-span-4 card p-4 flex flex-col justify-center items-center gap-2">
         <Icon icon="stash:user-group-light" width="5rem" height="5rem" />
         <div className="text-sm font-bold text-gray-900">TỔNG SỐ ĐẢNG VIÊN</div>
-        <div className="text-5xl font-bold text-blue-700">804</div>
+        <div className="text-5xl font-bold text-blue-800">804</div>
         <div className="text-sm text-gray-500">27% Đảng viên có tuổi Đảng trên 20 năm</div>
         <div className="text-sm text-gray-500">31,1% Đảng viên có tuổi Đảng từ 10 đến 20 năm</div>
         <div className="text-sm text-gray-500">41,9% Đảng viên có tuổi Đảng dưới 10 năm</div>
