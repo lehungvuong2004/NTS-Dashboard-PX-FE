@@ -372,17 +372,17 @@ const getChiNganSachOption = (value: any[]) => {
 
 // mock data
 const thuNganSachMock = [
-  { value: "7,398", name: "Các khoản thu xã hưởng 100%", color: "#22d3ee" },
-  { value: "28,157", name: "Các khoản thu phân chia theo tỷ lệ", color: "#3b82f6" },
-  { value: "272,604", name: "Thu bổ sung cân đối", color: "#22d3ee" },
-  { value: "256,624", name: "Thu bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
-  { value: "188,540", name: "Thu bổ sung có mục tiêu", color: "#8b5cf6" },
+  { value: 7.398, name: "Các khoản thu xã hưởng 100%", color: "#22d3ee" },
+  { value: 28.157, name: "Các khoản thu phân chia theo tỷ lệ", color: "#3b82f6" },
+  { value: 272.604, name: "Thu bổ sung cân đối", color: "#22d3ee" },
+  { value: 256.624, name: "Thu bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
+  { value: 188.540, name: "Thu bổ sung có mục tiêu", color: "#8b5cf6" },
 ];
 
 const chiNganSachMock = [
-  { value: "950", name: "Chi đầu tư phát triển", color: "#22d3ee" },
-  { value: "286,165", name: "Tổng chi cân đối NSĐP", color: "#3b82f6" },
-  { value: "187,590", name: "Chi các chương trình mục tiêu", color: "#22d3ee" },
-  { value: "256,624", name: "Chi bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
-  { value: "21,994", name: "Dự phòng", color: "#8b5cf6" },
+  { value: 950, name: "Chi đầu tư phát triển", color: "#22d3ee" },
+  { value: 286.165, name: "Tổng chi cân đối NSĐP", color: "#3b82f6" },
+  { value: 187.590, name: "Chi các chương trình mục tiêu", color: "#22d3ee" },
+  { value: 256.624, name: "Chi bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
+  { value: 21.994, name: "Dự phòng", color: "#8b5cf6" },
 ];
