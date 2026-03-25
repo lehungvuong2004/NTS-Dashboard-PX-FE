@@ -7,13 +7,13 @@ interface GenerralState {
   Confirmation: GenerralConfirmation | null;
   currentAdminPageName: string;
   isSidebarExpand: boolean;
-  info: { maDonVi: string, tenDonVi: string };
+  info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean };
   setLoading: (value: boolean) => void;
   setToast: (toast: GenerralToast) => void;
   setConfirmation: (confirmation: GenerralConfirmation | null) => void;
   setCurrentAdminPageName: (name: string) => void;
   setIsSidebarExpand: (value: boolean) => void;
-  setInfo: (info: { maDonVi: string, tenDonVi: string }) => void;
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean }) => void;
 }
 
 export const useGenerralStore = create<GenerralState>((set) => ({
@@ -22,11 +22,11 @@ export const useGenerralStore = create<GenerralState>((set) => ({
   Confirmation: null,
   currentAdminPageName: "",
   isSidebarExpand: true,
-  info: { maDonVi: "", tenDonVi: "" },
+  info: { maDonVi: "", tenDonVi: "", isUsedIKnow: false },
   setLoading: (value) => set({ isLoading: value }),
   setToast: (toast) => set({ toast }),
   setConfirmation: (confirmation) => set({ Confirmation: confirmation }),
   setCurrentAdminPageName: (name) => set({ currentAdminPageName: name }),
   setIsSidebarExpand: (value) => set({ isSidebarExpand: value }),
-  setInfo: (info: { maDonVi: string, tenDonVi: string }) => set({ info }),
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean }) => set({ info }),
 }));

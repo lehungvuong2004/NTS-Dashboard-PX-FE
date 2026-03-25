@@ -11,3 +11,16 @@ export enum EDashboardQuocPhongAnNinh {
   CHI_TIEU_KHAM_NGHIA_VU_QUAN_SU = 10,
   CHI_TIEU_XAY_DUNG_DAN_QUAN = 11,
 }
+
+export enum EDashboardCauTuoiDang {
+  DUOI_5_NAM = 1,
+  TU_5_DEN_10_NAM = 2,
+  TU_10_DEN_20_NAM = 3,
+  TU_20_DEN_30_NAM = 4,
+  TREN_30_NAM = 5,
+}
+
+export enum EDashboardNhomDuLieuCongTacDang {
+  NGUOI_PHAT_TRIEN = 1,
+  CO_CAU_TUOI = 2,
+}

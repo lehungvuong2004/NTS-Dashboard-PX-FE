@@ -23,7 +23,7 @@ export default function MainLayout() {
         </main>
       </div>
       <Footer />
-      {getCurrentInfo().maDonVi !== 'xahoahoi' && <IKnowPopup />}
+      {getCurrentInfo().isUsedIKnow && <IKnowPopup />}
       
     </div>
   );

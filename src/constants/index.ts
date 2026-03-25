@@ -53,9 +53,9 @@ export {
   QUALITATIVE_PALETTE,
 } from "./colors";
 
-// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
-export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội' } as const;
-// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'UBND Phường ABC', isUsedIKnow: true } as const;
+export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội TP.HCM', isUsedIKnow: false } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'UBND Phường Bình Hưng Hòa', isUsedIKnow: true } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
 

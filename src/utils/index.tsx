@@ -91,3 +91,10 @@ export async function getMockApiDataList<T>(data: T[], pageSize: number = 0, pag
     pageNumber: safePage,
   });
 }
+
+export const roundNumber = (value: number, x: number = 1) => {
+  const digits = Math.max(0, x);
+  const num = Number(value);
+  if (!Number.isFinite(num)) return 0; // tránh NaN/Infinity
+  return Number(num.toFixed(digits));
+};
