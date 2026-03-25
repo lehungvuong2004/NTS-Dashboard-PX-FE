@@ -1,7 +1,7 @@
 import React from "react";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import { useCongTacDang } from "./useCongTacDang";
+import { useCongTacDang } from "./useHook";
 import ProgressBarNumber from "../../components/ProgressBarNumber";
 
 export default function CongTacDang() {

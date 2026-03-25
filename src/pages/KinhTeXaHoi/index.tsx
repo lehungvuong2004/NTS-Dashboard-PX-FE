@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
-import { useKinhTeXaHoi } from "./useKinhTeXaHoi";
+import { useKinhTeXaHoi } from "./useHook";
 import { formatToTy } from "../../utils"
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 
