@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import { useQuocPhongAnNinh, CHART_CONFIG } from "./useQuocPhongAnNinh";
+import { useQuocPhongAnNinh, CHART_CONFIG } from "./useHook";
 
 export default function QuocPhongAnNinh() {
   const { congAnData, soLieuCongAnOption, quanSuOption } = useQuocPhongAnNinh();
