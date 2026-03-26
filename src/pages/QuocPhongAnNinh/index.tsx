@@ -15,20 +15,20 @@ export default function QuocPhongAnNinh() {
     const renderIconBox = (icon: string, color: string, bgColor: string) => (
         <div
             className="flex items-center justify-center rounded-full shrink-0"
-            style={{ width: "40px", height: "40px", backgroundColor: bgColor }}
+            style={{ width: "52px", height: "52px", backgroundColor: bgColor }}
         >
-            <Icon icon={icon} style={{ color: color }} width="20" height="20" />
+            <Icon icon={icon} style={{ color: color }} width="24" height="24" />
         </div>
     );
 
     return (
-        <div className="  bg-slate-50 min-h-screen">
+        <div className=" min-h-screen">
             {/* Header */}
             <div className="flex flex-col mb-8 gap-y-1">
-                <h2 className="text-2xl font-bold text-slate-800">
+                <h2 className="text-3xl font-bold text-slate-800">
                     Quốc phòng - An ninh
                 </h2>
-                <span className="text-slate-500 text-sm">
+                <span className="text-slate-500 text-base">
                     Thứ Hai, 23/03/2026
                 </span>
             </div>
@@ -47,7 +47,6 @@ export default function QuocPhongAnNinh() {
                         </h3>
                     </div>
 
-                
                     <div
                         style={{
                             height: `${getDynamicHeight(congAnData?.soLieu?.length || 0)}px`,
@@ -64,7 +63,7 @@ export default function QuocPhongAnNinh() {
                     </div>
 
                     {/* Đánh giá chung */}
-                    <div className="border-t border-dashed pt-6">
+                    <div className="border-t border-dashed border-t-gray-300 pt-6">
                         <h4 className="font-bold text-slate-800 mb-4 text-base text-xl">
                             Đánh giá chung
                         </h4>
@@ -73,18 +72,18 @@ export default function QuocPhongAnNinh() {
                                 (item: any, idx: number) => (
                                     <div
                                         key={idx}
-                                        className="flex items-start gap-3 rounded-xl hover:bg-slate-50 transition-colors"
+                                        className="flex items-start gap-3 rounded-xl hover:bg-slate-50 transition-colors items-center"
                                     >
                                         {renderIconBox(
                                             item.icon,
                                             item.color,
                                             item.bgColor,
                                         )}
-                                        <div className="flex flex-col gap-y-2">
-                                            <span className="text-sm font-bold text-slate-900 text-xl">
+                                        <div className="flex flex-col gap-y-1 ">
+                                            <span className=" font-bold text-slate-900 text-xl">
                                                 {item.label}
                                             </span>
-                                            <span className="text-xs text-slate-500 text-sm">
+                                            <span className=" text-slate-500 text-base">
                                                 {item.value}
                                             </span>
                                         </div>
@@ -107,10 +106,7 @@ export default function QuocPhongAnNinh() {
                             Lĩnh vực Quốc phòng - An ninh
                         </h3>
                     </div>
-                    <div
-                        style={{ height: `${getDynamicHeight(2)}px` }}
-                        className="mb-6"
-                    >
+                    <div style={{ height: `${getDynamicHeight(2)}px` }}>
                         {quanSuOption && (
                             <ReactECharts
                                 option={quanSuOption}
@@ -120,7 +116,7 @@ export default function QuocPhongAnNinh() {
                         )}
                     </div>
 
-                    <div className="border-t border-dashed pt-6">
+                    <div className="border-t border-dashed pt-6 border-gray-300 mt-[-40px]">
                         <h4 className="font-bold text-slate-800 mb-4 text-base text-xl">
                             Đánh giá chung
                         </h4>
@@ -131,11 +127,11 @@ export default function QuocPhongAnNinh() {
                                     "#10B981",
                                     "#ECFDF5",
                                 )}
-                                <div className="flex flex-col gap-2">
-                                    <span className="text-sm font-bold text-slate-900 text-xl">
+                                <div className="flex flex-col gap-y-1">
+                                    <span className=" font-bold text-slate-900 text-xl">
                                         Khám sức khỏe NVQS
                                     </span>
-                                    <span className="text-xs text-slate-600 text-sm">
+                                    <span className=" text-slate-600 text-base">
                                         99% trên tổng số{" "}
                                         <span className="font-bold">904 </span>
                                         công dân
@@ -148,12 +144,12 @@ export default function QuocPhongAnNinh() {
                                     "#3B82F6",
                                     "#EFF6FF",
                                 )}
-                                <div className="flex flex-col gap-2">
-                                    <span className="text-sm font-bold text-slate-900 text-xl">
+                                <div className="flex flex-col gap-y-1">
+                                    <span className=" font-bold text-slate-900 text-xl">
                                         Tỷ lệ hoàn thành chỉ tiêu xây dựng lực
                                         lượng dân quân
                                     </span>
-                                    <span className="text-xs text-slate-600 text-sm">
+                                    <span className=" text-slate-600 text-base">
                                         100%
                                     </span>
                                 </div>

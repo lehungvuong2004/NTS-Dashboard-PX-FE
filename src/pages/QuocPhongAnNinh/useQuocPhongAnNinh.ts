@@ -15,7 +15,6 @@ export const useQuocPhongAnNinh = () => {
     const [congAnData, setCongAnData] = useState<any>(null);
     const [soLieuCongAnOption, setSoLieuCongAnOption] = useState<any>(null);
     const [quanSuOption, setQuanSuOption] = useState<any>(null);
-
     useEffect(() => {
         (async () => {
             showLoading();
@@ -181,9 +180,8 @@ export const useQuocPhongAnNinh = () => {
     return { congAnData, soLieuCongAnOption, quanSuOption };
 };
 
-// --- OPTION ECHARTS (Cập nhật font Arial và margin của ông) ---
 const createBarChartOption = (data: any[]) => ({
-    grid: { left: 100, right: "10%", bottom: 10, top: 10, containLabel: false },
+    grid: { left: 100, right: "10%", bottom: 5, top: 5, containLabel: false },
     xAxis: { type: "value", show: false },
     yAxis: {
         type: "category",
@@ -192,7 +190,7 @@ const createBarChartOption = (data: any[]) => ({
         axisLine: { show: false },
         axisTick: { show: false },
         axisLabel: {
-            fontSize: 14,
+            fontSize: 15,
             fontFamily: "Arial",
             color: "#6B7280",
             align: "left",
@@ -209,7 +207,7 @@ const createBarChartOption = (data: any[]) => ({
                 value: item.soLuong,
                 itemStyle: { color: item.color, borderRadius: [0, 5, 5, 0] },
             })),
-            barWidth: 22,
+            barWidth: 38,
             label: {
                 show: true,
                 position: "right",
@@ -233,9 +231,9 @@ const createQuanSuBarOption = (data: any) => {
         grid: {
             left: 160,
             right: "15%",
-            bottom: 10,
-            top: 10,
+            // bottom: 0.5,
             containLabel: false,
+            top: 0.5,
         },
         xAxis: { type: "value", max: 100, show: false },
         yAxis: {
@@ -245,7 +243,7 @@ const createQuanSuBarOption = (data: any) => {
             axisLine: { show: false },
             axisTick: { show: false },
             axisLabel: {
-                fontSize: 14,
+                fontSize: 15,
                 color: "#6B7280",
                 align: "left",
                 fontFamily: "Arial",
@@ -257,7 +255,7 @@ const createQuanSuBarOption = (data: any) => {
             {
                 type: "bar",
                 data: [100, 100],
-                barWidth: 22,
+                barWidth: 38,
                 z: 0,
                 itemStyle: {
                     borderRadius: [0, 5, 5, 0],
@@ -275,7 +273,7 @@ const createQuanSuBarOption = (data: any) => {
                         val: {
                             color: "#111827",
                             fontWeight: "bold",
-                            fontSize: 13,
+                            fontSize: 15,
                             padding: [0, 0, 0, 10],
                         },
                     },
@@ -290,7 +288,7 @@ const createQuanSuBarOption = (data: any) => {
                         borderRadius: [0, 5, 5, 0],
                     },
                 })),
-                barWidth: 22,
+                barWidth: 38,
                 barGap: "-100%",
                 z: 1,
             },
