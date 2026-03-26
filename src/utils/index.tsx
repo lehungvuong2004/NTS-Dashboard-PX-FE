@@ -4,6 +4,15 @@ export const waitFor = (ms: number) => {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+export const ceilDiv = (a: number, b: number) => Math.floor((a + b - 1) / b);
+
+export function formatNumberVI(value: number | string): string | null | undefined {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
 export function formatToTy(value: number | string): string | null | undefined {
   if (value === undefined) return undefined;
   if (value === null) return null;
