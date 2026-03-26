@@ -22,9 +22,12 @@ export default function Header() {
     (async () => {
       const response = await getDanhMucDashboardList();
       if (response.status === EResponseStatus.SUCCESS) {
-        const maDanhMucList: CategoryID[] = response.data.filter((item: any) => item.isHienThi).map((item: any) => item.ma as CategoryID);
-        const preTabs = CATEGORIES.filter((item: any) => maDanhMucList.includes(item.id));
+        const danhMucFilterList = response.data.filter((item: any) => item.isHienThi).map((item: any) => ({ id: item.ma as CategoryID, label: item.ten }));
+        const danhMucMap = new Map(danhMucFilterList.map((item: any) => [item.id, item]));
+        const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) })).filter((item: any) => item.label !== undefined);
         setTabs(preTabs);
+
+        
         const currentPath = preTabs.find((tab) => tab.path === location.pathname);
         if (!currentPath) {
           navigate('/');

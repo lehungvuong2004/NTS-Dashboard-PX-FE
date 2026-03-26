@@ -1,1 +1,1 @@
-export type CategoryID = 'tong_quan' | 'cong_tac_dang' | 'kinh_te_xa_hoi' | 'quoc_phong_an_ninh';
+export type CategoryID = 'tong_quan' | 'cong_tac_dang' | 'kinh_te_xa_hoi' | 'quoc_phong_an_ninh' | 'kinh_te' | 'van_hoa_xa_hoi' | 'hanh_chinh_cong' | 'phan_anh_khieu_nai';
