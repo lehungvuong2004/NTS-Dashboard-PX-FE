@@ -114,7 +114,7 @@ export default function Home() {
           ))}
         </div>
       </div>
-      <div className="w-full max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div className="w-full max-w-[1480px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-4">
         <div className="col-span-1 md:col-span-6 flex flex-col pr-3 border-r border-white/50">
           <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
           <span className="text-gray-700">Thời gian cập nhật dữ liệu: {updatedTime}</span>

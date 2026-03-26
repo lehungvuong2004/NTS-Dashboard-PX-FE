@@ -88,6 +88,6 @@ export const CATEGORIES: { id: CategoryID; path: string; icon: string }[] = [
   { id: "kinh_te", path: "/kinh-te", icon: "fluent:people-community-12-filled" },
   { id: "van_hoa_xa_hoi", path: "/van-hoa-xa-hoi", icon: "fluent:people-community-12-filled" },
   { id: "hanh_chinh_cong", path: "/hanh-chinh-cong", icon: "fluent:people-community-12-filled" },
-  { id: "phan_anh_khieu_nai", path: "/phan-anh-khieu-nai", icon: "fluent:people-community-12-filled" },
   { id: "quoc_phong_an_ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
+  { id: "phan_anh_khieu_nai", path: "/phan-anh-khieu-nai", icon: "fluent:people-community-12-filled" },
 ];
