@@ -4,9 +4,12 @@ import { Icon } from '@iconify/react';
 import { useHome } from "./useHook";
 import { getCurrentInfo } from "../../features/generral/generralHooks";
 import TongQuanCongTacDang from "../../components/TongQuanPageComponents/TongQuanCongTacDang";
+import TongQuanDauTuCong from "../../components/TongQuanPageComponents/TongQuanDauTuCong";
+import TongQuanQuocPhongAnNinh from "../../components/TongQuanPageComponents/TongQuanQuocPhongAnNinh";
+import TongQuanThuNganSach from "../../components/TongQuanPageComponents/TongQuanThuNganSach";
 
 export default function Home() {
-  const { kinhTeXaHoiOption, congAnOption, hoSoHanhChinhOption, phanAnhOption, phanAnhTreHanOption, thuNganSachOption, chiNganSachOption, thuNganSachData, chiNganSachData } = useHome();
+  const { hoSoHanhChinhOption, phanAnhOption, phanAnhTreHanOption, chiNganSachOption, chiNganSachData } = useHome();
 
   // const [date, setDate] = useState<string>('--');
   const [year, setYear] = useState<string>('--');
@@ -51,99 +54,14 @@ export default function Home() {
       <div className="col-span-1 md:col-span-1">
         <TongQuanCongTacDang />
       </div>
-      <div className="col-span-1 md:col-span-1 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Đầu tư công</span>
-        </div>
-        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div className="flex-1 text-center border-r border-gray-200">
-            <div className="text-xs uppercase text-gray-700">Tổng dự án</div>
-            <div className="text-lg font-bold text-gray-900">12</div>
-          </div>
-          <div className="flex-1 text-center">
-            <div className="text-xs uppercase text-gray-700">Tổng mức đầu tư</div>
-            <div className="text-lg font-bold text-gray-900">5.420,880 tỷ</div>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-4 items-center">
-          <div className="h-58">
-            {kinhTeXaHoiOption != null && <ReactECharts
-              option={kinhTeXaHoiOption ?? { series: [] }}
-              style={{ height: "100%", width: "100%" }}
-              opts={{ renderer: "canvas" }}
-            />}
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#22d3ee' }} />
-                Đang thực hiện
-              </span>
-              <span className="font-semibold text-right text-gray-900">1</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#3b82f6' }} />
-                Đang nghiệm thu
-              </span>
-              <span className="font-semibold text-right text-gray-900">2</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#8b5cf6' }} />
-                Đang thẩm định
-              </span>
-              <span className="font-semibold text-right text-gray-900">1</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#7c3aed' }} />
-                Đang lập trình duyệt dự án
-              </span>
-              <span className="font-semibold text-right text-gray-900">8</span>
-            </div>
-          </div>
-        </div>
+      <div className="col-span-1 md:col-span-1">
+        <TongQuanDauTuCong />
       </div>
-      <div className="col-span-1 md:col-span-1 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600" icon="ri:police-badge-fill" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Công an - Quốc phòng an ninh</span>
-        </div>
-        <div className="h-77">
-          {congAnOption != null && <ReactECharts
-            option={congAnOption}
-            style={{ height: "100%", width: "100%" }}
-            opts={{ renderer: "canvas" }}
-          />}
-        </div>
+      <div className="col-span-1 md:col-span-1">
+        <TongQuanQuocPhongAnNinh />
       </div>
-      <div className="col-span-1 md:col-span-1 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Thu ngân sách <span className="text-base font-normal italic">(triệu VNĐ)</span></span>
-        </div>
-        <div className="flex gap-4 items-center">
-          <div className="h-58 w-60">
-            {thuNganSachOption != null && <ReactECharts
-              option={thuNganSachOption ?? { series: [] }}
-              style={{ height: "100%", width: "100%" }}
-              opts={{ renderer: "canvas" }}
-            />}
-          </div>
-          <div className="flex flex-col gap-2 flex-1">
-            {thuNganSachData?.map((item: any, index: number) => (
-              <div key={index} className="flex justify-between gap-2">
-                <span className="text-gray-800">
-                  <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: item.color }} />
-                  {item.name}
-                </span>
-                <span className="font-semibold text-right text-gray-900">{item.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="col-span-1 md:col-span-1">
+        <TongQuanThuNganSach />
       </div>
       <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -358,143 +276,14 @@ export default function Home() {
           <span className="font-semibold text-green-600">0 vụ hình sự</span>
         </div>
       </div>
-      {/* <div className="col-span-1 md:col-span-1 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600 shrink-0" icon="solar:users-group-two-rounded-bold" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Công tác Đảng</span>
-        </div>
-        <div className="text-base text-gray-500 mb-4">
-          <span className="text-6xl font-bold text-gray-900">3.304</span>
-          {' '}Tổng số Đảng viên (185 chi bộ)
-        </div>
-        <div className="mb-4">
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-sm text-gray-900">Chỉ tiêu kết nạp</span>
-            <span className="text-sm font-semibold text-gray-900">
-              35/99{' '}
-              <span className="text-xs font-normal text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-200">35,35%</span>
-            </span>
-          </div>
-          <ProgressBarPercent value={35.35} color={color.blue[600]} height={4} />
-        </div>
-        <div className="grid grid-cols-2 gap-3 mb-3">
-          <div className="bg-green-100 rounded-xl p-3 text-green-700 relative border-l-4 border-green-700">
-            <Icon icon="heroicons:arrow-trending-up-solid" width="1.5rem" height="1.5rem" 
-              className="absolute top-3 right-3 rounded-lg p-1 bg-green-700 text-green-100" />
-            <div className="text-xs font-bold uppercase">Tổng tăng</div>
-            <div className="text-xl font-bold">+49</div>
-          </div>
-          <div className="bg-red-100 rounded-xl p-3 text-red-700 relative border-l-4 border-red-700">
-            <Icon icon="heroicons:arrow-trending-down-solid" width="1.5rem" height="1.5rem" 
-              className="absolute top-3 right-3 rounded-lg p-1 bg-red-700 text-red-100" />
-            <div className="text-xs font-bold uppercase">Tổng giảm</div>
-            <div className="text-xl font-bold">-15</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div className="flex-1 text-center border-r border-gray-200">
-            <div className="text-xs uppercase text-gray-700">Đầu kỳ</div>
-            <div className="text-lg font-bold text-gray-900">3.230</div>
-          </div>
-          <div className="flex-1 text-center">
-            <div className="text-xs uppercase text-gray-700">Cuối kỳ</div>
-            <div className="text-lg font-bold text-gray-900">3.264</div>
-          </div>
-        </div>
+      {/* <div className="col-span-1 md:col-span-1">
+        <TongQuanCongTacDang />
       </div> */}
-      <div className="col-span-1 md:col-span-1 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Đầu tư công</span>
-        </div>
-        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div className="flex-1 text-center border-r border-gray-200">
-            <div className="text-xs uppercase text-gray-700">Tổng dự án</div>
-            <div className="text-lg font-bold text-gray-900">12</div>
-          </div>
-          <div className="flex-1 text-center">
-            <div className="text-xs uppercase text-gray-700">Tổng mức đầu tư</div>
-            <div className="text-lg font-bold text-gray-900">5.420.880 tỷ</div>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-4 items-center">
-          <div className="h-58">
-            {kinhTeXaHoiOption != null && <ReactECharts
-              option={kinhTeXaHoiOption ?? { series: [] }}
-              style={{ height: "100%", width: "100%" }}
-              opts={{ renderer: "canvas" }}
-            />}
-          </div>
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#22d3ee' }} />
-                Đang thực hiện
-              </span>
-              <span className="font-semibold text-right text-gray-900">1</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#3b82f6' }} />
-                Đang nghiệm thu
-              </span>
-              <span className="font-semibold text-right text-gray-900">2</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#8b5cf6' }} />
-                Đang thẩm định
-              </span>
-              <span className="font-semibold text-right text-gray-900">1</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-gray-800">
-                <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: '#7c3aed' }} />
-                Đang lập trình duyệt dự án
-              </span>
-              <span className="font-semibold text-right text-gray-900">8</span>
-            </div>
-          </div>
-        </div>
+      <div className="col-span-1 md:col-span-1">
+        <TongQuanDauTuCong />
       </div>
-      <div className="col-span-1 md:col-span-2 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600" icon="ri:police-badge-fill" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Công an - Quốc phòng an ninh</span>
-        </div>
-        <div className="h-77">
-          {congAnOption != null && <ReactECharts
-            option={congAnOption}
-            style={{ height: "100%", width: "100%" }}
-            opts={{ renderer: "canvas" }}
-          />}
-        </div>
-      </div>
-      <div className="col-span-1 md:col-span-1 card p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
-          <span className="text-2xl font-bold text-gray-900">Thu ngân sách <span className="text-base font-normal italic">(triệu VNĐ)</span></span>
-        </div>
-        <div className="flex gap-4 items-center">
-          <div className="h-58 w-60">
-            {thuNganSachOption != null && <ReactECharts
-              option={thuNganSachOption ?? { series: [] }}
-              style={{ height: "100%", width: "100%" }}
-              opts={{ renderer: "canvas" }}
-            />}
-          </div>
-          <div className="flex flex-col gap-2 flex-1">
-            {thuNganSachData?.map((item: any, index: number) => (
-              <div key={index} className="flex justify-between gap-2">
-                <span className="text-gray-800">
-                  <div className="inline-block w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: item.color }} />
-                  {item.name}
-                </span>
-                <span className="font-semibold text-right text-gray-900">{item.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="col-span-1 md:col-span-2">
+        <TongQuanQuocPhongAnNinh />
       </div>
       <div className="col-span-1 md:col-span-1 card p-4">
         <div className="flex items-center gap-2 mb-4">
