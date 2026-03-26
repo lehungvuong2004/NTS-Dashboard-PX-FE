@@ -255,10 +255,10 @@ const createQuanSuBarOption = (data: any) => {
             {
                 type: "bar",
                 data: [100, 100],
-                barWidth: 38,
+                barWidth: 42,
                 z: 0,
                 itemStyle: {
-                    borderRadius: [0, 5, 5, 0],
+                    borderRadius: [0, 12, 12, 0],
                     color: (p: any) =>
                         p.dataIndex === 0
                             ? "rgba(29, 114, 214, 0.1)"
@@ -285,10 +285,10 @@ const createQuanSuBarOption = (data: any) => {
                     value: chiTieu[idx] > 0 ? (val / chiTieu[idx]) * 100 : 0,
                     itemStyle: {
                         color: idx === 0 ? "#1D72D6" : "#4ADE80",
-                        borderRadius: [0, 5, 5, 0],
+                        borderRadius: [0, 12, 12, 0],
                     },
                 })),
-                barWidth: 38,
+                barWidth: 42,
                 barGap: "-100%",
                 z: 1,
             },
