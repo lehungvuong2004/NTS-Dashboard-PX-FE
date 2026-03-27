@@ -2,31 +2,47 @@ import { useLoadingActions } from "../../features/generral/generralHooks";
 import { useEffect, useState } from "react";
 import {  waitFor } from "../../utils";
 export const useVanHoaXaHoi = () => {
-   const { showLoading, hideLoading } = useLoadingActions();
-    const [moiTruongData, setMoiTruongData] = useState<any>(null);
-     const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
-    const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
+  const { showLoading, hideLoading } = useLoadingActions();
+  const [moiTruongData, setMoiTruongData] = useState<any>(null);
+  const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
+  const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
+  const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
     useEffect(() => { (async () => {
         showLoading();
         await waitFor(2000);
         hideLoading();
+
+    setCchcChuyenDoiSoData(!cchcChuyenDoiSoMock ? null : {
+      tongSoHoSo: cchcChuyenDoiSoMock.tongSoHoSo,
+      tyLeDungHan: cchcChuyenDoiSoMock.tyLeDungHan,
+      tyLeQuaHan: cchcChuyenDoiSoMock.tyLeQuaHan,
+      vneidKichHoat: cchcChuyenDoiSoMock.vneidKichHoat,
+      soHoaHoSo: cchcChuyenDoiSoMock.soHoaHoSo,
+      dichVuMuc4: cchcChuyenDoiSoMock.dichVuMuc4,
+      tyLeSoHoa: cchcChuyenDoiSoMock.tyLeSoHoa,
+      phienCdsCongDong: cchcChuyenDoiSoMock.phienCdsCongDong,
+      tongSoNopTrucTuyen: cchcChuyenDoiSoMock.tongSoNopTrucTuyen,
+      tongSoNopTrucTiep: cchcChuyenDoiSoMock.tongSoNopTrucTiep,
+      chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
+    });
         // cchc chuyen doi so mock
-        // hoc tap data
-        setVanHoaXaHoiData(vanHoaXaHoiMock);
-        setMoiTruongData({
-          textHoDanDungNuocSach: "1354/1736",
-          tyLeHoDanDungNuocSach: 78,
-          textCoSoKiemTraMoiTruong: "48/48",
-          tyLeCoSoKiemTraMoiTruong: 100,
-          textRacThaiThuGom: "375/546",
-          tyLeRacThaiThuGom: 68.7,
-        });
-        setMoiTruongOption(createMoiTruongOption(moiTruongItems));
+        // hoc tap dat
+  setVanHoaXaHoiData(vanHoaXaHoiMock);
+  setMoiTruongData({
+      textHoDanDungNuocSach: "1354/1736",
+      tyLeHoDanDungNuocSach: 78,
+      textCoSoKiemTraMoiTruong: "48/48",
+      tyLeCoSoKiemTraMoiTruong: 100,
+      textRacThaiThuGom: "375/546",
+      tyLeRacThaiThuGom: 68.7,
+    });
+  setMoiTruongOption(createMoiTruongOption(moiTruongItems));
       })() }, []);
   return {
     vanHoaXaHoiData,
     moiTruongData,
     moiTruongOption,
+    cchcChuyenDoiSoData,
   }
 }
 const vanHoaXaHoiMock = [
@@ -121,4 +137,21 @@ const createMoiTruongOption = (data: any) => {
       { name: "Thực hiện", type: "bar", barWidth: 20, data: yAxisDataThucHien, itemStyle: { color: "#3b8465", borderRadius: [4, 4, 0, 0] } },
     ],
   }
+};
+const cchcChuyenDoiSoMock = {
+  tongSoHoSo: 8318,
+  tyLeDungHan: 99.3,
+  tyLeQuaHan: 0,
+  vneidKichHoat: 42840,
+  soHoaHoSo: 42000,
+  dichVuMuc4: 810,
+  tyLeSoHoa: 35,
+  phienCdsCongDong: 3,
+  tongSoNopTrucTuyen: 1306,
+  tongSoNopTrucTiep: 7012,
+  chiTieuKTXH: [
+    'Hộ gia đình văn hóa: 34.711/34.879 (99,5%)',
+    'Khu phố văn hóa: 91/92 (98,9%)',
+    'Thu gom rác: 100%'
+  ],
 };

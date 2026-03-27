@@ -3,7 +3,7 @@ import {   getRootFontSizePx, waitFor } from "../../utils";
 // import { useLoadingActions } from "../../features/generral/generralHooks";
 import { useLoadingActions } from "../../features/generral/generralHooks";
 export const usePhanAnhKhieuNai = () => {
-   const { showLoading, hideLoading } = useLoadingActions();
+  const { showLoading, hideLoading } = useLoadingActions();
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
    // phan anh kien nghi mock
@@ -37,8 +37,6 @@ export const usePhanAnhKhieuNai = () => {
       daXuLyQuaHan: khieuNaiMock.daXuLyQuaHan,
     });
      })() }, []);
-   
-
   return {
     phanAnhKienNghiData,
     khieuNaiData,
