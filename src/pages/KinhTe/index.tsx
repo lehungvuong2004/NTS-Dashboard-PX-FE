@@ -40,7 +40,6 @@ export default function KinhTe() {
         </div>
       </>
     )
-  
     const renderThuNganSach = () => (
       <div className="col-span-2 md:col-span-6 card p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -82,7 +81,6 @@ export default function KinhTe() {
         </div>
       </div>
     )
-  
     const renderDauTuCong = () => (
       <div className="col-span-2 md:col-span-6 card p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -91,7 +89,6 @@ export default function KinhTe() {
             Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatToTy(tongDauTuCong) : '---'})
           </div>
         </div>
-  
         <div className="w-full overflow-y-auto">
           <table className="w-full text-sm">
             <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
@@ -150,22 +147,10 @@ export default function KinhTe() {
       </div>
     )
   return (
-    <div>
-
-      
-       
-
- <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-        {renderOverview()}
-      </div>
-      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-         {renderThuNganSach()}
-      </div>
-      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-         {renderDauTuCong()}
-      </div>
-    </div>
+    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
+      {renderOverview()}
+      {renderThuNganSach()}
+      {renderDauTuCong()}
     </div>
   );
 }
