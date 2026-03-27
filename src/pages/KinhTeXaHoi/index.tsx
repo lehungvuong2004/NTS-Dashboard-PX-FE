@@ -90,6 +90,7 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   )
+
   const renderDauTuCong = () => (
     <div className="col-span-2 md:col-span-6 card p-4">
       <div className="flex items-center gap-2 mb-4">
@@ -156,6 +157,7 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   )
+
   const renderChuyenDoiSo = () => (
     <div className="card p-4 h-78">
       <div className="flex items-center gap-2 mb-4">
@@ -223,6 +225,7 @@ export default function KinhTeXaHoi() {
       ))} */}
     </div>
   )
+
   const renderHocTap = () => (
     <div className="card p-4 space-y-2">
       <div className="flex items-center gap-2 mb-4">
@@ -289,6 +292,7 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   )
+
   const renderKhieuNai = () => (
     <div className="card p-4">
       <div className="flex items-center gap-2 mb-4">
@@ -339,6 +343,7 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   )
+
   const renderMoiTruongOverview = () => (
     <>
       <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
@@ -373,6 +378,7 @@ export default function KinhTeXaHoi() {
       </div>
     </>
   )
+
   const renderMoiTruongChart = () => (
     <div className="col-span-2 md:col-span-6 card p-4">
       <div className="flex items-center gap-2 mb-4">
@@ -384,11 +390,12 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   )
+  
   return (
     <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-        {renderOverview()}
-        {renderThuNganSach()}
-        {renderDauTuCong()}
+      {renderOverview()}
+      {renderThuNganSach()}
+      {renderDauTuCong()}
       <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
         {renderPhanAnhKienNghi()}
         {renderChuyenDoiSo()}
@@ -397,8 +404,8 @@ export default function KinhTeXaHoi() {
         {renderKhieuNai()}
         {renderHocTap()}
       </div>
-        {renderMoiTruongOverview()}
-        {renderMoiTruongChart()}
+      {renderMoiTruongOverview()}
+      {renderMoiTruongChart()}
     </div>
   );
 }
