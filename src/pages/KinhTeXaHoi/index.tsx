@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
-import { useKinhTeXaHoi } from "./useKinhTeXaHoi";
+import { useKinhTeXaHoi } from "./useHook";
 import { formatToTy } from "../../utils"
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 
@@ -390,7 +390,7 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   )
-
+  
   return (
     <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
       {renderOverview()}

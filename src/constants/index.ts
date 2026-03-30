@@ -53,9 +53,9 @@ export {
   QUALITATIVE_PALETTE,
 } from "./colors";
 
-// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Phường Bình Hưng Hòa' } as const;
-export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội' } as const;
-// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Phường ABC' } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'UBND Phường ABC', isUsedIKnow: true } as const;
+export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội TP.HCM', isUsedIKnow: false } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'UBND Phường Bình Hưng Hòa', isUsedIKnow: true } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
 
@@ -81,9 +81,13 @@ export const MENU_ITEMS: any[] = [
   { id: "1", name: "Quản lý dữ liệu", path: "/admin/du-lieu", icon: "mdi:file-document-outline" },
 ];
 
-export const CATEGORIES: { id: CategoryID; label: string; path: string; icon: string }[] = [
-  { id: "tong_quan", label: "Tổng quan", path: "/", icon: "ix:element-filled" },
-  { id: "cong_tac_dang", label: "Công tác Đảng", path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
-  { id: "kinh_te_xa_hoi", label: "Kinh tế - Xã hội", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
-  { id: "quoc_phong_an_ninh", label: "Quốc phòng - An ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
+export const CATEGORIES: { id: CategoryID; path: string; icon: string }[] = [
+  { id: "tong_quan", path: "/", icon: "ix:element-filled" },
+  { id: "cong_tac_dang", path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
+  { id: "kinh_te_xa_hoi", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
+  { id: "kinh_te", path: "/kinh-te", icon: "fluent:people-community-12-filled" },
+  { id: "van_hoa_xa_hoi", path: "/van-hoa-xa-hoi", icon: "fluent:people-community-12-filled" },
+  { id: "hanh_chinh_cong", path: "/hanh-chinh-cong", icon: "fluent:people-community-12-filled" },
+  { id: "quoc_phong_an_ninh", path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
+  { id: "phan_anh_khieu_nai", path: "/phan-anh-khieu-nai", icon: "fluent:people-community-12-filled" },
 ];

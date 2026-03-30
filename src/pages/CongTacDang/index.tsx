@@ -1,82 +1,18 @@
 import React from "react";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import { useCongTacDang } from "./useCongTacDang";
+import { useCongTacDang } from "./useHook";
 import ProgressBarNumber from "../../components/ProgressBarNumber";
 
-const NGUON_PHAT_TRIEN = [
-  { name: "Cảm tình Đảng", value: 30, color: "#3498DB" },
-  { name: "Học lớp nhận thức", value: 25, color: "#A7D9F7" },
-  { name: "Đề nghị kết nạp", value: 45, color: "#7FE8B1" },
-  { name: "Kết nạp", value: 15, color: "#D0EEF9" },
-  { name: "Công nhận chính thức", value: 15, color: "#50B788" },
-];
-const NGUON_PHAT_TRIEN_TOTAL = NGUON_PHAT_TRIEN.reduce((s, i) => s + i.value, 0);
-
-const nguonPhatTrienOption = {
-  // legend: {
-  //   orient: 'vertical',
-  //   left: 'left'
-  // },
-  tooltip: { trigger: "item", formatter: "{b}: {c} hồ sơ ({d}%)" },
-  graphic: [
-    {
-      type: "text",
-      left: "center",
-      top: "47%",
-      style: {
-        text: String(NGUON_PHAT_TRIEN_TOTAL),
-        fontSize: 24,
-        fontWeight: "bold",
-        fill: "#1f2937",
-      },
-    },
-  ],
-  series: [
-    {
-      name: "Nguồn phát triển Đảng viên",
-      type: "pie",
-      // roseType: "area",
-      radius: [50, 100],
-      center: ['50%', '50%'],
-      padAngle: 3,
-      itemStyle: {
-        borderRadius: 6,
-      },
-      label: {
-        show: true,
-        formatter: "{b}\n{c} hồ sơ ({d}%)", // {b}=name, {c}=value, {d}=%
-        fontSize: 12,
-        color: "#374151",
-      },
-      labelLine: {
-        show: true,
-        length: 50,      // đoạn trong (tính từ mép pie)
-        length2: 8,      // đoạn ngoài (tới label)
-        smooth: false,   // true nếu muốn đường cong
-        lineStyle: {
-          // color: "#9ca3af",
-          width: 1.5,
-        },
-      },
-      data: NGUON_PHAT_TRIEN.map((d) => ({
-        value: d.value,
-        name: d.name,
-        itemStyle: { color: d.color },
-      })),
-    },
-  ],
-};
-
 export default function CongTacDang() {
-  const { congTacDangData, maxCongTacDangValue, congTacDangPieOption } = useCongTacDang();
+  const { data, coCauTuoiDangOption, coCauTuoiDangData, maxCoCauTuoiDangValue, nguonPhatTrienOption } = useCongTacDang();
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-12 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">TỔNG ĐẢNG VIÊN</div>
-          <div className="text-2xl font-bold text-gray-900">804</div>
+          <div className="text-2xl font-bold text-gray-900">{data?.tongSoDangVien}</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="lucide:users" width="2.5rem" height="2.5rem" className="text-blue-600 p-2 bg-blue-200 rounded-xl" />
@@ -86,8 +22,8 @@ export default function CongTacDang() {
         <div>
           <div className="text-base text-gray-500">KẾT NẠP</div>
           <div className="text-2xl font-bold text-gray-900">
-            49 {' '}
-            <span className="text-sm text-green-600">+6,3%</span>
+            {data?.soLuongDaKetNap}/{data?.chiTieuKetNap} {' '}
+            <span className="text-sm text-green-600">+{data?.tyLeDaKetNap}%</span>
           </div>
         </div>
         <div className="flex justify-end items-center">
@@ -97,7 +33,7 @@ export default function CongTacDang() {
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">NGUỒN BỒI DƯỠNG</div>
-          <div className="text-2xl font-bold text-gray-900">130</div>
+          <div className="text-2xl font-bold text-gray-900">{data?.nguonBoiDuong}</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="lucide:graduation-cap" width="2.5rem" height="2.5rem" className="text-orange-600 p-2 bg-orange-200 rounded-xl" />
@@ -106,7 +42,7 @@ export default function CongTacDang() {
       <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
         <div>
           <div className="text-base text-gray-500">SỐ LƯỢNG CHI BỘ</div>
-          <div className="text-2xl font-bold text-gray-900">42</div>
+          <div className="text-2xl font-bold text-gray-900">{data?.tongSoChiBo}</div>
         </div>
         <div className="flex justify-end items-center">
           <Icon icon="material-symbols:apartment" width="2.5rem" height="2.5rem" className="text-purple-600 p-2 bg-purple-200 rounded-xl" />
@@ -120,43 +56,43 @@ export default function CongTacDang() {
         <div className="grid grid-cols-2 gap-2 text-base text-gray-900">
           <div className="rounded-lg bg-emerald-600 p-2.5 flex justify-between items-center">
             <span className="uppercase tracking-wide text-white">TỔNG TĂNG</span>
-            <span className="font-bold text-white">+49</span>
+            <span className="font-bold text-white">+{data?.soLuongDaKetNap}</span>
           </div>
           <div className="rounded-lg bg-red-600/70 p-2.5 flex justify-between items-center">
             <span className="uppercase tracking-wide text-white">TỔNG GIẢM</span>
-            <span className="font-bold text-white">-3</span>
+            <span className="font-bold text-white">-{data?.soLuongGiam}</span>
           </div>
-          <div className="flex items-center justify-between p-2.5 bg-blue-50 rounded">
+          <div className="col-span-2 flex items-center justify-between p-2.5 bg-blue-50 rounded">
             <span>Đầu kỳ</span>
-            <span className="font-bold">770</span>
+            <span className="font-bold">{data?.soLuongDauKy}</span>
           </div>
-          <div className="flex items-center justify-between p-2.5 bg-blue-50 rounded">
-            <span>Cuối kỳ</span>
-            <span className="font-bold">804</span>
-          </div>
-          <div className="col-span-2 flex items-center justify-between p-2.5 bg-green-50 rounded">
+          <div className={`col-span-2 flex items-center justify-between p-2.5 rounded ${data?.soLuongKetNapMoi > 0 ? 'bg-green-50' : 'bg-gray-100'}`}>
             <span className="text-sm">Kết nạp mới</span>
-            <span className="font-bold text-green-600">+34</span>
+            <span className={`font-bold ${data?.soLuongDaKetNap > 0 ? 'text-green-600' : 'text-gray-600'}`}>+{data?.soLuongDaKetNap}</span>
           </div>
-          <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
+          <div className={`col-span-2 flex items-center justify-between p-2.5 rounded ${data?.soLuongXinRa > 0 ? 'bg-red-50' : 'bg-gray-100'}`}>
             <span className="text-sm">Xin ra Đảng</span>
-            <span className="font-bold text-red-600">-1</span>
+            <span className={`font-bold ${data?.soLuongXinRa > 0 ? 'text-red-600' : 'text-gray-600'}`}>-{data?.soLuongXinRa}</span>
           </div>
-          <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
+          <div className={`col-span-2 flex items-center justify-between p-2.5 rounded ${data?.soLuongXoaTen > 0 ? 'bg-red-50' : 'bg-gray-100'}`}>
             <span className="text-sm">Xóa tên</span>
-            <span className="font-bold text-red-600">-1</span>
+            <span className={`font-bold ${data?.soLuongXoaTen > 0 ? 'text-red-600' : 'text-gray-600'}`}>-{data?.soLuongXoaTen}</span>
           </div>
-          <div className="col-span-2 flex items-center justify-between p-2.5 bg-gray-100 rounded">
+          <div className={`col-span-2 flex items-center justify-between p-2.5 rounded ${data?.soLuongKhaiTru > 0 ? 'bg-red-50' : 'bg-gray-100'}`}>
             <span className="text-sm">Khai trừ</span>
-            <span className="font-bold text-gray-600">0</span>
+            <span className={`font-bold ${data?.soLuongKhaiTru > 0 ? 'text-red-600' : 'text-gray-600'}`}>-{data?.soLuongKhaiTru}</span>
           </div>
-          <div className="col-span-2 flex items-center justify-between p-2.5 bg-green-50 rounded">
+          <div className={`col-span-2 flex items-center justify-between p-2.5 rounded ${data?.soLuongChuyenDen > 0 ? 'bg-green-50' : 'bg-gray-100'}`}>
             <span className="text-sm">Chuyển đến</span>
-            <span className="font-bold text-green-600">+15</span>
+            <span className={`font-bold ${data?.soLuongChuyenDen > 0 ? 'text-green-600' : 'text-gray-600'}`}>+{data?.soLuongChuyenDen}</span>
           </div>
           <div className="col-span-2 flex items-center justify-between p-2.5 bg-red-50 rounded">
             <span className="text-sm">Chuyển đi</span>
-            <span className="font-bold text-red-600">-1</span>
+            <span className={`font-bold ${data?.soLuongChuyenDi > 0 ? 'text-red-600' : 'text-gray-600'}`}>-{data?.soLuongChuyenDi}</span>
+          </div>
+          <div className="col-span-2 flex items-center justify-between p-2.5 bg-blue-50 rounded">
+            <span>Cuối kỳ</span>
+            <span className="font-bold">{data?.tongSoDangVien}</span>
           </div>
         </div>
       </div>
@@ -165,12 +101,12 @@ export default function CongTacDang() {
           <Icon icon="solar:folder-with-files-outline" width="1.25rem" height="1.25rem" className="text-blue-600" />
           <h3 className="text-base font-bold text-gray-900">Nguồn phát triển Đảng viên</h3>
         </div>
-        <div className="w-full h-100 self-center">
-          <ReactECharts
+        <div className="w-full h-120 self-center">
+          {nguonPhatTrienOption && <ReactECharts
             option={nguonPhatTrienOption}
             style={{ height: "100%", width: "100%" }}
             opts={{ renderer: "canvas" }}
-          />
+          />}
         </div>
       </div>
       <div className="col-span-2 md:col-span-8 card p-4">
@@ -180,18 +116,18 @@ export default function CongTacDang() {
         </div>
         <div className="flex flex-col md:flex-row items-center justify-center">
           <div className="w-100 h-60 self-center">
-            {congTacDangPieOption !== null && <ReactECharts
-              option={congTacDangPieOption}
+            {coCauTuoiDangOption !== null && <ReactECharts
+              option={coCauTuoiDangOption}
               style={{ height: "100%", width: "100%" }}
               opts={{ renderer: "canvas" }}
             />}
           </div>
           <div className="grid grid-cols-12 flex-1 items-center md:gap-4 gap-2">
             {
-              congTacDangData !== null && congTacDangData.map((item: any, index: number) => <React.Fragment key={index}>
+              coCauTuoiDangData !== null && coCauTuoiDangData?.map((item: any, index: number) => <React.Fragment key={index}>
                 <div key={index + '_name'} className="col-span-3 md:col-span-2">{item.name}</div>
                 <div key={index + '_value'} className="col-span-9 md:col-span-10">
-                  <ProgressBarNumber value={item.value} max={maxCongTacDangValue ?? 0} height={8} color={item.color} valueColor='#FFFFFF' />
+                  <ProgressBarNumber value={item.value} max={maxCoCauTuoiDangValue ?? 0} height={8} color={item.color} valueColor='#FFFFFF' />
                 </div>
               </React.Fragment>)
             }
@@ -201,10 +137,10 @@ export default function CongTacDang() {
       <div className="col-span-2 md:col-span-4 card p-4 flex flex-col justify-center items-center gap-2">
         <Icon icon="stash:user-group-light" width="5rem" height="5rem" />
         <div className="text-sm font-bold text-gray-900">TỔNG SỐ ĐẢNG VIÊN</div>
-        <div className="text-5xl font-bold text-blue-800">804</div>
-        <div className="text-sm text-gray-500">27% Đảng viên có tuổi Đảng trên 20 năm</div>
-        <div className="text-sm text-gray-500">31,1% Đảng viên có tuổi Đảng từ 10 đến 20 năm</div>
-        <div className="text-sm text-gray-500">41,9% Đảng viên có tuổi Đảng dưới 10 năm</div>
+        <div className="text-5xl font-bold text-blue-800">{data?.tongSoDangVien}</div>
+        <div className="text-sm text-gray-500">{data?.tyLeTren20Nam}% Đảng viên có tuổi Đảng trên 20 năm</div>
+        <div className="text-sm text-gray-500">{data?.tyLeTu10Den20Nam}% Đảng viên có tuổi Đảng từ 10 đến 20 năm</div>
+        <div className="text-sm text-gray-500">{data?.tyLeDuoi10Nam}% Đảng viên có tuổi Đảng dưới 10 năm</div>
       </div>
     </div>
   );

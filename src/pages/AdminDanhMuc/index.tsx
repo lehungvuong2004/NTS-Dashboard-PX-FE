@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { useAdminDanhMuc } from "./useAdminDanhMuc";
+import { useAdminDanhMuc } from "./useHook";
 import AdminPaginatedTable from "../../components/AdminPaginatedTable";
 
 export default function AdminDanhMuc() {

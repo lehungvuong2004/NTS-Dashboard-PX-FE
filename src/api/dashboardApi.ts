@@ -13,3 +13,9 @@ export const getDashboardQuocPhongAnNinh = async (): Promise<BaseResponse<any>> 
     const response = await get<BaseResponse<any>>(`/dashboard/quoc-phong-an-ninh?maDonVi=${maDonVi}`);
     return response;
 }
+
+export const getDashboardCongTacDang = async (): Promise<BaseResponse<any>> => {
+    const maDonVi = getCurrentInfo().maDonVi;
+    const response = await get<BaseResponse<any>>(`/dashboard/cong-tac-dang?maDonVi=${maDonVi}`);
+    return response;
+}

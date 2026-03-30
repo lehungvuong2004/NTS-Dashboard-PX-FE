@@ -12,7 +12,6 @@ export default function App() {
       try {
         const info = await getCurrentInfo();
         setInfo(info);
-        console.log("🚀 ~ App ~ info:", info)
       } catch (error) {
         console.error("🚀 ~ App ~ info:", error);
       }

@@ -11,6 +11,10 @@ import AdminLayout from "./layouts/AdminLayout";
 import AdminDuLieu from "./pages/AdminDuLieu";
 import AuthLayout from "./layouts/AuthLayout";
 import AdminDanhMuc from "./pages/AdminDanhMuc";
+import KinhTe from "./pages/KinhTe";
+import PhanAnhKhieuNai from "./pages/PhanAnhKhieuNai";
+import HanhChinhCong from "./pages/HanhChinhCong";
+import VanHoaXaHoi from "./pages/VanHoaXaHoi";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +32,10 @@ export const router = createBrowserRouter([
           { path: "/", element: <Home /> },
           { path: "/cong-tac-dang", element: <CongTacDang /> },
           { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
+          { path: "/kinh-te", element: <KinhTe /> },
+          { path: "/van-hoa-xa-hoi", element: <VanHoaXaHoi /> },
+          { path: "/hanh-chinh-cong", element: <HanhChinhCong /> },
+          { path: "/phan-anh-khieu-nai", element: <PhanAnhKhieuNai /> },
           { path: "/quoc-phong-an-ninh", element: <QuocPhongAnNinh /> },
         ],
       },

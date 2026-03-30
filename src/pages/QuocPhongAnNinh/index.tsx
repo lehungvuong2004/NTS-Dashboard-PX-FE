@@ -1,108 +1,157 @@
 import { Icon } from "@iconify/react";
-import { useQuocPhongAnNinh } from "./useQuocPhongAnNinh";
 import ReactECharts from "echarts-for-react";
+import { useQuocPhongAnNinh, CHART_CONFIG } from "./useHook";
 
 export default function QuocPhongAnNinh() {
+  const { congAnData, soLieuCongAnOption, quanSuOption } = useQuocPhongAnNinh();
 
-  const { congAnData, quanSuData, soLieuCongAnOption } = useQuocPhongAnNinh();
+  const getDynamicHeight = (dataLength: number) => {
+    const calculated = dataLength * CHART_CONFIG.BAR_HEIGHT + CHART_CONFIG.BASE_PADDING;
+    return Math.max(calculated, CHART_CONFIG.MIN_HEIGHT);
+  };
+
+  const renderIconBox = (icon: string, color: string, bgColor: string) => (
+    <div className="flex items-center justify-center rounded-full shrink-0" style={{ width: "52px", height: "52px", backgroundColor: bgColor }}>
+        <Icon icon={icon} style={{ color: color }} width="24" height="24" />
+    </div>
+  );
 
   const renderCongAn = () => (
-    <div className="card p-4 pt-8">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="uil:shield" width="1.5rem" height="1.5rem" className="text-red-600" />
-        <div className="text-lg font-bold text-gray-900">Linh vực Công an</div>
-      </div>
-      {/* <div className="grid grid-cols-2 gap-3 mb-6">
-        <div className="flex flex-col gap-1 bg-blue-50 rounded-xl border border-blue-100 p-4">
-          <div className="text-sm text-gray-600">Vụ hình sự</div>
-          <div className="text-3xl font-bold text-blue-600">{congAnData?.tongSoVuHinhSu ?? '---'}</div>
-        </div>
-        <div className="flex flex-col gap-1 bg-blue-50 rounded-xl border border-blue-100 p-4 ring-1 ring-violet-200/60">
-          <div className="text-sm text-gray-600">Tin báo xử lý</div>
-          <div className="text-3xl font-bold text-blue-600">{congAnData?.tongSoTinBao ?? '---'}/{congAnData?.tongSoTinBaoDaXuLy ?? '---'}</div>
-          <div className="text-sm text-gray-500">{congAnData?.tyLe ?? '---'}% hoàn thành</div>
-        </div>
-        <div className="flex flex-col gap-1 bg-white rounded-xl border border-gray-200 p-4">
-          <div className="text-sm text-gray-600">Va chạm GT</div>
-          <div className="text-2xl font-bold text-gray-900">{congAnData?.tongSoVaChamGT ?? '---'}</div>
-        </div>
-        <div className="flex flex-col gap-1 bg-white rounded-xl border border-gray-200 p-4">
-          <div className="text-sm text-gray-600">Cháy nhỏ</div>
-          <div className="text-2xl font-bold text-gray-900">{congAnData?.tongSoChayNho ?? '---'}</div>
-        </div>
-      </div> */}
-      <div className="grid grid-cols-2 gap-4 items-center">
-        <div className="h-52">
-          {soLieuCongAnOption != null && (
-            <ReactECharts
-              option={soLieuCongAnOption ?? { series: [] }}
-              style={{ height: "100%", width: "100%" }}
-              opts={{ renderer: "canvas" }}
+    <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6">
+        <div className="flex items-center gap-3 mb-6">
+            <Icon
+                icon="mdi:police-badge"
+                className="text-blue-600"
+                width="24"
             />
-          )}
+            <h3 className="font-bold text-slate-900 text-xl">
+                Lĩnh vực Công an
+            </h3>
         </div>
-        <div className="space-y-2 text-sm">
-          {(congAnData?.soLieu ?? []).map((item: any) => (
-            <div key={item.loai} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                <span className="text-gray-700">{item.loai}</span>
-              </div>
-              <span className="font-semibold text-gray-900">{item.soLuong}</span>
+
+        <div
+            style={{
+                height: `${getDynamicHeight(congAnData?.soLieu?.length || 0)}px`,
+            }}
+            className="mb-6"
+        >
+            {soLieuCongAnOption && (
+                <ReactECharts
+                    option={soLieuCongAnOption}
+                    style={{ height: "100%" }}
+                    notMerge={true}
+                />
+            )}
+        </div>
+
+        {/* Đánh giá chung */}
+        <div className="border-t border-dashed border-t-gray-300 pt-6">
+            <h4 className="font-bold text-slate-800 mb-4 text-xl">
+                Đánh giá chung
+            </h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(congAnData?.danhGiaChung ?? []).map(
+                    (item: any, idx: number) => (
+                        <div
+                            key={idx}
+                            className="flex items-center gap-3 rounded-xl hover:bg-slate-50 transition-colors"
+                        >
+                            {renderIconBox(
+                                item.icon,
+                                item.color,
+                                item.bgColor,
+                            )}
+                            <div className="flex flex-col gap-y-1 ">
+                                <span className=" font-bold text-slate-900 text-xl">
+                                    {item.label}
+                                </span>
+                                <span className=" text-slate-500 text-base">
+                                    {item.value}
+                                </span>
+                            </div>
+                        </div>
+                    ),
+                )}
             </div>
-          ))}
         </div>
-      </div>
-      <div className="flex items-center gap-2 mt-8 mb-4">
-        <Icon icon="solar:star-outline" width="1.5rem" height="1.5rem" className="text-blue-700" />
-        <div className="text-lg font-bold text-gray-900">Đánh giá chung</div>
-      </div>
-      <ul className="space-y-2 text-sm text-gray-700">
-        {(congAnData?.danhGiaChung ?? []).map((item: any) => (
-          <li key={item} className="flex items-start gap-2">
-            <Icon icon="prime:check-circle" width="1.25rem" height="1.25rem" className="text-emerald-500 shrink-0 mt-0.5" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-  
-  const renderQuanSu = () => (
-    <div className="card p-4 pt-8">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="uil:shield" width="1.5rem" height="1.5rem" className="text-red-600" />
-        <div className="text-lg font-bold text-gray-900">Lĩnh vực Quốc phòng An ninh</div>
-      </div>
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <div className="flex flex-col gap-1 bg-blue-50 rounded-xl border border-blue-100 p-4">
-          <div className="text-sm text-gray-600">Số lượng đăng ký khám sức khỏe nghĩa vụ quân sự</div>
-          <div className="text-3xl font-bold text-blue-600">{quanSuData?.dangKyKhamNVQSThucHien ?? '---'}/{quanSuData?.dangKyKhamNVQSChiTieu ?? '---'}</div>
-        </div>
-        <div className="flex flex-col gap-1 bg-blue-50 rounded-xl border border-blue-100 p-4 ring-1 ring-violet-200/60">
-          <div className="text-sm text-gray-600">Chỉ tiêu xây dựng dân quân</div>
-          <div className="text-3xl font-bold text-blue-600">{quanSuData?.xayDungDanQuanThucHien ?? '---'}/{quanSuData?.xayDungDanQuanChiTieu ?? '---'}</div>
-        </div>
-      </div>
-      <div className="flex items-center gap-2 mt-8 mb-4">
-        <Icon icon="solar:star-outline" width="1.5rem" height="1.5rem" className="text-blue-700" />
-        <div className="text-lg font-bold text-gray-900">Đánh giá chung</div>
-      </div>
-      <ul className="space-y-2 text-sm text-gray-700">
-        <li className="flex items-start gap-2">
-          <Icon icon="prime:check-circle" width="1.25rem" height="1.25rem" className="text-emerald-500 shrink-0 mt-0.5" />
-          <span>Tỉ lệ công dân đăng ký khám sức khỏe nghĩa vụ quân sự đạt 99% trên tổng số 904 công dân</span>
-        </li>
-        <li className="flex items-start gap-2">
-          <Icon icon="prime:check-circle" width="1.25rem" height="1.25rem" className="text-emerald-500 shrink-0 mt-0.5" />
-          <span>Tỷ lệ hoàn thành chỉ tiêu xây dựng lực lượng dân quân đạt 100%.</span>
-        </li>
-      </ul>
     </div>
   );
 
-  return <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16 md:mb-0">
-    {renderCongAn()}
-    {renderQuanSu()}
-  </div>;
+  const renderQuanSu = () => (
+    <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6">
+        <div className="flex items-center gap-3 mb-6">
+            <Icon
+                icon="mdi:shield-check"
+                className="text-emerald-600"
+                width="24"
+            />
+            <h3 className="font-bold text-slate-900 text-xl">
+                Lĩnh vực Quốc phòng - An ninh
+            </h3>
+        </div>
+        <div style={{ height: `${getDynamicHeight(2)}px` }}>
+            {quanSuOption && (
+                <ReactECharts
+                    option={quanSuOption}
+                    style={{ height: "100%" }}
+                    notMerge={true}
+                />
+            )}
+        </div>
+
+        <div className="border-t border-dashed pt-6 border-gray-300 mt-[-40px]">
+            <h4 className="font-bold text-slate-800 mb-4 text-xl">
+                Đánh giá chung
+            </h4>
+            <div className="space-y-4">
+                <div className="flex items-center gap-4 ">
+                    {renderIconBox(
+                        "ri:heart-pulse-fill",
+                        "#10B981",
+                        "#ECFDF5",
+                    )}
+                    <div className="flex flex-col gap-y-1">
+                        <span className=" font-bold text-slate-900 text-xl">
+                            Khám sức khỏe NVQS
+                        </span>
+                        <span className=" text-slate-600 text-base">
+                            99% trên tổng số{" "}
+                            <span className="font-bold">904 </span>
+                            công dân
+                        </span>
+                    </div>
+                </div>
+                <div className="flex items-center gap-4 rounded-2xl text-xl">
+                    {renderIconBox(
+                        "mdi:account-group",
+                        "#3B82F6",
+                        "#EFF6FF",
+                    )}
+                    <div className="flex flex-col gap-y-1">
+                        <span className=" font-bold text-slate-900 text-xl">
+                            Tỷ lệ hoàn thành chỉ tiêu xây dựng lực
+                            lượng dân quân
+                        </span>
+                        <span className=" text-slate-600 text-base">
+                            100%
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  );
+
+  return (
+    <div className=" min-h-screen">
+      <div className="flex flex-col mb-8 gap-y-1">
+        <h2 className="text-3xl font-bold text-slate-800">Quốc phòng - An ninh</h2>
+        <span className="text-slate-500 text-base">Thứ Hai, 23/03/2026</span>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        {renderCongAn()}
+        {renderQuanSu()}
+      </div>
+    </div>
+  );
 }
