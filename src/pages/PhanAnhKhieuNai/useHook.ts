@@ -1,52 +1,73 @@
 import { useEffect, useState } from "react";
-import {   getRootFontSizePx, waitFor } from "../../utils";
-// import { useLoadingActions } from "../../features/generral/generralHooks";
+import { formatNumberVI, getRootFontSizePx, roundNumber, waitFor } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
+import { BLUE_PURPLE_01 as PhanAnhKienNghiColors } from "../../constants";
+
 export const usePhanAnhKhieuNai = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
    // phan anh kien nghi mock
-    useEffect(() => { (async () => {
-       showLoading();
-       await waitFor(2000);
-       hideLoading();
-       // cchc chuyen doi so mock
-      setPhanAnhKienNghiData(!phanAnhKienNghiMock ? null : {
-      tongSoPhanAnh: phanAnhKienNghiMock.tongSoPhanAnh,
-      daXuLy: phanAnhKienNghiMock.daXuLy,
-      tyLe: phanAnhKienNghiMock.tyLe,
-      danhGiaChung: phanAnhKienNghiMock.danhGiaChung,
-      phanLoaiPhanAnhList: phanAnhKienNghiMock.phanLoaiPhanAnh.map((item: any, index: number) => ({
-        loai: item.loai,
-        soLuong: item.soLuong,
-        color: phanLoaiColors[index % phanLoaiColors.length],
-      })),
-      phanLoaiPhanAnhOption: getPhanLoaiPhanAnhOption(phanAnhKienNghiMock.phanLoaiPhanAnh),
-    });
-    // khieu nai mock
-    setKhieuNaiData(!khieuNaiMock ? null : {
-      tong: khieuNaiMock.tong,
-      dangXuLy: khieuNaiMock.dangXuLy,
-      daXuLy: khieuNaiMock.daXuLy,
-      thuocThamQuyen: khieuNaiMock.dangXuLy + khieuNaiMock.daXuLy,
-      khongThuocThamQuyen: khieuNaiMock.khongThuocThamQuyen,
-      dangXuLyTrongHan: khieuNaiMock.dangXuLyTrongHan,
-      dangXuLyQuaHan: khieuNaiMock.dangXuLyQuaHan,
-      daXuLyDungHan: khieuNaiMock.daXuLyDungHan,
-      daXuLyQuaHan: khieuNaiMock.daXuLyQuaHan,
-    });
-     })() }, []);
+    useEffect(() => {
+      const loadPhanAnhKienNghi = async () => {
+        const response = { data: mockupPhanAnh };
+        let tong = 0;
+        let daGiaiQuyet = 0;
+        const phanLoaiPhanAnhList = response.data.map((item: any, index: number) => {
+          tong += item.tong;
+          daGiaiQuyet += item.daGiaiQuyet;
+          return {
+            phongBan: item.phongBan,
+            tong: item.tong,
+            tongString: formatNumberVI(item.tong),
+            color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],
+          }
+        });
+        const tyLe = (daGiaiQuyet / tong) * 100;
+        setPhanAnhKienNghiData({
+          tong,
+          tongString: formatNumberVI(tong),
+          daGiaiQuyet,
+          daGiaiQuyetString: formatNumberVI(daGiaiQuyet),
+          tyLe,
+          tyleString: roundNumber(tyLe, 2),
+          phanLoaiPhanAnhList,
+          phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList),
+        });
+      }
+
+      const loadKhieuNai = async () => {
+        setKhieuNaiData(!khieuNaiMock ? null : {
+          tong: khieuNaiMock.tong,
+          dangXuLy: khieuNaiMock.dangXuLy,
+          daXuLy: khieuNaiMock.daXuLy,
+          thuocThamQuyen: khieuNaiMock.dangXuLy + khieuNaiMock.daXuLy,
+          khongThuocThamQuyen: khieuNaiMock.khongThuocThamQuyen,
+          dangXuLyTrongHan: khieuNaiMock.dangXuLyTrongHan,
+          dangXuLyQuaHan: khieuNaiMock.dangXuLyQuaHan,
+          daXuLyDungHan: khieuNaiMock.daXuLyDungHan,
+          daXuLyQuaHan: khieuNaiMock.daXuLyQuaHan,
+        });
+      }
+
+      (async () => {
+        showLoading();
+        await waitFor(2000);
+        hideLoading();
+        await loadPhanAnhKienNghi();
+        await loadKhieuNai();
+      })();
+    }, []);
   return {
     phanAnhKienNghiData,
     khieuNaiData,
   }
 }
-const phanLoaiColors = ["#0ea5e9", "#38bdf8", "#1d4ed8", "#60a5fa", "#bfdbfe"];
-const getPhanLoaiPhanAnhOption = (data: any) => {
+// const phanLoaiColors = ["#0ea5e9", "#38bdf8", "#1d4ed8", "#60a5fa", "#bfdbfe"];
+const createPhanLoaiPhanAnhOption = (data: any) => {
   const rem = getRootFontSizePx();
   const list = Array.isArray(data) ? data : [];
-  const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.soLuong ?? 0), 0);
+  const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.tong ?? 0), 0);
   const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
   const rotateLabels = windowWidth <= 430;
   return {
@@ -57,7 +78,7 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
         left: rotateLabels ? "40%" : "44%",
         top: "43%",
         style: {
-          text: String(tongPhanLoai),
+          text: formatNumberVI(tongPhanLoai),
           fontSize: 2 * rem,
           fontWeight: "bold",
           fill: "#111827",
@@ -76,50 +97,45 @@ const getPhanLoaiPhanAnhOption = (data: any) => {
         label: { show: false },
         labelLine: { show: false },
         data: list.map((item: any, index: number) => ({
-          value: item.soLuong,
-          name: item.loai,
-          itemStyle: { color: phanLoaiColors[index % phanLoaiColors.length] },
+          value: item.tong,
+          name: item.phongBan,
+          itemStyle: { color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length] },
         })),
       },
     ],
   }
 }
-const phanAnhKienNghiMock = {
-  tongSoPhanAnh: 480,
-  daXuLy: 463,
-  tyLe: 96.5,
-  phanLoaiPhanAnh: [
-    {
-      loai: 'Đô thị',
-      soLuong: 190,
-    },
-    {
-      loai: 'Môi trường',
-      soLuong: 120,
-    },
-    {
-      loai: 'ATTT',
-      soLuong: 70,
-    },
-    {
-      loai: 'Hạ tầng',
-      soLuong: 50,
-    },
-    {
-      loai: 'Khác',
-      soLuong: 50,
-    },
-  ],
-  danhGiaChung: 'Tỷ lệ xử lý phản ánh đạt 96,5%, cao hơn năm 2025 cùng kỳ (95,89%).',
-};
 
 const khieuNaiMock = {
-  tong: 255,
-  khongThuocThamQuyen: 32,
-  dangXuLy: 4,
-  dangXuLyTrongHan: 4,
+  tong: 19,
+  khongThuocThamQuyen: 0,
+  dangXuLy: 0,
+  dangXuLyTrongHan: 0,
   dangXuLyQuaHan: 0,
-  daXuLy: 219,
-  daXuLyDungHan: 219,
-  daXuLyQuaHan: 0,
+  daXuLy: 0,
+  daXuLyDungHan: 17,
+  daXuLyQuaHan: 2,
 };
+
+const mockupPhanAnh = [
+  {
+    phongBan: 'VP.HĐND và UBND',
+    tong: 1,
+    daGiaiQuyet: 1,
+  },
+  {
+    phongBan: 'Phòng Kinh tế, Hạ tầng và Đô thị',
+    tong: 1,
+    daGiaiQuyet: 1,
+  },
+  // {
+  //   phongBan: 'Phòng Văn hóa - Xã hội',
+  //   tong: 0,
+  //   daGiaiQuyet: 0,
+  // },
+  // {
+  //   phongBan: 'Trung tâm Phục vụ Hành chính công',
+  //   tong: 0,
+  //   daGiaiQuyet: 0,
+  // },
+]

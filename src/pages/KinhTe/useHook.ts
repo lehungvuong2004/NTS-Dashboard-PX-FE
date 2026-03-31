@@ -14,7 +14,7 @@ export const useKinhTe = () => {
 
   useEffect(() => { (async () => {
     showLoading();
-    await waitFor(2000);
+    await waitFor(500);
     hideLoading();
     const response = await getDashboardKinhTe();
     const data = response.data;

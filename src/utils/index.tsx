@@ -6,11 +6,10 @@ export const waitFor = (ms: number) => {
 
 export const ceilDiv = (a: number, b: number) => Math.floor((a + b - 1) / b);
 
-export function formatNumberVI(value: number | string): string | null | undefined {
+export function formatNumberVI(value: number | null | undefined): string | null | undefined {
   if (value === undefined) return undefined;
   if (value === null) return null;
-
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return new Intl.NumberFormat("vi-VN").format(value);
 }
 
 export function formatToTy(value: number | string): string | null | undefined {

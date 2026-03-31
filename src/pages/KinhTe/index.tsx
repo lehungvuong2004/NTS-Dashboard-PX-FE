@@ -26,7 +26,7 @@ export default function KinhTe() {
       </div>
       <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
         <div className="text-gray-600">Thực hiện</div>
-        <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatToTy(overviewData?.thucHien) : '---'}</div>
+        <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatNumberVI(overviewData?.thucHien) : '---'}</div>
       </div>
       <div className="col-span-2 md:col-span-2 card p-6 flex justify-between items-end bg-blue-50/50!">
         <div className="flex flex-col gap-2">
@@ -68,7 +68,7 @@ export default function KinhTe() {
               <div key={item.label} className={`flex justify-between items-center py-2 ${index !== 0 ? 'border-t border-t-gray-200' : '' }`}>
                 <div className="flex flex-col gap-1">
                   <div className="font-semibold text-gray-900">{item.label}</div>
-                  <div className="text-sm text-gray-500">{formatToTy(item.thucHien)} / {formatToTy(item.keHoach)}</div>
+                  <div className="text-sm text-gray-500">{formatNumberVI(item.thucHien)} / {formatNumberVI(item.keHoach)}</div>
                 </div>
                 <div className="flex items-center justify-end gap-2">
                   <div className={`text-sm font-bold ${statusTextClass}`}>{item.tyLe}%</div>
@@ -86,7 +86,7 @@ export default function KinhTe() {
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">
-          Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatToTy(tongDauTuCong) : '---'})
+          Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatNumberVI(tongDauTuCong) : '---'})
         </div>
       </div>
       <div className="w-full overflow-y-auto">
@@ -120,7 +120,7 @@ export default function KinhTe() {
                     <div className="text-xs text-gray-500">{item.linhVuc}</div>
                   </td>
                   <td className="px-4 py-3 text-center align-middles text-gray-900 font-medium whitespace-nowrap">
-                    {formatToTy(item.nganSach)}
+                    {formatNumberVI(item.nganSach)}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">

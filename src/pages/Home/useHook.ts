@@ -37,7 +37,7 @@ export const useHome = () => {
     updateClock();
 
     showLoading();
-    setTimeout(() => hideLoading(), 2000)
+    setTimeout(() => hideLoading(), 500)
     setData(null);
     setTickerData([
       "📌 Dữ liệu năm 2026: Tiến độ kết nạp đạt 35,35% chỉ tiêu",
@@ -55,45 +55,47 @@ export const useHome = () => {
         congTacDang: {
           tongSoDangVien: 804,
           tongSoChiBo: 42,
-          chiTieuKetNap: 99,
-          soLuongDaKetNap: 35,
-          tyLeDaKetNap: 35.35,
+          chiTieuKetNap: 26,
+          soLuongDaKetNap: 4,
+          tyLeDaKetNap: 15.38,
         },
         thuNganSach: {
-          tongSoThu: 64900000000,
-          tongSoKH: 427000000000,
-          tyLeDaThu: 15.2,
-          tyLeDaKH: 15.2,
+          tongSoThucHien: 22893,
+          tongSoKeHoach: 87500000,
+          donViTinh: "triệu",
+          tyLe: 2.6,
+        },
+        chiNganSach: {
+          tongSoThucHien: 44835,
+          tongSoKeHoach: 349842,
+          donViTinh: "triệu",
+          tyLe: 12.81,
+        },
+        dauTuCong: {
+          tongSoDauTu: 498880,
+          tongSoDuAn: 14,
         },
         hoSoHanhChinh: {
-          tongSoHoSo: 8318,
-          tongSoHoSoDungHan: 99.3,
-          tongSoHoSoDangXuLy: 1306,
-          tyLeHoSoDangXuLy: 15.7,
+          tongSoHoSo: 65,
+          tongSoHoSoDungHan: 0,
+          tongSoHoSoDangXuLy: 65,
+          tyLeHoSoDangXuLy: 100,
         },
         anNinhTratTu: {
           tongSoVuHinhSu: 0,
-          tongSoTinBao: 12,
-          tongSoTinBaoDaXuly: 11,
-          noiDung: "1 va chạm GT, 1 cháy nhỏ",
+          tongSoTinBao: 4,
+          tongSoTinBaoDaXuly: 4,
+          noiDung: "1 vụ về Tội phạm ma tuý | 6 vụ phạm pháp hình sự",
         },
         phanAnhKienNghi: {
-          tongSoPhanAnh: 480,
-          tyLePhanAnhDaXuLy: 96.5,
-        },
-        dauTuCong: {
-          tongSoDauTu: 520000000000,
-          tongSoDuAn: 10,
-        },
-        chuyenDoiSo: {
-          tongSoVneidKichHoat: 42840,
-          tongSosoHoa: 42000,
+          tongSoPhanAnh: 2,
+          tyLePhanAnhDaXuLy: 100,
         },
         danhGiaChung: [
           {
             icon: "✓",
             color: "green",
-            content: "Tỷ lệ xử lý phản ánh đạt 96,5%, cao hơn năm 2025 cùng kỳ (95,89%)",
+            content: "Tỷ lệ xử lý phản ánh đạt 100%",
           },
           {
             icon: "✓",
@@ -108,7 +110,7 @@ export const useHome = () => {
           {
             icon: "→",
             color: "blue",
-            content: "Tiến độ kết nạp Đảng viên đang thực hiện tốt (35,35%)",
+            content: "Tiến độ kết nạp Đảng viên đang thực hiện tốt (15.38%)",
           },
           {
             icon: "⚡",
@@ -118,7 +120,7 @@ export const useHome = () => {
           {
             icon: "→",
             color: "blue",
-            content: "10 dự án đầu tư công đang chuẩn bị triển khai",
+            content: "14 dự án đầu tư công đang triển khai lập dự án",
           },
         ],
       })

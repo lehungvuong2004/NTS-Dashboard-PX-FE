@@ -18,7 +18,7 @@ export const useKinhTeXaHoi = () => {
 
   useEffect(() => { (async () => {
     showLoading();
-    await waitFor(2000);
+    await waitFor(500);
     hideLoading();
     
     // overview data
