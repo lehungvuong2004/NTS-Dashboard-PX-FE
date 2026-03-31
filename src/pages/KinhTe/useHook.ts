@@ -1,39 +1,58 @@
 import { useEffect, useState } from "react";
 import { waitFor } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
+import { getDashboardKinhTe } from "../../api/dashboardApi";
 // import { chiTietThuItems, dauTuCongItems } from "./mock";
 // import { createThuNganSachOption } from "./chart";
 export const useKinhTe = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   const [overviewData, setOverviewData] = useState<any>(null);
- const [chiTietThuList, setChiTietThuList] = useState<any>([]);
+  const [chiTietThuList, setChiTietThuList] = useState<any>([]);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
   const [tongDauTuCong, setTongDauTuCong] = useState<any>(null);
   const [dauTuCongList, setDauTuCongList] = useState<any>([]);
+
   useEffect(() => { (async () => {
-      showLoading();
-      await waitFor(2000);
-      hideLoading();
-      // overview data
-      setOverviewData({
-        keHoach: 427_039_043_083,
-        keHoachTyLe: 5.2,
-        thucHien: 64_934_938_940,
-        tyLe: 15.2,
-      });
+    showLoading();
+    await waitFor(2000);
+    hideLoading();
+    const response = await getDashboardKinhTe();
+    const data = response.data;
+    const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
+      label: item.loai_danh_muc,
+      thucHien: item.thuc_hien_thu,
+      keHoach: item.du_toan_thu,
+      tyLe: item.phan_tram,
+      status: item.trang_thai ? item.trang_thai.toUpperCase(): 'THEO DÕI'
+    }))
+
+    const dauTuCongItems = data.dau_tu_cong.map((item: any) => ({
+      tenDuAn: item.ten_cong_trinh,
+      linhVuc: item.linh_vuc,
+      nganSach: item.tong_dau_tu,
+      tienDo: item.tien_do,
+      trangThai: item.trang_thai === 'tốt' ? 'Hoàn thành' : 'Đang thực hiện',
+    }))
+      // lấy overview data
+    setOverviewData({
+      keHoach: data.tong_quan.du_toan_thu,
+      thucHien: data.tong_quan.thuc_hien_thu, 
+      tyLe: data.tong_quan.phan_tram,
+      keHoachTyLe: 0, 
+    });
       // chi tiet thu list
-      setChiTietThuList(chiTietThuItems);
+    setChiTietThuList(chiTietThuItems);
       // thu ngan sach option
-      setThuNganSachOption(createThuNganSachOption(chiTietThuItems));
+    setThuNganSachOption(createThuNganSachOption(chiTietThuItems));
       // dau tu cong
-      const tongDauTuValue = dauTuCongItems.reduce(
-        (sum: number, item: any) => sum + item.nganSach,
-        0,
-      );
-      setTongDauTuCong(tongDauTuValue);
-      setDauTuCongList(dauTuCongItems);
-      })(); 
-  }, []);
+    const tongDauTuValue = dauTuCongItems.reduce(
+      (sum: number, item: any) => sum + item.nganSach,
+      0,
+    );
+    setTongDauTuCong(tongDauTuValue);
+    setDauTuCongList(dauTuCongItems);
+  })(); 
+}, []);
   return {
     overviewData,
     thuNganSachOption,
@@ -83,43 +102,3 @@ const createThuNganSachOption = (data: any) => {
     ],
   }
 }
-
-// MOCK DATA
-const chiTietThuItems = [
-  { label: "Thu DN & Tổ chức", thucHien: 658_365_436_436, keHoach: 501_743_234_654, tyLe: 131.2, status: "TỐT", statusClass: "bg-emerald-50 text-emerald-700" },
-  { label: "Thu cá nhân kinh doanh", thucHien: 99_835_436_436, keHoach: 85_343_234_654, tyLe: 116.8, status: "TỐT", statusClass: "bg-emerald-50 text-emerald-700" },
-  { label: "Thuế TNCN", thucHien: 378_555_436_436, keHoach: 252_443_234_654, tyLe: 147.9, status: "TỐT", statusClass: "bg-emerald-50 text-emerald-700" },
-  { label: "Tiền sử dụng đất", thucHien: 48_075_436_436, keHoach: 144_543_234_654, tyLe: 33.2, status: "CHẬM", statusClass: "bg-red-50 text-red-700" },
-  { label: "Phí, lệ phí khác", thucHien: 22_455_436_436, keHoach: 25_643_234_654, tyLe: 87.7, status: "THEO DÕI", statusClass: "bg-amber-50 text-amber-700" },
-];
-
-const dauTuCongItems = [
-  {
-    tenDuAn: "Cải tạo trụ sở Đảng uỷ – UBND",
-    linhVuc: "Hành chính công",
-    nganSach: 100_000_000_000,
-    tienDo: 45,
-    trangThai: "Đang thực hiện",
-  },
-  {
-    tenDuAn: "Hệ thống camera + IOC Phường",
-    linhVuc: "Công nghệ số",
-    nganSach: 85_000_000_000,
-    tienDo: 100,
-    trangThai: "Hoàn thành",
-  },
-  {
-    tenDuAn: "Nâng cấp, chỉnh trang đô thị",
-    linhVuc: "Đô thị",
-    nganSach: 80_000_000_000,
-    tienDo: 15,
-    trangThai: "Chuẩn bị",
-  },
-  {
-    tenDuAn: "Nâng cấp đường, hẻm (đợt 2)",
-    linhVuc: "Hạ tầng giao thông",
-    nganSach: 60_000_000_000,
-    tienDo: 65,
-    trangThai: "Đang thực hiện",
-  },
-];
