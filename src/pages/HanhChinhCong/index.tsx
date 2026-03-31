@@ -37,7 +37,7 @@ export default function HanhChinhCong() {
                   {/* <div className="text-sm text-gray-500">{formatNumberVI(item.soLuong)}</div> */}
                 </div>
                 <div className="flex items-center justify-end gap-2">
-                  <div className={`text-sm font-bold ${statusTextClass}`}>{item.soLuong}</div>
+                  <div className={`text-sm font-bold ${statusTextClass} ${statusBgClass}`}>{item.soLuong}</div>
                 </div>
               </div>
             );

@@ -9,7 +9,7 @@ import TongQuanChiNganSach from "../../components/TongQuanPageComponents/TongQua
 import TongQuanHoSoHanhChinh from "../../components/TongQuanPageComponents/TongQuanHoSoHanhChinh";
 import TongQuanPhanAnhKienNghi from "../../components/TongQuanPageComponents/TongQuanPhanAnhKienNghi";
 import TongQuanDanhGiaChung from "../../components/TongQuanPageComponents/TongQuanDanhGiaChung";
-import { ceilDiv, formatNumberVI, formatToTy } from '../../utils';
+import { ceilDiv, formatNumberVI } from '../../utils';
 
 export default function Home() {
   const { data, tickerData, time, date, year, updatedTime } = useHome();
