@@ -1,52 +1,172 @@
 import { useEffect, useState } from "react";
 import { waitFor } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
+import { getDashboardKinhTe } from "../../api/dashboardApi";
 // import { chiTietThuItems, dauTuCongItems } from "./mock";
 // import { createThuNganSachOption } from "./chart";
 export const useKinhTe = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   const [overviewData, setOverviewData] = useState<any>(null);
- const [chiTietThuList, setChiTietThuList] = useState<any>([]);
+  const [chiTietThuList, setChiTietThuList] = useState<any>([]);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
   const [tongDauTuCong, setTongDauTuCong] = useState<any>(null);
   const [dauTuCongList, setDauTuCongList] = useState<any>([]);
+
   useEffect(() => { (async () => {
-      showLoading();
-      await waitFor(2000);
-      hideLoading();
-      // overview data
-      setOverviewData({
-        keHoach: 427_039_043_083,
-        keHoachTyLe: 5.2,
-        thucHien: 64_934_938_940,
-        tyLe: 15.2,
-      });
+    showLoading();
+    await waitFor(500);
+    hideLoading();
+    const response = await getDashboardKinhTe();
+    const data = response.data;
+    const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
+      label: item.loai_danh_muc,
+      thucHien: item.thuc_hien_thu,
+      keHoach: item.du_toan_thu,
+      donViTinh: item.don_vi_tinh,
+      tyLe: item.phan_tram,
+      status: item.trang_thai ? item.trang_thai.toUpperCase(): 'THEO DÕI'
+    }))
+
+    const dauTuCongItems = data.dau_tu_cong.map((item: any) => ({
+      tenDuAn: item.ten_cong_trinh,
+      linhVuc: item.linh_vuc,
+      nganSach: item.tong_dau_tu,
+      donViTinh: item.tong_dau_tu_don_vi_tinh,
+      tienDo: item.tien_do,
+      trangThai: item.trang_thai === 'tốt' ? 'Hoàn thành' : 'Đang thực hiện',
+    }))
+      // lấy overview data
+    setOverviewData({
+      keHoach: data.tong_quan.du_toan_thu,
+      keHoachDonViTinh: data.tong_quan.du_toan_thu_don_vi_tinh,
+      thucHien: data.tong_quan.thuc_hien_thu,
+      thucHienDonViTinh: data.tong_quan.thuc_hien_thu_don_vi_tinh,
+      tyLe: data.tong_quan.phan_tram,
+      keHoachTyLe: 0, 
+    });
       // chi tiet thu list
-      setChiTietThuList(chiTietThuItems);
+    setChiTietThuList(chiTietThuItems);
       // thu ngan sach option
-      setThuNganSachOption(createThuNganSachOption(chiTietThuItems));
+    setThuNganSachOption(createThuNganSachOption(chiTietThuItems));
       // dau tu cong
-      const tongDauTuValue = dauTuCongItems.reduce(
-        (sum: number, item: any) => sum + item.nganSach,
-        0,
-      );
-      setTongDauTuCong(tongDauTuValue);
-      setDauTuCongList(dauTuCongItems);
-      })(); 
-  }, []);
+    const tongDauTuValue = dauTuCongItems.reduce(
+      (sum: number, item: any) => sum + item.nganSach,
+      0,
+    );
+    setTongDauTuCong(tongDauTuValue);
+    setDauTuCongList(dauTuCongItems);
+  })(); 
+}, []);
+  const handleShowMoreDauTuCong = () => {
+    const dataThem = [
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Lắp mới tấm đan mương thoát nước ấp 1,2,10 xã Hoà Hội (đã có mương)",
+          "linh_vuc": "Các hoạt động kinh tế",
+          "tong_dau_tu": 5_846,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Xây mới mương thoát nước ấp 1,2,3,4,5,6,7,10,11 xã Hoà Hội",
+          "linh_vuc": "Các hoạt động kinh tế (giao thông)",
+          "tong_dau_tu": 40_000,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Xây mới mương thoát nước ấp 12,13,16,18 xã Hoà Hội",
+          "linh_vuc": "Các hoạt động kinh tế (giao thông)",
+          "tong_dau_tu": 40_000,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Nâng cấp đường đất 3-5m thành đường bê tông xi măng hoặc bê tông nhựa ấp 1,3,4,8,9,12,14 xã Hoà Hội",
+          "linh_vuc": "Các hoạt động kinh tế (giao thông)",
+          "tong_dau_tu": 19_000,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Nâng cấp đường đất 3-6m thành đường bê tông nhựa và mương thoát nước ấp 2,4,6,8,16,17 xã Hoà Hội",
+          "linh_vuc": "Các hoạt động kinh tế (giao thông)",
+          "tong_dau_tu": 76_000,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+        "id": "3a70a382-069b-4655-98ed-46518db7584e",
+        "ten_cong_trinh": "Nâng cấp đường nhựa và đường BTXM 3-6m đã xuống cấp thành đường BT nhựa và mương thoát nước ấp 2,3,5,11 xã Hoà Hội",
+        "linh_vuc": "Các hoạt động kinh tế (giao thông)",
+        "tong_dau_tu": 40_000,
+        "tong_dau_tu_don_vi_tinh": "triệu",
+        "tien_do": 100,
+        "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Nâng cấp đường nhựa và đường BTXM 3-6m đã xuống cấp thành đường BT nhựa và mương thoát nước ấp 13,14,15,16,17,18 xã Hoà Hội",
+          "linh_vuc": "Các hoạt động kinh tế (giao thông)",
+          "tong_dau_tu": 76_000,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Xây dựng nhà văn hóa dân tộc và cổng chào ấp 5, xã Hòa Hội",
+          "linh_vuc": "Văn hóa",
+          "tong_dau_tu": 15_870,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      },
+      {
+          "id": "3a70a382-069b-4655-98ed-46518db7584e",
+          "ten_cong_trinh": "Xây mới nhà văn hóa ấp 2,3,5 và cải tạo sửa chữa nhà văn hóa ấp 6,8,9,12,13,17 xã Hòa Hội",
+          "linh_vuc": "Văn hóa",
+          "tong_dau_tu": 19_000,
+          "tong_dau_tu_don_vi_tinh": "triệu",
+          "tien_do": 100,
+          "trang_thai": "tốt"
+      }
+    ]
+    setDauTuCongList(() => [
+      ...dauTuCongList,
+      ...dataThem.map((item: any) => ({
+        tenDuAn: item.ten_cong_trinh,
+        linhVuc: item.linh_vuc,
+        nganSach: item.tong_dau_tu,
+        donViTinh: item.tong_dau_tu_don_vi_tinh,
+        tienDo: item.tien_do,
+        trangThai: item.trang_thai === 'tốt' ? 'Hoàn thành' : 'Đang thực hiện',
+      }))
+    ]);
+  }
   return {
     overviewData,
     thuNganSachOption,
     chiTietThuList,
     tongDauTuCong,
     dauTuCongList,
+    handleShowMoreDauTuCong,
   }; 
 };
    
 const createThuNganSachOption = (data: any) => {
   const xAxisData = data.map((item: any) => item.label);
-  const yAxisDataKeHoach = data.map((item: any) => Math.round((item.keHoach / 1_000_000_000) * 10) / 10);
-  const yAxisDataThucHien = data.map((item: any) => Math.round((item.thucHien / 1_000_000_000) * 10) / 10);
+  const yAxisDataKeHoach = data.map((item: any) => item.keHoach);
+  const yAxisDataThucHien = data.map((item: any) => item.thucHien);
   const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
   const rotateLabels = windowWidth <= 430;
   return {
@@ -70,7 +190,7 @@ const createThuNganSachOption = (data: any) => {
     yAxis: {
       type: "value",
       min: 0,
-      max: 660,
+      max: Math.max(...data.map((item: any) => item.keHoach)),
       splitNumber: 4,
       axisLine: { show: false },
       axisTick: { show: false },
@@ -83,43 +203,3 @@ const createThuNganSachOption = (data: any) => {
     ],
   }
 }
-
-// MOCK DATA
-const chiTietThuItems = [
-  { label: "Thu DN & Tổ chức", thucHien: 658_365_436_436, keHoach: 501_743_234_654, tyLe: 131.2, status: "TỐT", statusClass: "bg-emerald-50 text-emerald-700" },
-  { label: "Thu cá nhân kinh doanh", thucHien: 99_835_436_436, keHoach: 85_343_234_654, tyLe: 116.8, status: "TỐT", statusClass: "bg-emerald-50 text-emerald-700" },
-  { label: "Thuế TNCN", thucHien: 378_555_436_436, keHoach: 252_443_234_654, tyLe: 147.9, status: "TỐT", statusClass: "bg-emerald-50 text-emerald-700" },
-  { label: "Tiền sử dụng đất", thucHien: 48_075_436_436, keHoach: 144_543_234_654, tyLe: 33.2, status: "CHẬM", statusClass: "bg-red-50 text-red-700" },
-  { label: "Phí, lệ phí khác", thucHien: 22_455_436_436, keHoach: 25_643_234_654, tyLe: 87.7, status: "THEO DÕI", statusClass: "bg-amber-50 text-amber-700" },
-];
-
-const dauTuCongItems = [
-  {
-    tenDuAn: "Cải tạo trụ sở Đảng uỷ – UBND",
-    linhVuc: "Hành chính công",
-    nganSach: 100_000_000_000,
-    tienDo: 45,
-    trangThai: "Đang thực hiện",
-  },
-  {
-    tenDuAn: "Hệ thống camera + IOC Phường",
-    linhVuc: "Công nghệ số",
-    nganSach: 85_000_000_000,
-    tienDo: 100,
-    trangThai: "Hoàn thành",
-  },
-  {
-    tenDuAn: "Nâng cấp, chỉnh trang đô thị",
-    linhVuc: "Đô thị",
-    nganSach: 80_000_000_000,
-    tienDo: 15,
-    trangThai: "Chuẩn bị",
-  },
-  {
-    tenDuAn: "Nâng cấp đường, hẻm (đợt 2)",
-    linhVuc: "Hạ tầng giao thông",
-    nganSach: 60_000_000_000,
-    tienDo: 65,
-    trangThai: "Đang thực hiện",
-  },
-];

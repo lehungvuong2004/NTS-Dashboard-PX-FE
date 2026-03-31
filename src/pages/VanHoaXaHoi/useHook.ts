@@ -9,7 +9,7 @@ export const useVanHoaXaHoi = () => {
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
     useEffect(() => { (async () => {
         showLoading();
-        await waitFor(2000);
+        await waitFor(500);
         hideLoading();
 
     setCchcChuyenDoiSoData(!cchcChuyenDoiSoMock ? null : {
