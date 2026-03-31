@@ -3,6 +3,7 @@ import {  useKinhTe } from "./useHook";
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
+import { useState } from "react";
 export default function KinhTe() {
   const {
     overviewData,
@@ -10,23 +11,27 @@ export default function KinhTe() {
     chiTietThuList,
     tongDauTuCong,
     dauTuCongList,
+    handleShowMoreDauTuCong
   } = useKinhTe();
+
+  const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
+
+  const handleShowMoreDauTuCongAAA = () => {
+    setIsShowMoreDauTuCong(false);
+    handleShowMoreDauTuCong();
+  }
+
   const renderOverview = () => (
     <>
       <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
         <div className="text-gray-600">Kế hoạch năm 2026</div>
         <div className="text-4xl font-bold text-gray-900">
-          {overviewData?.keHoach ? formatNumberVI(overviewData?.keHoach) : '---'}
-          {' '}
-            {overviewData?.keHoachTyLe !== null
-              && <span className={`text-sm text-${overviewData?.keHoachTyLe > 0 ? 'green' : 'red'}-600`}>
-                {overviewData?.keHoachTyLe > 0 && '+'}{overviewData?.keHoachTyLe}%
-            </span>}
+          {overviewData?.keHoach ? formatNumberVI(overviewData?.keHoach) + ' ' + overviewData?.keHoachDonViTinh : '---'}
         </div>
       </div>
       <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
         <div className="text-gray-600">Thực hiện</div>
-        <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatNumberVI(overviewData?.thucHien) : '---'}</div>
+        <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatNumberVI(overviewData?.thucHien) + ' ' + overviewData?.thucHienDonViTinh : '---'}</div>
       </div>
       <div className="col-span-2 md:col-span-2 card p-6 flex justify-between items-end bg-blue-50/50!">
         <div className="flex flex-col gap-2">
@@ -68,7 +73,7 @@ export default function KinhTe() {
               <div key={item.label} className={`flex justify-between items-center py-2 ${index !== 0 ? 'border-t border-t-gray-200' : '' }`}>
                 <div className="flex flex-col gap-1">
                   <div className="font-semibold text-gray-900">{item.label}</div>
-                  <div className="text-sm text-gray-500">{formatNumberVI(item.thucHien)} / {formatNumberVI(item.keHoach)}</div>
+                  <div className="text-sm text-gray-500">{formatNumberVI(item.thucHien)} {item.donViTinh} / {formatNumberVI(item.keHoach)} {item.donViTinh}</div>
                 </div>
                 <div className="flex items-center justify-end gap-2">
                   <div className={`text-sm font-bold ${statusTextClass}`}>{item.tyLe}%</div>
@@ -80,7 +85,7 @@ export default function KinhTe() {
         </div>
       </div>
     </div>
-    )
+  )
   const renderDauTuCong = () => (
     <div className="col-span-2 md:col-span-6 card p-4">
       <div className="flex items-center gap-2 mb-4">
@@ -93,7 +98,7 @@ export default function KinhTe() {
         <table className="w-full text-sm">
           <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
             <tr>
-              <th className="px-4 py-2 text-left">THÔNG TIN DỰ ÁN</th>
+              <th className="px-4 py-2 text-left w-200">THÔNG TIN DỰ ÁN</th>
               <th className="px-4 py-2 text-center">NGÂN SÁCH</th>
               <th className="px-4 py-2 text-left">TIẾN ĐỘ THI CÔNG</th>
               <th className="px-4 py-2 text-right min-w-35">TRẠNG THÁI</th>
@@ -120,7 +125,7 @@ export default function KinhTe() {
                     <div className="text-xs text-gray-500">{item.linhVuc}</div>
                   </td>
                   <td className="px-4 py-3 text-center align-middles text-gray-900 font-medium whitespace-nowrap">
-                    {formatNumberVI(item.nganSach)}
+                    {formatNumberVI(item.nganSach)} {item.donViTinh}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
@@ -140,9 +145,9 @@ export default function KinhTe() {
             })}
           </tbody>
         </table>
-        <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800">
+        {isShowMoreDauTuCong && <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800" onClick={handleShowMoreDauTuCongAAA}>
           Xem tất cả 10 dự án đầu tư công →
-        </div>
+        </div>}
       </div>
     </div>
   )
