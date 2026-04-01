@@ -20,7 +20,7 @@ export default function PhanAnhKhieuNai() {
       </div>
 
       <div className="flex items-center gap-4 mb-10">
-        <div className="text-gray-500 text-sm whitespace-nowrap w-20 leading-tight">
+        <div className="text-gray-500 font-medium text-lg whitespace-nowrap w-20 leading-tight">
           Phản ánh<br/>đã xử lý
         </div>
         <div className="flex-1 h-10 bg-[#DDFEE9] rounded-sm overflow-hidden relative rounded-r-xl">
@@ -108,7 +108,7 @@ export default function PhanAnhKhieuNai() {
         </div>
 
         <div className="space-y-4">
-          <div className="p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
+          <div className="p-4 border border-gray-100 rounded-2xl ">
             <div className="font-bold text-gray-800 mb-4 text-lg">Đang xử lý</div>
             <div className="h-12 mb-4">
               <ReactECharts 
@@ -130,7 +130,7 @@ export default function PhanAnhKhieuNai() {
             </div>
           </div>
 
-          <div className="p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
+          <div className="p-4 border border-gray-100 rounded-2xl">
             <div className="font-bold text-gray-800 mb-4 text-lg">Đã xử lý</div>
             <div className="h-12 mb-4">
               <ReactECharts 

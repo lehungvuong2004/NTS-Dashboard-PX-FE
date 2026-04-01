@@ -97,7 +97,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
               text: "Tổng phản ánh",
               textAlign: "center",
               textVerticalAlign: "middle",
-              fontSize: 0.9 * rem,
+              fontSize: 1 * rem,
               fill: "#6b7280",
               x: 0, 
               y: 15, 
@@ -112,7 +112,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
         radius: ["60%", "85%"],
         center: [centerX, centerY],
         avoidLabelOverlap: false,
-        padAngle: 3, 
+        padAngle: .3 * rem, 
         label: { show: false },
         itemStyle: {
           borderRadius: 8, 
@@ -162,8 +162,11 @@ export const createKhieuNaiOption = (data: any) => {
         center: ["50%", "50%"],
         avoidLabelOverlap: false,
         label: { show: false },
-        padAngle: 2,
+        padAngle: .3 * rem,
         emphasis: { disabled: true },
+        itemStyle: {
+          borderRadius: .5 * rem
+        },
         data: [
           { value: data.thuocThamQuyen, name: 'Thuộc thẩm quyền', itemStyle: { color: '#1d4ed8' } },
           { value: data.khongThuocThamQuyen, name: 'Không thuộc thẩm quyền', itemStyle: { color: '#60a5fa' } },
@@ -193,6 +196,7 @@ const mockupPhanAnh = [
 ]
 
 export const createKhieuNaiBarOption = (val1: number, val2: number, color1: string) => {
+  const rem = getRootFontSizePx();
   const gapValue = (val1 + val2) * 0.02 || 0.5; 
   const total = val1 + val2 + gapValue;
   return {
@@ -241,7 +245,7 @@ export const createKhieuNaiBarOption = (val1: number, val2: number, color1: stri
         barWidth: '100%',
         itemStyle: {
           color: color1,
-          borderRadius: 8, 
+          borderRadius: 0.66 * rem, 
         },
         data: [val1],
         label: {
@@ -251,7 +255,7 @@ export const createKhieuNaiBarOption = (val1: number, val2: number, color1: stri
           formatter: '{c}',
           color: '#fff',
           fontWeight: 'bold',
-          fontSize: 16
+          fontSize: 1.6 * rem,
         }
       },
       {
@@ -271,7 +275,7 @@ export const createKhieuNaiBarOption = (val1: number, val2: number, color1: stri
         barWidth: '100%',
         itemStyle: {
           color: '#F97316', 
-          borderRadius: 8, 
+          borderRadius: 0.66 * rem, 
         },
         data: [val2],
         label: {
@@ -280,7 +284,7 @@ export const createKhieuNaiBarOption = (val1: number, val2: number, color1: stri
           formatter: '{c}',
           color: '#fff',
           fontWeight: 'bold',
-          fontSize: 16
+          fontSize: 1.33 * rem
         }
       },
     ],
