@@ -52,7 +52,7 @@ export const usePhanAnhKhieuNai = () => {
 
       (async () => {
         showLoading();
-        await waitFor(2000);
+        await waitFor(500);
         hideLoading();
         await loadPhanAnhKienNghi();
         await loadKhieuNai();
