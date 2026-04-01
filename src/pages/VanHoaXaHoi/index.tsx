@@ -139,18 +139,18 @@ export default function VanHoaXaHoi() {
       </div>
     )
   return (
-    <div>
-      <h1 className="font-bold text-3xl">Văn hóa - Xã hội</h1>
-      <p className="mb-2 text-gray-600 text-lg">Thứ Hai, 23/03/2026</p>
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-        {renderMoiTruongOverview()} 
-        {renderMoiTruongChart()}
-        <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-          {renderChuyenDoiSo()}
-        </div>
-        <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-          {renderHocTap()}
-       </div>
+    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
+      <div className="col-span-2 md:col-span-6 flex flex-col">
+        <h2 className="text-3xl font-bold text-slate-800">Văn hóa - Xã hội</h2>
+        <span className="text-lg">Quý 1/2026</span>
+      </div>
+      {renderMoiTruongOverview()} 
+      {renderMoiTruongChart()}
+      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
+        {renderChuyenDoiSo()}
+      </div>
+      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
+        {renderHocTap()}
       </div>
     </div>
   );

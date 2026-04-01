@@ -147,17 +147,17 @@ export default function PhanAnhKhieuNai() {
 };
 
   return (
-    <>  
-      <h1 className="font-bold text-3xl">Phản ánh - Khiếu nại</h1>
-      <p className="mb-2 text-gray-600 text-lg">Thứ Hai, 23/03/2026</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 md:mb-0">
-        <div className="flex flex-col gap-4">
-          {renderPhanAnhKienNghi()}
-        </div>
-        <div className="flex flex-col gap-4">
-          {renderKhieuNai()}
-        </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 md:mb-0">
+      <div className="col-span-2 md:col-span-6 flex flex-col">
+        <h2 className="text-3xl font-bold text-slate-800">Phản ánh - Khiếu nại</h2>
+        <span className="text-lg">Quý 1/2026</span>
       </div>
-    </>
+      <div className="flex flex-col gap-4">
+        {renderPhanAnhKienNghi()}
+      </div>
+      <div className="flex flex-col gap-4">
+        {renderKhieuNai()}
+      </div>
+    </div>
   );
 }

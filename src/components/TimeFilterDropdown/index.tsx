@@ -79,7 +79,7 @@ export default function TimeFilterDropdown({ initialValue, onChange }: TimeFilte
     <span ref={filterRef} className="inline-flex items-center gap-1 relative w-fit">
       <button
         type="button"
-        className="inline-flex items-center gap-1 hover:underline cursor-pointer"
+        className="inline-flex items-center gap-1 hover:underline cursor-pointer text-lg"
         onClick={() => {
           if (isFilterOpen) {
             closeFilter();
@@ -89,7 +89,7 @@ export default function TimeFilterDropdown({ initialValue, onChange }: TimeFilte
         }}
       >
         {filterLabel}
-        <Icon icon="mdi:chevron-down" width="1.15rem" />
+        <Icon icon="mdi:chevron-down" width="1.5rem" />
       </button>
       {isFilterOpen && (
         <div className="absolute top-full left-0 mt-2 w-72 z-50 rounded-xl border border-slate-200 bg-white shadow-lg p-4 space-y-3">
