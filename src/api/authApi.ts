@@ -1,9 +1,11 @@
 import { get, post } from "./httpClient";
 import type { BaseResponse } from "../types";
 import { DEFAULT_INFO } from "../constants";
+import { getCurrentInfo as getCurrentInfoHook } from "../features/generral/generralHooks";
 
 export const login = async (username: string, password: string, remember: boolean): Promise<BaseResponse<any>> => {
-    const response = await post<BaseResponse<any>>(`/auth/login`, { username, password, remember });
+    const maDonVi = getCurrentInfoHook().maDonVi;
+    const response = await post<BaseResponse<any>>(`/auth/login`, { username, password, remember, maDonVi });
     return response;
 };
 

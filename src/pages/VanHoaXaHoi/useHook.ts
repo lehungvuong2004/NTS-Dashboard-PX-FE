@@ -1,43 +1,54 @@
 import { useLoadingActions } from "../../features/generral/generralHooks";
 import { useEffect, useState } from "react";
 import {  waitFor } from "../../utils";
+import { getDashboardVanHoaXaHoi } from "../../api/dashboardApi";
+import { EResponseStatus } from "../../enums";
+
 export const useVanHoaXaHoi = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   const [moiTruongData, setMoiTruongData] = useState<any>(null);
   const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
   const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
-    useEffect(() => { (async () => {
-        showLoading();
-        await waitFor(500);
-        hideLoading();
 
-    setCchcChuyenDoiSoData(!cchcChuyenDoiSoMock ? null : {
-      tongSoHoSo: cchcChuyenDoiSoMock.tongSoHoSo,
-      tyLeDungHan: cchcChuyenDoiSoMock.tyLeDungHan,
-      tyLeQuaHan: cchcChuyenDoiSoMock.tyLeQuaHan,
-      vneidKichHoat: cchcChuyenDoiSoMock.vneidKichHoat,
-      soHoaHoSo: cchcChuyenDoiSoMock.soHoaHoSo,
-      dichVuMuc4: cchcChuyenDoiSoMock.dichVuMuc4,
-      tyLeSoHoa: cchcChuyenDoiSoMock.tyLeSoHoa,
-      phienCdsCongDong: cchcChuyenDoiSoMock.phienCdsCongDong,
-      tongSoNopTrucTuyen: cchcChuyenDoiSoMock.tongSoNopTrucTuyen,
-      tongSoNopTrucTiep: cchcChuyenDoiSoMock.tongSoNopTrucTiep,
-      chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
-    });
-        // cchc chuyen doi so mock
-        // hoc tap dat
-  setVanHoaXaHoiData(vanHoaXaHoiMock);
-  setMoiTruongData({
-      textHoDanDungNuocSach: "1354/1736",
-      tyLeHoDanDungNuocSach: 78,
-      textCoSoKiemTraMoiTruong: "48/48",
-      tyLeCoSoKiemTraMoiTruong: 100,
-      textRacThaiThuGom: "375/546",
-      tyLeRacThaiThuGom: 68.7,
-    });
-  setMoiTruongOption(createMoiTruongOption(moiTruongItems));
-      })() }, []);
+  useEffect(() => {
+    (async () => {
+      showLoading();
+      const response = await getDashboardVanHoaXaHoi(3, '2025');
+      if (response.status === EResponseStatus.SUCCESS) {
+        setVanHoaXaHoiData(response.data.van_hoa_xa_hoi);
+      }
+      hideLoading();
+
+      setCchcChuyenDoiSoData(!cchcChuyenDoiSoMock ? null : {
+        tongSoHoSo: cchcChuyenDoiSoMock.tongSoHoSo,
+        tyLeDungHan: cchcChuyenDoiSoMock.tyLeDungHan,
+        tyLeQuaHan: cchcChuyenDoiSoMock.tyLeQuaHan,
+        vneidKichHoat: cchcChuyenDoiSoMock.vneidKichHoat,
+        soHoaHoSo: cchcChuyenDoiSoMock.soHoaHoSo,
+        dichVuMuc4: cchcChuyenDoiSoMock.dichVuMuc4,
+        tyLeSoHoa: cchcChuyenDoiSoMock.tyLeSoHoa,
+        phienCdsCongDong: cchcChuyenDoiSoMock.phienCdsCongDong,
+        tongSoNopTrucTuyen: cchcChuyenDoiSoMock.tongSoNopTrucTuyen,
+        tongSoNopTrucTiep: cchcChuyenDoiSoMock.tongSoNopTrucTiep,
+        chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
+      });
+
+      // cchc chuyen doi so mock
+      // hoc tap dat
+      setVanHoaXaHoiData(vanHoaXaHoiMock);
+      setMoiTruongData({
+          textHoDanDungNuocSach: "1354/1736",
+          tyLeHoDanDungNuocSach: 78,
+          textCoSoKiemTraMoiTruong: "48/48",
+          tyLeCoSoKiemTraMoiTruong: 100,
+          textRacThaiThuGom: "375/546",
+          tyLeRacThaiThuGom: 68.7,
+        });
+      setMoiTruongOption(createMoiTruongOption(moiTruongItems));
+    })()
+  }, []);
+
   return {
     vanHoaXaHoiData,
     moiTruongData,
