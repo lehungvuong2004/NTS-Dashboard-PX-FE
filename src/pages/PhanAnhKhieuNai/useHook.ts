@@ -32,7 +32,7 @@ export const usePhanAnhKhieuNai = () => {
           tyLe,
           tyleString: roundNumber(tyLe, 2),
           phanLoaiPhanAnhList,
-          phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList),
+          phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList , tong),
         });
       }
 
@@ -63,48 +63,114 @@ export const usePhanAnhKhieuNai = () => {
     khieuNaiData,
   }
 }
-// const phanLoaiColors = ["#0ea5e9", "#38bdf8", "#1d4ed8", "#60a5fa", "#bfdbfe"];
-const createPhanLoaiPhanAnhOption = (data: any) => {
+
+const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
   const rem = getRootFontSizePx();
-  const list = Array.isArray(data) ? data : [];
-  const tongPhanLoai = list.reduce((sum: number, item: any) => sum + (item.tong ?? 0), 0);
-  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430
-  const rotateLabels = windowWidth <= 430;
+  const centerX = "30%"; 
+  const centerY = "50%";
+
   return {
-    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+    tooltip: { trigger: "item" },
     graphic: [
       {
-        type: "text",
-        left: rotateLabels ? "40%" : "44%",
-        top: "43%",
-        style: {
-          text: formatNumberVI(tongPhanLoai),
-          fontSize: 2 * rem,
-          fontWeight: "bold",
-          fill: "#111827",
-          textAlign: "center",
-        },
+        type: "group",
+        left: centerX,
+        top: centerY,
+        bounding: "raw",
+        children: [
+          {
+            type: "text",
+            style: {
+              text: total.toLocaleString(),
+              textAlign: "center",
+              textVerticalAlign: "middle",
+              fontSize: 3 * rem,
+              fontWeight: "bold",
+              fill: "#111827",
+              x: 0, 
+              y: -15, 
+            },
+          },
+          {
+            type: "text",
+            style: {
+              text: "Tổng phản ánh",
+              textAlign: "center",
+              textVerticalAlign: "middle",
+              fontSize: 1 * rem,
+              fill: "#6b7280",
+              x: 0, 
+              y: 20, 
+            },
+          },
+        ],
       },
     ],
     series: [
       {
         type: "pie",
-        radius: ["50%", "90%"],
-        center: ["50%", "47%"],
-        padAngle: 3,
-        itemStyle: {  borderRadius: .5 * rem },
+        radius: ["65%", "90%"],
+        center: [centerX, centerY],
         avoidLabelOverlap: false,
+        padAngle: 2,
         label: { show: false },
-        labelLine: { show: false },
-        data: list.map((item: any, index: number) => ({
+        itemStyle: {
+          borderRadius: 6,
+        },
+        data: data.map((item: any) => ({
           value: item.tong,
           name: item.phongBan,
-          itemStyle: { color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length] },
+          itemStyle: { color: item.color }
         })),
       },
     ],
-  }
-}
+  };
+};
+
+export const createKhieuNaiOption = (data: any) => {
+  const rem = getRootFontSizePx();
+  return {
+    graphic: [
+      {
+        type: "text",
+        left: "center",
+        top: "40%",
+        style: {
+          text: data.tong,
+          fontSize: 3 * rem,
+          fontWeight: "bold",
+          fill: "#111827",
+        },
+      },
+      {
+        type: "text",
+        left: "center",
+        top: "58%",
+        style: {
+          text: "Tổng số đơn thư\nkhiếu nại",
+          fontSize: 1 * rem,
+          fill: "#6b7280",
+          textAlign: "center"
+        }
+      }
+    ],
+    series: [
+      {
+        type: "pie",
+        radius: ["65%", "90%"],
+        center: ["50%", "50%"],
+        avoidLabelOverlap: false,
+        label: { show: false },
+        padAngle: 2,
+        emphasis: { disabled: true },
+        data: [
+          { value: data.thuocThamQuyen, name: 'Thuộc thẩm quyền', itemStyle: { color: '#1d4ed8' } },
+          { value: data.khongThuocThamQuyen, name: 'Không thuộc thẩm quyền', itemStyle: { color: '#60a5fa' } },
+        ],
+      },
+    ],
+  };
+};
 
 const khieuNaiMock = {
   tong: 19,
@@ -118,24 +184,9 @@ const khieuNaiMock = {
 };
 
 const mockupPhanAnh = [
-  {
-    phongBan: 'VP.HĐND và UBND',
-    tong: 1,
-    daGiaiQuyet: 1,
-  },
-  {
-    phongBan: 'Phòng Kinh tế, Hạ tầng và Đô thị',
-    tong: 1,
-    daGiaiQuyet: 1,
-  },
-  // {
-  //   phongBan: 'Phòng Văn hóa - Xã hội',
-  //   tong: 0,
-  //   daGiaiQuyet: 0,
-  // },
-  // {
-  //   phongBan: 'Trung tâm Phục vụ Hành chính công',
-  //   tong: 0,
-  //   daGiaiQuyet: 0,
-  // },
+  { phongBan: 'Đô thị', tong: 190, daGiaiQuyet: 180 },
+  { phongBan: 'Môi trường', tong: 120, daGiaiQuyet: 110 },
+  { phongBan: 'ATTT', tong: 70, daGiaiQuyet: 65},
+  { phongBan: 'Hạ tầng', tong: 50, daGiaiQuyet: 48 },
+  { phongBan: 'Khác', tong: 50, daGiaiQuyet: 50 },
 ]

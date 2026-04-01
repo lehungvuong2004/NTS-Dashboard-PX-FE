@@ -1,115 +1,153 @@
 import { usePhanAnhKhieuNai } from "./useHook";
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
-
+import { createKhieuNaiOption } from "./useHook";
 export default function PhanAnhKhieuNai() {
   const {
     phanAnhKienNghiData,
     khieuNaiData,
   } = usePhanAnhKhieuNai();
+  const renderPhanAnhKienNghi = () => {
+  const data = phanAnhKienNghiData;
+  if (!data) return null;
 
-  const renderPhanAnhKienNghi = () => (
-    <div className="card p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="line-md:chat-bubble" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
-        <div className="text-lg font-bold text-gray-900">Phản ánh kiến nghị</div>
+  return (
+    <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+      <div className="flex items-center gap-2 mb-6">
+        <Icon icon="ant-design:message-filled" width="2.4rem" height="2.4rem" className="text-blue-700" />
+        <div className="text-2xl font-bold text-gray-800">Phản ánh kiến nghị</div>
       </div>
-      <div className="grid grid-cols-2 gap-4">
-        <div className="col-span-1 flex flex-col gap-2 bg-blue-50 rounded-lg border border-blue-100 p-4">
-          <div className="text-sm text-gray-600">TỔNG SỐ PHẢN ÁNH</div>
-          <div className="text-5xl font-bold text-blue-600">{phanAnhKienNghiData?.tongString ?? '---'}</div>
+
+      <div className="flex items-center gap-4 mb-10">
+        <div className="text-gray-500 text-sm whitespace-nowrap w-20 leading-tight">
+          Phản ánh<br/>đã xử lý
         </div>
-        <div className="col-span-1 flex flex-col gap-2 bg-green-50 rounded-lg border border-green-100 p-4">
-          <div className="text-sm text-gray-600">ĐÃ XỬ LÝ</div>
-          <div className="text-5xl font-bold text-green-600">
-            {phanAnhKienNghiData?.daGiaiQuyetString ?? '---'}
-            {' '}
-            <span className="text-base">{phanAnhKienNghiData?.tyleString ?? '---'}%</span>
-          </div>
+        <div className="flex-1 h-10 bg-[#DDFEE9] rounded-sm overflow-hidden relative">
+          <div 
+            className="h-full bg-[#1BAD6C] transition-all duration-500"
+            style={{ width: `${(data.daGiaiQuyet / data.tong) * 100}%` }}
+          />
+        </div>
+        <div className="font-bold text-lg text-gray-800 whitespace-nowrap">
+          {data.daGiaiQuyet}/{data.tong}
         </div>
       </div>
-      <div className="flex items-center gap-2 mt-8 mb-4">
-        <Icon icon="tabler:layout-2" width="1.5rem" height="1.5rem" className="text-blue-700" />
-        <div className="text-lg font-bold text-gray-900">Phân loại phản ánh</div>
-      </div>
-      <div className="grid grid-cols-2 gap-4 items-center">
-        <div className="h-68">
-          {phanAnhKienNghiData?.phanLoaiPhanAnhOption != null && (
+
+      <div className="grid grid-cols-12 gap-4 items-center">
+        <div className="col-span-7 h-72">
+          {data.phanLoaiPhanAnhOption && (
             <ReactECharts
-              option={phanAnhKienNghiData.phanLoaiPhanAnhOption ?? { series: [] }}
+              option={data.phanLoaiPhanAnhOption}
               style={{ height: "100%", width: "100%" }}
-              opts={{ renderer: "canvas" }}
             />
           )}
         </div>
-        <div className="space-y-2">
-          {(phanAnhKienNghiData?.phanLoaiPhanAnhList ?? []).map((item: any) => (
+        <div className="col-span-5 space-y-5">
+          {data.phanLoaiPhanAnhList.map((item: any) => (
             <div key={item.phongBan} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                <span className="text-gray-700">{item.phongBan}</span>
+              <div className="flex items-center gap-3">
+                <span className="w-4 h-4 rounded-full" style={{ backgroundColor: item.color }}  />
+                <span className="text-gray-600 text-lg">{item.phongBan}</span>
               </div>
-              <span className="font-semibold text-gray-900">{item.tongString}</span>
+              <span className="font-bold text-gray-900 text-lg">{item.tong}</span>
             </div>
           ))}
         </div>
       </div>
     </div>
-  )
+  );
+};
 
-  const renderKhieuNai = () => (
-    <div className="card p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="hugeicons:complaint" width="2rem" height="2rem" className="text-blue-800/85" />
-        <div className="text-lg font-bold text-gray-900">Đơn thư khiếu nại</div>
+  const renderKhieuNai = () => {
+  const data = khieuNaiData;
+  if (!data) return null;
+  const khieuNaiOption = createKhieuNaiOption(data);
+  
+  return (
+    <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-full">
+      <div className="flex items-center gap-2 mb-6">
+        <Icon icon="mdi:note-edit" width="2.4rem" height="2.4rem" className="text-blue-800" />
+        <div className="text-2xl font-bold text-gray-900">Đơn thư khiếu nại</div>
       </div>
-      <div className="text-base text-gray-500 mb-4">
-        <span className="text-7xl font-bold text-gray-900 mr-3">{khieuNaiData?.tong ?? '---'}</span>
-        Tổng số đơn thư khiếu nại
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200 mb-4">
-          <Icon icon="material-symbols:file-copy-outline-rounded" width="2rem" height="2rem" className="text-gray-500" />
-          <div>
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">ĐƠN THƯ KHIẾU NẠI THUỘC THẨM QUYỀN</div>
-            <div className="text-3xl font-bold text-gray-900">{khieuNaiData?.thuocThamQuyen ?? '---'}</div>
+
+      <div className="grid grid-cols-2 gap-8">
+        <div className="flex flex-col items-center">
+          <div className="h-64 w-full">
+            <ReactECharts
+              option={khieuNaiOption}
+              style={{ height: "100%", width: "100%" }}
+            />
+          </div>
+          <div className="mt-4 space-y-3 w-full px-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-4 h-4 rounded-full bg-blue-700" />
+                <span className="text-gray-600 text-xl">Thuộc thẩm quyền</span>
+              </div>
+              <span className="font-bold text-gray-900">{data.thuocThamQuyen}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-4 h-4 rounded-full bg-blue-400" />
+                <span className="text-gray-600 text-xl">Không thuộc thẩm quyền</span>
+              </div>
+              <span className="font-bold text-gray-900">{data.khongThuocThamQuyen}</span>
+            </div>
           </div>
         </div>
-        <div className="flex items-center gap-3 p-4 bg-red-50 rounded-xl border border-red-200 mb-4">
-          <Icon icon="material-symbols:file-copy-off-outline-rounded" width="2rem" height="2rem" className="text-red-500" />
-          <div>
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">ĐƠN THƯ KHIẾU NẠI KHÔNG THUỘC THẨM QUYỀN</div>
-            <div className="text-3xl font-bold text-gray-900">{khieuNaiData?.khongThuocThamQuyen ?? '---'}</div>
+
+        <div className="space-y-4">
+          <div className="p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
+            <div className="font-bold text-gray-800 mb-4 text-lg">Đang xử lý</div>
+            <div className="flex gap-2 mb-4">
+              <div className="flex-1 h-12 bg-[#56AAE5] rounded-xl flex items-center px-4 text-white font-bold text-lg">
+                {data.dangXuLyTrongHan}
+              </div>
+              <div className="w-16 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                {data.dangXuLyQuaHan}
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <div className="flex items-center gap-1.5">
+                <span className="w-4 h-4 rounded-full bg-[#56AAE5]" />
+                <span className="text-lg text-gray-500 font-medium">Trong hạn</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-4 h-4 rounded-full bg-orange-500" />
+                <span className="text-lg text-gray-500 font-medium">Trễ hạn</span>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div className="text-base text-gray-900 mb-2">Đang xử lý: <span className="text-2xl font-bold ml-2">{khieuNaiData?.dangXuLy ?? '---'}</span></div>
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3 mb-4">
-        <div className="flex-1 text-center border-r border-gray-200">
-          <div className="text-md uppercase text-gray-700">Trong hạn</div>
-          <div className="text-xl font-bold text-yellow-600">{khieuNaiData?.dangXuLyTrongHan ?? '---'}</div>
-        </div>
-        <div className="flex-1 text-center">
-          <div className="text-md uppercase text-gray-700">Trễ hạn</div>
-          <div className="text-xl font-bold text-red-600">{khieuNaiData?.dangXuLyQuaHan ?? '---'}</div>
-        </div>
-      </div>
-      <div className="text-base text-gray-900 mb-2">Đã xử lý: <span className="text-2xl font-bold ml-2">{khieuNaiData?.daXuLy ?? '---'}</span></div>
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3 mb-3">
-        <div className="flex-1 text-center border-r border-gray-200">
-          <div className="text-md uppercase text-gray-700">Đúng hạn</div>
-          <div className="text-xl font-bold text-green-600">{khieuNaiData?.daXuLyDungHan ?? '---'}</div>
-        </div>
-        <div className="flex-1 text-center">
-          <div className="text-md uppercase text-gray-700">Quá hạn</div>
-          <div className="text-xl font-bold text-red-600">{khieuNaiData?.daXuLyQuaHan ?? '---'}</div>
+
+          <div className="p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
+            <div className="font-bold text-gray-800 mb-4 text-lg">Đã xử lý</div>
+            <div className="flex gap-2 mb-4">
+              <div className="flex-1 h-12 bg-[#1FAF86] rounded-xl flex items-center px-4 text-white font-bold text-lg">
+                {data.daXuLyDungHan}
+              </div>
+              <div className="w-16 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                {data.daXuLyQuaHan}
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <div className="flex items-center gap-1.5">
+                <span className="w-4 h-4 rounded-full bg-[#1FAF86]" />
+                <span className="text-lg text-gray-500 font-medium">Đúng hạn</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-4 h-4 rounded-full bg-orange-500" />
+                <span className="text-lg text-gray-500 font-medium">Quá hạn</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  )
+  );
+};
 
   return (
-   <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
+    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
       <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
         {renderPhanAnhKienNghi()}
       </div>
