@@ -55,8 +55,7 @@ export const useKinhTe = () => {
     );
     setTongDauTuCong(tongDauTuValue);
     setDauTuCongList(dauTuCongItems);
-  })(); 
-}, []);
+  })(); }, []);
   const handleShowMoreDauTuCong = () => {
     const dataThem = [
       {
