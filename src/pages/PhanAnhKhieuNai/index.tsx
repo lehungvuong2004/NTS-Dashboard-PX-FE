@@ -62,7 +62,7 @@ export default function PhanAnhKhieuNai() {
   const data = khieuNaiData;
   if (!data) return null;
   const khieuNaiOption = createKhieuNaiOption(data);
-  
+
   return (
     <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-full">
       <div className="flex items-center gap-2 mb-6">
@@ -147,13 +147,17 @@ export default function PhanAnhKhieuNai() {
 };
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-        {renderPhanAnhKienNghi()}
+    <>  
+      <h1 className="font-bold text-3xl">Phản ánh - Khiếu nại</h1>
+      <p className="mb-2 text-gray-600 text-lg">Thứ Hai, 23/03/2026</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 md:mb-0">
+        <div className="flex flex-col gap-4">
+          {renderPhanAnhKienNghi()}
+        </div>
+        <div className="flex flex-col gap-4">
+          {renderKhieuNai()}
+        </div>
       </div>
-      <div className="col-span-2 md:col-span-3 flex flex-col gap-4">
-        {renderKhieuNai()}
-      </div>
-    </div>
+    </>
   );
 }
