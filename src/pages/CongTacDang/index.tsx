@@ -3,22 +3,28 @@ import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useCongTacDang } from "./useHook";
 import ProgressBarNumber from "../../components/ProgressBarNumber";
+import { roundNumber } from "../../utils";
 
 export default function CongTacDang() {
   const { data, coCauTuoiDangOption, coCauTuoiDangData, maxCoCauTuoiDangValue, nguonPhatTrienOption } = useCongTacDang();
 
   return (
-    <>
-      <h1 className="font-bold text-3xl">Công tác Đảng</h1>
-      <p className="mb-2 text-gray-600 text-lg">Thứ Hai, 23/03/2026</p>
-      <div className="grid grid-cols-2 md:grid-cols-12 gap-4 mb-16 md:mb-0">
-        <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
-          <div>
-            <div className="text-base text-gray-500">TỔNG ĐẢNG VIÊN</div>
-            <div className="text-2xl font-bold text-gray-900">{data?.tongSoDangVien}</div>
-          </div>
-          <div className="flex justify-end items-center">
-            <Icon icon="lucide:users" width="2.5rem" height="2.5rem" className="text-blue-600 p-2 bg-blue-200 rounded-xl" />
+    <div className="grid grid-cols-2 md:grid-cols-12 gap-4 mb-16 md:mb-0">
+      <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
+        <div>
+          <div className="text-base text-gray-500">TỔNG ĐẢNG VIÊN</div>
+          <div className="text-2xl font-bold text-gray-900">{data?.tongSoDangVien}</div>
+        </div>
+        <div className="flex justify-end items-center">
+          <Icon icon="lucide:users" width="2.5rem" height="2.5rem" className="text-blue-600 p-2 bg-blue-200 rounded-xl" />
+        </div>
+      </div>
+      <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
+        <div>
+          <div className="text-base text-gray-500">KẾT NẠP</div>
+          <div className="text-2xl font-bold text-gray-900">
+            {data?.soLuongDaKetNap}/{data?.chiTieuKetNap} {' '}
+            <span className="text-sm text-green-600">+{roundNumber(data?.tyLeDaKetNap, 2)}%</span>
           </div>
         </div>
         <div className="col-span-1 md:col-span-3 card p-4 flex justify-between items-center">
@@ -146,6 +152,6 @@ export default function CongTacDang() {
           <div className="text-sm text-gray-500">{data?.tyLeDuoi10Nam}% Đảng viên có tuổi Đảng dưới 10 năm</div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
