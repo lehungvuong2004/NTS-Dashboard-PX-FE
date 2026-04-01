@@ -153,7 +153,7 @@ export default function KinhTe() {
   )
   return (
    <>
-    <h1 className="font-bold text-3xl">Kinh tế - Xã hội</h1>
+    <h1 className="font-bold text-3xl">Kinh tế</h1>
     <p className="mb-2 text-gray-600 text-lg">Thứ Hai, 23/03/2026</p>
     <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0 ">
       {renderOverview()}

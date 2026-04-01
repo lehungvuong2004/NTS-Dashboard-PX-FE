@@ -66,7 +66,7 @@ export const usePhanAnhKhieuNai = () => {
 
 const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
   const rem = getRootFontSizePx();
-  const centerX = "30%"; 
+  const centerX = "45%"; 
   const centerY = "50%";
 
   return {
@@ -84,7 +84,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
               text: total.toLocaleString(),
               textAlign: "center",
               textVerticalAlign: "middle",
-              fontSize: 3 * rem,
+              fontSize: 3 * rem, 
               fontWeight: "bold",
               fill: "#111827",
               x: 0, 
@@ -97,7 +97,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
               text: "Tổng phản ánh",
               textAlign: "center",
               textVerticalAlign: "middle",
-              fontSize: 1 * rem,
+              fontSize: 0.9 * rem,
               fill: "#6b7280",
               x: 0, 
               y: 20, 
@@ -109,13 +109,13 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
     series: [
       {
         type: "pie",
-        radius: ["65%", "90%"],
+        radius: ["60%", "85%"],
         center: [centerX, centerY],
         avoidLabelOverlap: false,
-        padAngle: 2,
+        padAngle: 3, 
         label: { show: false },
         itemStyle: {
-          borderRadius: 6,
+          borderRadius: 8, 
         },
         data: data.map((item: any) => ({
           value: item.tong,
