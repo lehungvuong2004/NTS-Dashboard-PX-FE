@@ -52,7 +52,7 @@ export const usePhanAnhKhieuNai = () => {
 
       (async () => {
         showLoading();
-        await waitFor(2000);
+        await waitFor(500);
         hideLoading();
         await loadPhanAnhKienNghi();
         await loadKhieuNai();
@@ -84,7 +84,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
               text: total.toLocaleString(),
               textAlign: "center",
               textVerticalAlign: "middle",
-              fontSize: 3 * rem, 
+              fontSize: 2.5 * rem, 
               fontWeight: "bold",
               fill: "#111827",
               x: 0, 
@@ -97,10 +97,10 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
               text: "Tổng phản ánh",
               textAlign: "center",
               textVerticalAlign: "middle",
-              fontSize: 0.9 * rem,
+              fontSize: 1 * rem,
               fill: "#6b7280",
               x: 0, 
-              y: 20, 
+              y: 15, 
             },
           },
         ],
@@ -112,7 +112,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
         radius: ["60%", "85%"],
         center: [centerX, centerY],
         avoidLabelOverlap: false,
-        padAngle: 3, 
+        padAngle: .3 * rem, 
         label: { show: false },
         itemStyle: {
           borderRadius: 8, 
@@ -137,7 +137,7 @@ export const createKhieuNaiOption = (data: any) => {
         top: "40%",
         style: {
           text: data.tong,
-          fontSize: 3 * rem,
+          fontSize: 2.5 * rem,
           fontWeight: "bold",
           fill: "#111827",
         },
@@ -150,7 +150,8 @@ export const createKhieuNaiOption = (data: any) => {
           text: "Tổng số đơn thư\nkhiếu nại",
           fontSize: 1 * rem,
           fill: "#6b7280",
-          textAlign: "center"
+          textAlign: "center",
+          y: 15,
         }
       }
     ],
@@ -161,8 +162,11 @@ export const createKhieuNaiOption = (data: any) => {
         center: ["50%", "50%"],
         avoidLabelOverlap: false,
         label: { show: false },
-        padAngle: 2,
+        padAngle: .3 * rem,
         emphasis: { disabled: true },
+        itemStyle: {
+          borderRadius: .5 * rem
+        },
         data: [
           { value: data.thuocThamQuyen, name: 'Thuộc thẩm quyền', itemStyle: { color: '#1d4ed8' } },
           { value: data.khongThuocThamQuyen, name: 'Không thuộc thẩm quyền', itemStyle: { color: '#60a5fa' } },
@@ -190,3 +194,99 @@ const mockupPhanAnh = [
   { phongBan: 'Hạ tầng', tong: 50, daGiaiQuyet: 48 },
   { phongBan: 'Khác', tong: 50, daGiaiQuyet: 50 },
 ]
+
+export const createKhieuNaiBarOption = (val1: number, val2: number, color1: string) => {
+  const rem = getRootFontSizePx();
+  const gapValue = (val1 + val2) * 0.02 || 0.5; 
+  const total = val1 + val2 + gapValue;
+  return {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { 
+        type: 'shadow',
+        shadowStyle: {
+          color: 'rgba(0, 0, 0, 0.05)' 
+        }
+      },
+      formatter: (params: any) => {
+        const items = params.filter((p: any) => p.seriesName !== 'gap');
+        return `
+          <div style="font-weight: bold; margin-bottom: 4px;">Chi tiết</div>
+          ${items.map((item: any) => `
+            <div style="display: flex; justify-content: space-between; gap: 20px;">
+              <span>${item.marker} ${item.seriesName}</span>
+              <span style="font-weight: bold">${item.value} đơn</span>
+            </div>
+          `).join('')}
+        `;
+      }
+    },
+    grid: {
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
+    },
+    xAxis: {
+      type: 'value',
+      show: false,
+      max: total, 
+    },
+    yAxis: {
+      type: 'category',
+      show: false,
+      data: ['status'],
+    },
+    series: [
+      {
+        name: 'Đúng hạn/Trong hạn',
+        type: 'bar',
+        stack: 'total',
+        barWidth: '100%',
+        itemStyle: {
+          color: color1,
+          borderRadius: 0.66 * rem, 
+        },
+        data: [val1],
+        label: {
+          show: false,
+          position: 'insideLeft',
+          offset: [10, 0],
+          formatter: '{c}',
+          color: '#fff',
+          fontWeight: 'bold',
+          fontSize: 1.6 * rem,
+        }
+      },
+      {
+        name: 'gap', 
+        type: 'bar',
+        stack: 'total',
+        itemStyle: {
+          color: 'transparent' 
+        },
+        tooltip: { show: false }, 
+        data: [gapValue],
+      },
+      {
+        name: 'Quá hạn/Trễ hạn',
+        type: 'bar',
+        stack: 'total',
+        barWidth: '100%',
+        itemStyle: {
+          color: '#F97316', 
+          borderRadius: 0.66 * rem, 
+        },
+        data: [val2],
+        label: {
+          show: false,
+          position: 'inside',
+          formatter: '{c}',
+          color: '#fff',
+          fontWeight: 'bold',
+          fontSize: 1.33 * rem
+        }
+      },
+    ],
+  };
+};

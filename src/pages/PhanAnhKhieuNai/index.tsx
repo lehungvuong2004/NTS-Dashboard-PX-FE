@@ -2,6 +2,7 @@ import { usePhanAnhKhieuNai } from "./useHook";
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
 import { createKhieuNaiOption } from "./useHook";
+import { createKhieuNaiBarOption } from "./useHook";
 export default function PhanAnhKhieuNai() {
   const {
     phanAnhKienNghiData,
@@ -19,12 +20,12 @@ export default function PhanAnhKhieuNai() {
       </div>
 
       <div className="flex items-center gap-4 mb-10">
-        <div className="text-gray-500 text-sm whitespace-nowrap w-20 leading-tight">
+        <div className="text-gray-500 font-medium text-lg whitespace-nowrap w-20 leading-tight">
           Phản ánh<br/>đã xử lý
         </div>
-        <div className="flex-1 h-10 bg-[#DDFEE9] rounded-sm overflow-hidden relative">
+        <div className="flex-1 h-10 bg-[#DDFEE9] rounded-sm overflow-hidden relative rounded-r-xl">
           <div 
-            className="h-full bg-[#1BAD6C] transition-all duration-500"
+            className="h-full bg-[#1BAD6C] transition-all duration-500 rounded-r-xl"
             style={{ width: `${(data.daGiaiQuyet / data.tong) * 100}%` }}
           />
         </div>
@@ -59,9 +60,19 @@ export default function PhanAnhKhieuNai() {
 };
 
   const renderKhieuNai = () => {
-  const data = khieuNaiData;
-  if (!data) return null;
-  const khieuNaiOption = createKhieuNaiOption(data);
+    const data = khieuNaiData;
+    if (!data) return null;
+    const khieuNaiOption = createKhieuNaiOption(data);
+    const barDangXuLyOption = createKhieuNaiBarOption(
+      data.dangXuLyTrongHan,
+      data.dangXuLyQuaHan,
+      '#56AAE5'
+    );
+    const barDaXuLyOption = createKhieuNaiBarOption(
+      data.daXuLyDungHan,
+      data.daXuLyQuaHan,
+      '#1FAF86'
+    );
 
   return (
     <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-full">
@@ -97,46 +108,46 @@ export default function PhanAnhKhieuNai() {
         </div>
 
         <div className="space-y-4">
-          <div className="p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
+          <div className="p-4 border border-gray-100 rounded-2xl ">
             <div className="font-bold text-gray-800 mb-4 text-lg">Đang xử lý</div>
-            <div className="flex gap-2 mb-4">
-              <div className="flex-1 h-12 bg-[#56AAE5] rounded-xl flex items-center px-4 text-white font-bold text-lg">
-                {data.dangXuLyTrongHan}
-              </div>
-              <div className="w-16 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg">
-                {data.dangXuLyQuaHan}
-              </div>
+            <div className="h-12 mb-4">
+              <ReactECharts 
+                option={barDangXuLyOption} 
+                style={{ height: "100%", width: "100%" }} 
+              />
             </div>
             <div className="flex gap-4">
               <div className="flex items-center gap-1.5">
                 <span className="w-4 h-4 rounded-full bg-[#56AAE5]" />
                 <span className="text-lg text-gray-500 font-medium">Trong hạn</span>
+                <span className="font-bold text-gray-800 text-lg">({data.dangXuLyTrongHan})</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-4 h-4 rounded-full bg-orange-500" />
                 <span className="text-lg text-gray-500 font-medium">Trễ hạn</span>
+                <span className="font-bold text-gray-800 text-lg">({data.dangXuLyQuaHan})</span>
               </div>
             </div>
           </div>
 
-          <div className="p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
+          <div className="p-4 border border-gray-100 rounded-2xl">
             <div className="font-bold text-gray-800 mb-4 text-lg">Đã xử lý</div>
-            <div className="flex gap-2 mb-4">
-              <div className="flex-1 h-12 bg-[#1FAF86] rounded-xl flex items-center px-4 text-white font-bold text-lg">
-                {data.daXuLyDungHan}
-              </div>
-              <div className="w-16 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg">
-                {data.daXuLyQuaHan}
-              </div>
+            <div className="h-12 mb-4">
+              <ReactECharts 
+                option={barDaXuLyOption} 
+                style={{ height: "100%", width: "100%" }} 
+              />
             </div>
             <div className="flex gap-4">
               <div className="flex items-center gap-1.5">
                 <span className="w-4 h-4 rounded-full bg-[#1FAF86]" />
                 <span className="text-lg text-gray-500 font-medium">Đúng hạn</span>
+                <span className="font-bold text-gray-800 text-lg">({data.daXuLyDungHan})</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-4 h-4 rounded-full bg-orange-500" />
                 <span className="text-lg text-gray-500 font-medium">Quá hạn</span>
+                <span className="font-bold text-gray-800 text-lg">({data.daXuLyQuaHan})</span>
               </div>
             </div>
           </div>
