@@ -61,7 +61,7 @@ export default function CongTacDang() {
               <span className="uppercase tracking-wide text-white">TỔNG TĂNG</span>
               <span className="font-bold text-white">+{data?.soLuongDaKetNap}</span>
             </div>
-            <div div className="rounded-lg bg-red-600/70 p-2.5 flex justify-between items-center">
+            <div className="rounded-lg bg-red-600/70 p-2.5 flex justify-between items-center">
               <span className="uppercase tracking-wide text-white">TỔNG GIẢM</span>
               <span className="font-bold text-white">-{data?.soLuongGiam}</span>
             </div>
