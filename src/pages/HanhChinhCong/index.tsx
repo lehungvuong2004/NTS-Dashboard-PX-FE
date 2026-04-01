@@ -152,14 +152,14 @@ export default function HanhChinhCong() {
   )
 
   return (
-   <>
-    <h1 className="font-bold text-3xl">Hành chính công</h1>
-    <p className="mb-2 text-gray-600 text-lg">Thứ Hai, 23/03/2026</p>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16 md:mb-0">
+      <div className="col-span-1 md:col-span-2 flex flex-col">
+        <h2 className="text-3xl font-bold text-slate-800">Hành chính công</h2>
+        <span className="text-lg">Quý 1/2026</span>
+      </div>
       {renderTTHCC()}
       {renderHoSoHanhChinh()}
       {renderChuyenDoiSo()}
     </div>
-   </>
   );
 }
