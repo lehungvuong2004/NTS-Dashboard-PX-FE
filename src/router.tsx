@@ -15,6 +15,7 @@ import KinhTe from "./pages/KinhTe";
 import PhanAnhKhieuNai from "./pages/PhanAnhKhieuNai";
 import HanhChinhCong from "./pages/HanhChinhCong";
 import VanHoaXaHoi from "./pages/VanHoaXaHoi";
+import TongQuanV2 from "./pages/TongQuanV2";
 
 export const router = createBrowserRouter([
   {
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           { path: "/", element: <Home /> },
+          { path: "/tong-quan-v2", element: <TongQuanV2 /> },
           { path: "/cong-tac-dang", element: <CongTacDang /> },
           { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
           { path: "/kinh-te", element: <KinhTe /> },
