@@ -55,50 +55,7 @@ export const useVanHoaXaHoi = () => {
     cchcChuyenDoiSoData,
   }
 }
-const vanHoaXaHoiMock = [
-  {
-    tieuChi: 'Tỷ lệ người dân tham gia bảo hiểm y tế',
-    keHoach: 1000,
-    thucTe: 911,
-    tyLe: 91.07,
-  },
-  {
-    tieuChi: 'Tỷ lệ lực lượng lao động trong độ tuổi tham gia bảo hiểm xã hội',
-    keHoach: 1000,
-    thucTe: 260,
-    tyLe: 25.97,
-  },
-  {
-    tieuChi: 'Tỷ lệ trường Mầm non đạt chuẩn Quốc gia',
-    keHoach: 1000,
-    thucTe: 833,
-    tyLe: 83.33,
-  },
-  {
-    tieuChi: 'Tỷ lệ trường Tiểu học đạt chuẩn Quốc gia',
-    keHoach: 1000,
-    thucTe: 667,
-    tyLe: 66.67,
-  },
-  {
-    tieuChi: 'Tỷ lệ trường Trung học cơ sở đạt chuẩn Quốc gia',
-    keHoach: 1000,
-    thucTe: 1000,
-    tyLe: 100,
-  },
-  {
-    tieuChi: 'Tỷ lệ trẻ em dưới 01 tuổi được tiêm chủng đầy đủ các loại vắc xin quy định',
-    keHoach: 1000,
-    thucTe: 250,
-    tyLe: 25,
-  },
-  {
-    tieuChi: 'Số lao động trên địa bàn được giới thiệu việc làm',
-    keHoach: 1110,
-    thucTe: 350,
-    tyLe: 31.53,
-  },
-];
+
 const moiTruongItems = [
   { label: "Thu gom rác theo quy định", thucHien: 1354, keHoach: 1736 },
   { label: "Tuyến, kênh thu gom", thucHien: 54, keHoach: 54 },
@@ -107,7 +64,6 @@ const moiTruongItems = [
   { label: "Không vi phạm ra ngoài", thucHien: 4, keHoach: 4 },
 ];
 const createMoiTruongOption = (data: any) => {
-  // console.log("🚀 ~ createMoiTruongOption ~ data:", data)
   const xAxisData = data.map((item: any) => item.label);
   const yAxisDataKeHoach = data.map((item: any) => item.keHoach);
   const yAxisDataThucHien = data.map((item: any) => item.thucHien);

@@ -8,6 +8,7 @@ export default function AdminDuLieu() {
     historyData,
     paginatedHistory,
     handlePageChange,
+    handleDownloadExcelTemplate,
 
     file,
     inputRef,
@@ -26,7 +27,7 @@ export default function AdminDuLieu() {
         <Icon icon="material-symbols:docs-rounded" width="6rem" height="6rem" className="text-blue-800 p-4 bg-blue-100 rounded-2xl m-4 mb-8" />
         <h3 className="text-2xl font-bold text-blue-800">Tải xuống tệp mẫu</h3>
         <p className="text-lg">Sử dụng tệp mẫu tiêu chuẩn để đảm bảo dữ liệu được nhập chính xác vào hệ thống.</p>
-        <button className="w-full flex items-center justify-center gap-2 p-4 rounded-xl text-xl bg-blue-800 text-white transition-colors shadow-lg shadow-blue-200 cursor-pointer">
+        <button className="w-full flex items-center justify-center gap-2 p-4 rounded-xl text-xl bg-blue-800 text-white transition-colors shadow-lg shadow-blue-200 cursor-pointer" onClick={handleDownloadExcelTemplate}>
           <Icon icon="material-symbols:download-rounded" width="2rem" height="2rem" className="text-white" />
           Tải xuống tệp mẫu (.xlsx)
         </button>

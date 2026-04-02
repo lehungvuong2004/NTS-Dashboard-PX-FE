@@ -20,7 +20,7 @@ export default function Login() {
       <div className="absolute inset-0 z-10 flex items-center justify-center">
         <div className="w-full max-w-xl bg-white/95 rounded-3xl shadow-xl px-8 sm:px-10 py-10">
           <div className="flex flex-col items-center mb-8">
-            {getCurrentInfo().maDonVi === 'xahoahoi' ? <img src="/logo-dang.png" alt="logo" className="w-20 object-cover mb-8" /> : <img src="/logo.png" alt="logo" className="w-full h-full object-cover rounded-full" />}
+            {getCurrentInfo().maDonVi === 'xahoahoi' ? <img src="/logo-dang.png" alt="logo" className="w-20 object-cover mb-8" /> : <img src="/logo.png" alt="logo" className="h-20 w-20 object-cover mb-4" />}
             <div className="text-center text-xl font-bold text-slate-400 uppercase tracking-[0.25rem] mb-2">
               {/* ỦY BAN NHÂN DÂN<br /> */}
               {getCurrentInfo().tenDonVi}

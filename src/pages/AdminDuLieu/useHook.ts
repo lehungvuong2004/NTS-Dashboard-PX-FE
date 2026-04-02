@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 import type { Pagination } from "../../types/tableData";
-import { uploadExcel } from "../../api/duLieu";
+import { downloadExcelTemplate, uploadExcel } from "../../api/duLieu";
 import { EResponseStatus } from "../../enums";
 import { toast } from "sonner";
 import { waitFor } from "../../utils";
@@ -30,6 +30,10 @@ export default function useAdminDuLieu() {
       ...paginatedHistory,
       pageNumber: page,
     });
+  }
+
+  const handleDownloadExcelTemplate = async () => {
+    await downloadExcelTemplate();
   }
 
   //#region file upload
@@ -105,6 +109,7 @@ export default function useAdminDuLieu() {
     historyData,
     paginatedHistory,
     handlePageChange,
+    handleDownloadExcelTemplate,
 
     file,
     inputRef,

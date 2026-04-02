@@ -73,8 +73,15 @@ export const upload = async <T>(url: string, formData: FormData) => {
   return response.json() as Promise<T>;
 }
 
-export const download = async (url: string, filename: string) => {
-  const response = await fetch(BASE_URL + PREFIX_URL + url);
+export const download = async (url: string, filename: string, isAuth: boolean = false) => {
+  const token = getToken();
+  const response = await fetch(BASE_URL + PREFIX_URL + url, {
+    method: "GET",
+    headers: {
+      Authorization: isAuth ? (token ? `Bearer ${token}` : "") : "",
+      "Content-Type": "application/octet-stream",
+    },
+  });
   if (!response.ok) throw new Error("Download failed");
 
   const blob = await response.blob();
