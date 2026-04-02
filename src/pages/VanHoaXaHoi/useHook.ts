@@ -16,6 +16,7 @@ export const useVanHoaXaHoi = () => {
       const response = await getDashboardVanHoaXaHoi(3, '2025');
       if (response.status === EResponseStatus.SUCCESS) {
         setVanHoaXaHoiData(response.data.van_hoa_xa_hoi);
+        console.log("🚀 ~ useVanHoaXaHoi ~ response.data.van_hoa_xa_hoi:", response.data.van_hoa_xa_hoi)
       }
       hideLoading();
 
@@ -35,7 +36,6 @@ export const useVanHoaXaHoi = () => {
 
       // cchc chuyen doi so mock
       // hoc tap dat
-      setVanHoaXaHoiData(vanHoaXaHoiMock);
       setMoiTruongData({
           textHoDanDungNuocSach: "1354/1736",
           tyLeHoDanDungNuocSach: 78,

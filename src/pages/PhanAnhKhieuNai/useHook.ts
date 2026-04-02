@@ -1,62 +1,65 @@
 import { useEffect, useState } from "react";
-import { formatNumberVI, getRootFontSizePx, roundNumber, waitFor } from "../../utils";
+import { formatNumberVI, getRootFontSizePx, roundNumber } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
 import { BLUE_PURPLE_01 as PhanAnhKienNghiColors } from "../../constants";
+import { EDashboardKyDuLieu, EResponseStatus } from "../../enums";
+import { getDashboardPhanAnhKhieuNai } from "../../api/dashboardApi";
 
 export const usePhanAnhKhieuNai = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
+
    // phan anh kien nghi mock
     useEffect(() => {
-      const loadPhanAnhKienNghi = async () => {
-        const response = { data: mockupPhanAnh };
-        let tong = 0;
-        let daGiaiQuyet = 0;
-        const phanLoaiPhanAnhList = response.data.map((item: any, index: number) => {
-          tong += item.tong;
-          daGiaiQuyet += item.daGiaiQuyet;
-          return {
-            phongBan: item.phongBan,
-            tong: item.tong,
-            tongString: formatNumberVI(item.tong),
-            color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],
-          }
-        });
-        const tyLe = (daGiaiQuyet / tong) * 100;
-        setPhanAnhKienNghiData({
-          tong,
-          tongString: formatNumberVI(tong),
-          daGiaiQuyet,
-          daGiaiQuyetString: formatNumberVI(daGiaiQuyet),
-          tyLe,
-          tyleString: roundNumber(tyLe, 2),
-          phanLoaiPhanAnhList,
-          phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList , tong),
-        });
-      }
-
-      const loadKhieuNai = async () => {
-        setKhieuNaiData(!khieuNaiMock ? null : {
-          tong: khieuNaiMock.tong,
-          dangXuLy: khieuNaiMock.dangXuLy,
-          daXuLy: khieuNaiMock.daXuLy,
-          thuocThamQuyen: khieuNaiMock.dangXuLy + khieuNaiMock.daXuLy,
-          khongThuocThamQuyen: khieuNaiMock.khongThuocThamQuyen,
-          dangXuLyTrongHan: khieuNaiMock.dangXuLyTrongHan,
-          dangXuLyQuaHan: khieuNaiMock.dangXuLyQuaHan,
-          daXuLyDungHan: khieuNaiMock.daXuLyDungHan,
-          daXuLyQuaHan: khieuNaiMock.daXuLyQuaHan,
-        });
-      }
-
       (async () => {
         showLoading();
-        await waitFor(500);
+        const response = await getDashboardPhanAnhKhieuNai(EDashboardKyDuLieu.NAM, '2025');
+        if (response.status === EResponseStatus.SUCCESS) {
+          let tong = 0;
+          let daGiaiQuyet = 0;
+          const phanLoaiPhanAnhList = response.data.phan_anh_kien_nghi.map((item: any, index: number) => {
+            tong += item.tong;
+            daGiaiQuyet += item.tre_han_da_giai_quyet + item.dung_han_da_giai_quyet;
+            return {
+              phongBan: item.phong_ban,
+              tong: item.tong,
+              tongString: formatNumberVI(item.tong),
+              color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],
+            }
+          });
+          const tyLe = (daGiaiQuyet / tong) * 100;
+          setPhanAnhKienNghiData({
+            tong,
+            tongString: formatNumberVI(tong),
+            daGiaiQuyet,
+            daGiaiQuyetString: formatNumberVI(daGiaiQuyet),
+            tyLe,
+            tyleString: roundNumber(tyLe, 2),
+            phanLoaiPhanAnhList,
+            phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList , tong),
+          });
+
+          const donThuKhieuNai = {
+            tong: response.data.don_thu_khieu_nai.tong_so,
+            dangXuLy: response.data.don_thu_khieu_nai.dung_han_dang_giai_quyet + response.data.don_thu_khieu_nai.tre_han_dang_giai_quyet,
+            daXuLy: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet + response.data.don_thu_khieu_nai.tre_han_da_giai_quyet,
+            thuocThamQuyen: response.data.don_thu_khieu_nai.don_thuoc_tham_quyen,
+            khongThuocThamQuyen: response.data.don_thu_khieu_nai.don_khong_thuoc_tham_quyen,
+            dangXuLyTrongHan: response.data.don_thu_khieu_nai.dung_han_dang_giai_quyet,
+            dangXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_dang_giai_quyet,
+            daXuLyDungHan: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet,
+            daXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_da_giai_quyet
+          };
+          setKhieuNaiData({
+            ...donThuKhieuNai,
+            khieuNaiOption: createKhieuNaiOption(donThuKhieuNai),
+            barDangXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.dangXuLyTrongHan, donThuKhieuNai.dangXuLyQuaHan, '#56AAE5'),
+            barDaXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.daXuLyDungHan, donThuKhieuNai.daXuLyQuaHan, '#1FAF86'),
+          });
+        }
         hideLoading();
-        await loadPhanAnhKienNghi();
-        await loadKhieuNai();
-      })();
+      }) ();
     }, []);
   return {
     phanAnhKienNghiData,
@@ -127,7 +130,7 @@ const createPhanLoaiPhanAnhOption = (data: any, total: number) => {
   };
 };
 
-export const createKhieuNaiOption = (data: any) => {
+const createKhieuNaiOption = (data: any) => {
   const rem = getRootFontSizePx();
   return {
     graphic: [
@@ -176,26 +179,7 @@ export const createKhieuNaiOption = (data: any) => {
   };
 };
 
-const khieuNaiMock = {
-  tong: 19,
-  khongThuocThamQuyen: 0,
-  dangXuLy: 0,
-  dangXuLyTrongHan: 0,
-  dangXuLyQuaHan: 0,
-  daXuLy: 0,
-  daXuLyDungHan: 17,
-  daXuLyQuaHan: 2,
-};
-
-const mockupPhanAnh = [
-  { phongBan: 'Đô thị', tong: 190, daGiaiQuyet: 180 },
-  { phongBan: 'Môi trường', tong: 120, daGiaiQuyet: 110 },
-  { phongBan: 'ATTT', tong: 70, daGiaiQuyet: 65},
-  { phongBan: 'Hạ tầng', tong: 50, daGiaiQuyet: 48 },
-  { phongBan: 'Khác', tong: 50, daGiaiQuyet: 50 },
-]
-
-export const createKhieuNaiBarOption = (val1: number, val2: number, color1: string) => {
+const createKhieuNaiBarOption = (val1: number, val2: number, color1: string) => {
   const rem = getRootFontSizePx();
   const gapValue = (val1 + val2) * 0.02 || 0.5; 
   const total = val1 + val2 + gapValue;

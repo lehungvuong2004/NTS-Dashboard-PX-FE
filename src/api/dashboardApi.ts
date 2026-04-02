@@ -175,3 +175,9 @@ export const getDashboardKinhTe = async (): Promise<any> => {
     }
   }
 }
+
+export const getDashboardPhanAnhKhieuNai = async (kyDuLieu: number, thoiGianThongKe: string): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await get<BaseResponse<any>>(`/dashboard/phan-anh-khieu-nai?ma_don_vi=${maDonVi}&ky_du_lieu=${kyDuLieu}&thoi_gian_thong_ke=${thoiGianThongKe}`);
+  return response;
+}
