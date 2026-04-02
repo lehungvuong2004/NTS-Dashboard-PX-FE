@@ -1,5 +1,3 @@
-import type { CategoryID } from "../types";
-
 export {
   // Gradient colors
   BLUE_GRADIENT_COLORS,
@@ -53,8 +51,8 @@ export {
   QUALITATIVE_PALETTE,
 } from "./colors";
 
-// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'UBND Phường ABC', isUsedIKnow: true } as const;
-export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội TP.HCM', isUsedIKnow: false } as const;
+export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'UBND Phường ABC', isUsedIKnow: true } as const;
+// export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội TP.HCM', isUsedIKnow: false } as const;
 // export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'UBND Phường Bình Hưng Hòa', isUsedIKnow: true } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
@@ -81,8 +79,9 @@ export const MENU_ITEMS: any[] = [
   { id: "1", name: "Quản lý dữ liệu", path: "/admin/du-lieu", icon: "mdi:file-document-outline" },
 ];
 
-export const CATEGORIES: { id: CategoryID; path: string; icon: string }[] = [
+export const CATEGORIES: { id: string; path: string; icon: string }[] = [
   { id: "tong_quan", path: "/", icon: "ix:element-filled" },
+  { id: "tong_quan_v2", path: "/tong-quan-v2", icon: "ix:element-filled" },
   { id: "cong_tac_dang", path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
   { id: "kinh_te_xa_hoi", path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
   { id: "kinh_te", path: "/kinh-te", icon: "fluent:people-community-12-filled" },

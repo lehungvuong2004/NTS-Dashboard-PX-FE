@@ -106,11 +106,11 @@ export default function Home() {
   )
 
   const xaHoaHoiRender = () => (
-    <div className="relative mb-16 md:mb-0 pt-12">
-      <div className="absolute items-center bg-orange-200 h-12 -top-6 -left-8 -right-8 z-10 overflow-x-hidden">
+    <div className="relative mb-16 md:mb-0 pt-14">
+      <div className="absolute items-center bg-orange-200 h-14 -top-6 -left-8 -right-8 z-10 overflow-x-hidden">
         <div className="ticker h-full flex items-center whitespace-nowrap text-gray-700">
           {tickerData.map((item: string, index: number) => (
-            <span key={index} className="mx-8">{item}</span>
+            <span key={index} className="mx-8 text-xl">{item}</span>
           ))}
         </div>
       </div>

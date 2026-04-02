@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { waitFor } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
 import { getDashboardKinhTe } from "../../api/dashboardApi";
 // import { chiTietThuItems, dauTuCongItems } from "./mock";

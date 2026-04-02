@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fe-hh-svc
+  namespace: app-dashboard-ktxh
+  labels:
+    app: dashboard-ktxh
+    name: fe-hh-svc
+spec:
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+      nodePort: 30300
+  selector:
+    app: dashboard-ktxh
+    name: fe-hh-pod
+  type: NodePort

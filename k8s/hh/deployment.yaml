@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fe-hh
+  namespace: app-dashboard-ktxh
+  labels:
+    app: dashboard-ktxh
+    name: fe-hh
+  
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dashboard-ktxh
+      name: fe-hh-pod
+  template:
+    metadata:
+      labels:
+        app: dashboard-ktxh
+        name: fe-hh-pod
+    spec:
+      containers:
+        - name: fe-hh
+          image: tiennguyencodeff/nts_dashboard_fe:1.0.12
+          ports:
+            - containerPort: 3000
+              protocol: TCP
+          imagePullPolicy: Always
+      restartPolicy: Always
