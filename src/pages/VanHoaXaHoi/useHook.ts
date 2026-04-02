@@ -1,6 +1,5 @@
 import { useLoadingActions } from "../../features/generral/generralHooks";
 import { useEffect, useState } from "react";
-import {  waitFor } from "../../utils";
 import { getDashboardVanHoaXaHoi } from "../../api/dashboardApi";
 import { EResponseStatus } from "../../enums";
 
