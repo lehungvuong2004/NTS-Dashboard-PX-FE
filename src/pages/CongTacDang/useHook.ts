@@ -146,8 +146,9 @@ const createCoCauBarOption = (list: any[], rem: number) => ({
     type: "category", 
     data: list.map((i) => i.name), 
     axisLabel: { fontSize: 1 * rem } 
+    
   },
-  yAxis: { type: "value" },
+  yAxis: { type: "value" , splitLine: { lineStyle: { type: "dashed" } } },
   series: [
     {
       type: "bar",
@@ -169,7 +170,7 @@ const createNguonPhatTrienBarOption = (list: any[], rem: number) => ({
     left: 130, 
     right: 40 
   },
-  xAxis: { type: "value" },
+  xAxis: { type: "value" , splitLine: { lineStyle: { type: "dashed" } }},
   yAxis: { type: "category", 
     data: list.map((i) => i.name).reverse(), 
     axisLabel: { fontSize: 1 * rem } 

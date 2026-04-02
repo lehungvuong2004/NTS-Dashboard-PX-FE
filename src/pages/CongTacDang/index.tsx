@@ -11,7 +11,7 @@ export default function CongTacDang() {
     <div className="flex flex-col gap-6 p-6 min-h-screen">
       <div>
         <h2 className="text-3xl font-bold text-slate-800 uppercase">Công tác Đảng</h2>
-        <p className="text-lg text-slate-500">Thứ Hai, 23/03/2026</p>
+        <p className="text-lg text-slate-500">Quý 1/2026</p>
       </div>
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
@@ -61,51 +61,51 @@ export default function CongTacDang() {
           <Icon icon="lucide:trending-up" className="text-blue-600 w-8 h-8" /> Biến động Đảng viên
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          {/* TỔNG TĂNG */}
-          <div className="bg-[#E9FBF0] p-7 rounded-2xl border-l-[6px] border-[#179341] flex flex-col justify-between shadow-sm ">
-            <div className="flex justify-between items-start">
-              <span className="text-[13px] font-bold text-[#179341] uppercase tracking-wide">TỔNG TĂNG</span>
-              <div className="bg-[#179341] p-1 rounded-md">
-                <Icon icon="solar:graph-up-bold" className="text-white w-6 h-6" />
-              </div>
-            </div>
-            <div className="text-4xl font-bold text-[#179341]">+{data.soLuongDaKetNap + data.soLuongChuyenDen}</div>
-          </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+  {/* TỔNG TĂNG */}
+  <div className="bg-green-100 rounded-xl p-3 text-green-700 relative border-l-4 border-green-700">
+    <Icon 
+      icon="heroicons:arrow-trending-up-solid" 
+      width="1.5rem" height="1.5rem" 
+      className="absolute top-3 right-3 rounded-lg p-1 bg-green-700 text-green-100" 
+    />
+    <div className="text-xs font-bold uppercase">Tổng tăng</div>
+    <div className="text-xl font-bold">+{data.soLuongDaKetNap + data.soLuongChuyenDen}</div>
+  </div>
 
-          {/* TỔNG GIẢM */}
-          <div className="bg-[#FFF1F1] p-7 rounded-2xl border-l-[6px] border-[#DB353A] flex flex-col justify-between shadow-sm h-32">
-            <div className="flex justify-between items-start">
-              <span className="text-[13px] font-bold text-[#DB353A] uppercase tracking-wide">TỔNG GIẢM</span>
-              <div className="bg-[#DB353A] p-1 rounded-md">
-                <Icon icon="solar:graph-down-bold" className="text-white w-6 h-6" />
-              </div>
-            </div>
-            <div className="text-4xl font-bold text-[#DB353A]">-{data.tongGiam}</div>
-          </div>
+  {/* TỔNG GIẢM */}
+  <div className="bg-red-100 rounded-xl p-3 text-red-700 relative border-l-4 border-red-700">
+    <Icon 
+      icon="heroicons:arrow-trending-down-solid" 
+      width="1.5rem" height="1.5rem" 
+      className="absolute top-3 right-3 rounded-lg p-1 bg-red-700 text-red-100" 
+    />
+    <div className="text-xs font-bold uppercase">Tổng giảm</div>
+    <div className="text-xl font-bold">-{data.tongGiam}</div>
+  </div>
 
-          {/* ĐẦU KỲ */}
-          <div className="bg-[#F0F7FF] p-7 rounded-2xl border-l-[6px] border-[#335BB2] flex flex-col justify-between shadow-sm h-32">
-            <div className="flex justify-between items-start">
-              <span className="text-[13px] font-bold text-[#335BB2] uppercase tracking-wide">ĐẦU KỲ</span>
-              <div className="bg-[#335BB2] p-1 rounded-md">
-                <Icon icon="solar:flag-bold" className="text-white w-6 h-6" />
-              </div>
-            </div>
-            <div className="text-4xl font-bold text-[#1E3A8A]">{data.soLuongDauKy?.toLocaleString()}</div>
-          </div>
+  {/* ĐẦU KỲ */}
+  <div className="bg-blue-100 rounded-xl p-3 text-blue-700 relative border-l-4 border-blue-700">
+    <Icon 
+      icon="heroicons:flag-solid" 
+      width="1.5rem" height="1.5rem" 
+      className="absolute top-3 right-3 rounded-lg p-1 bg-blue-700 text-blue-100" 
+    />
+    <div className="text-xs font-bold uppercase">Đầu kỳ</div>
+    <div className="text-xl font-bold">{data.soLuongDauKy?.toLocaleString()}</div>
+  </div>
 
-          {/* CUỐI KỲ */}
-          <div className="bg-[#F0F7FF] p-7 rounded-2xl border-l-[6px] border-[#335BB2] flex flex-col justify-between shadow-sm h-32">
-            <div className="flex justify-between items-start">
-              <span className="text-[13px] font-bold text-[#335BB2] uppercase tracking-wide">CUỐI KỲ</span>
-              <div className="bg-[#335BB2] p-1 rounded-md">
-                <Icon icon="solar:flag-bold" className="text-white w-6 h-6" />
-              </div>
-            </div>
-            <div className="text-4xl font-bold text-[#1E3A8A]">{data.tongSoDangVien?.toLocaleString()}</div>
-          </div>
-        </div>
+  {/* CUỐI KỲ */}
+  <div className="bg-indigo-100 rounded-xl p-3 text-indigo-700 relative border-l-4 border-indigo-700">
+    <Icon 
+      icon="heroicons:bolt-solid" 
+      width="1.5rem" height="1.5rem" 
+      className="absolute top-3 right-3 rounded-lg p-1 bg-indigo-700 text-indigo-100" 
+    />
+    <div className="text-xs font-bold uppercase">Cuối kỳ</div>
+    <div className="text-xl font-bold">{data.tongSoDangVien?.toLocaleString()}</div>
+  </div>
+</div>
         <div className="h-72">{bienDongOption && <ReactECharts option={bienDongOption} style={{ height: "100%" }} />}</div>
       </div>
 
