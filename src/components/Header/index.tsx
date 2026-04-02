@@ -6,7 +6,6 @@ import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHoo
 import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
 import { EResponseStatus } from "../../enums";
-import type { CategoryID } from "../../types";
 
 export default function Header() {
   const [tabs, setTabs] = useState<any[]>([]);
@@ -15,14 +14,14 @@ export default function Header() {
   const { showConfirm } = useConfirmationActions();
   const { logout } = useAuth();
   const isAuthenticated = useIsAuthenticatedSelector();
-  const [activeTab, setActiveTab] = useState<CategoryID>();
+  const [activeTab, setActiveTab] = useState<string>();
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
     (async () => {
       const response = await getDanhMucDashboardList();
       if (response.status === EResponseStatus.SUCCESS) {
-        const danhMucFilterList = response.data.filter((item: any) => item.isHienThi).map((item: any) => ({ id: item.ma as CategoryID, label: item.ten }));
+        const danhMucFilterList = response.data.filter((item: any) => item.isHienThi).map((item: any) => ({ id: item.ma, label: item.ten }));
         const danhMucMap = new Map(danhMucFilterList.map((item: any) => [item.id, item]));
         const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) })).filter((item: any) => item.label !== undefined);
         setTabs(preTabs);
@@ -33,13 +32,13 @@ export default function Header() {
           navigate('/');
           setActiveTab('tong_quan');
         } else {
-          setActiveTab(currentPath.id as CategoryID);
+          setActiveTab(currentPath.id);
         }
       }
     })();
   }, []);
 
-  const selectTab = (tabId: CategoryID) => {
+  const selectTab = (tabId: string) => {
     setActiveTab(tabId);
     navigate(tabs.find((tab) => tab.id === tabId)?.path || '');
   };
