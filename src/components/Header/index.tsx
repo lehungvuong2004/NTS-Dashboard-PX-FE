@@ -66,7 +66,7 @@ export default function Header() {
     <header className="hidden md:flex justify-between items-center gap-4 bg-blue-900 px-8">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
-          <img src="/logo.png" alt="logo" className="w-full h-full object-cover" />
+          {getCurrentInfo().maDonVi === 'xahoahoi' ? <img src="/logo-dang.png" alt="logo" className="w-full h-full object-cover rounded-full" /> : <img src="/logo.png" alt="logo" className="w-full h-full object-cover rounded-full" />}
         </div>
         <div className="flex flex-col">
           <h1 className="text-xl font-bold text-white uppercase">{getCurrentInfo().tenDonVi}</h1>
