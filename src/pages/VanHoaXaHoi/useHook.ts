@@ -107,7 +107,7 @@ const moiTruongItems = [
   { label: "Không vi phạm ra ngoài", thucHien: 4, keHoach: 4 },
 ];
 const createMoiTruongOption = (data: any) => {
-  console.log("🚀 ~ createMoiTruongOption ~ data:", data)
+  // console.log("🚀 ~ createMoiTruongOption ~ data:", data)
   const xAxisData = data.map((item: any) => item.label);
   const yAxisDataKeHoach = data.map((item: any) => item.keHoach);
   const yAxisDataThucHien = data.map((item: any) => item.thucHien);
