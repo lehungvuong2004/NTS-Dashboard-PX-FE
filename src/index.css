@@ -181,7 +181,7 @@ body {
 }
 
 .ticker {
-  animation: ticker 60s linear infinite;
+  animation: ticker 15s linear infinite;
 }
 
 @keyframes ticker {
