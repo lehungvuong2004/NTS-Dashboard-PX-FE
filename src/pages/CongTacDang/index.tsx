@@ -56,31 +56,31 @@ export default function CongTacDang() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
           {/* TỔNG TĂNG */}
-          <div className="bg-green-100 rounded-xl p-3 text-green-700 relative border-l-4 border-green-700">
+          <div className="bg-green-100 rounded-xl p-4 text-green-700 relative border-l-4 border-green-700">
             <Icon icon="heroicons:arrow-trending-up-solid" width="1.5rem" height="1.5rem" className="absolute top-3 right-3 rounded-lg p-1 bg-green-700 text-green-100" />
-            <div className="text-xs font-bold uppercase">Tổng tăng</div>
+            <div className="text-xs font-bold uppercase mb-1">Tổng tăng</div>
             <div className="text-xl font-bold">+{data.soLuongDaKetNap + data.soLuongChuyenDen}</div>
           </div>
 
           {/* TỔNG GIẢM */}
-          <div className="bg-red-100 rounded-xl p-3 text-red-700 relative border-l-4 border-red-700">
+          <div className="bg-red-100 rounded-xl p-4 text-red-700 relative border-l-4 border-red-700">
             <Icon icon="heroicons:arrow-trending-down-solid" width="1.5rem" height="1.5rem" className="absolute top-3 right-3 rounded-lg p-1 bg-red-700 text-red-100" />
-            <div className="text-xs font-bold uppercase">Tổng giảm</div>
+            <div className="text-xs font-bold uppercase mb-1">Tổng giảm</div>
             <div className="text-xl font-bold">-{data.tongGiam}</div>
           </div>
 
           {/* ĐẦU KỲ */}
-          <div className="bg-blue-100 rounded-xl p-3 text-blue-700 relative border-l-4 border-blue-700">
+          <div className="bg-blue-100 rounded-xl p-4 text-blue-700 relative border-l-4 border-blue-700">
             <Icon icon="heroicons:flag-solid" width="1.5rem" height="1.5rem" className="absolute top-3 right-3 rounded-lg p-1 bg-blue-700 text-blue-100" />
-            <div className="text-xs font-bold uppercase">Đầu kỳ</div>
+            <div className="text-xs font-bold uppercase mb-1">Đầu kỳ</div>
             <div className="text-xl font-bold">{data.soLuongDauKy?.toLocaleString()}</div>
           </div>
 
           {/* CUỐI KỲ */}
-          <div className="bg-indigo-100 rounded-xl p-3 text-indigo-700 relative border-l-4 border-indigo-700">
+          <div className="bg-indigo-100 rounded-xl p-5 text-indigo-700 relative border-l-4 border-indigo-700">
             <Icon icon="heroicons:bolt-solid" width="1.5rem" height="1.5rem" className="absolute top-3 right-3 rounded-lg p-1 bg-indigo-700 text-indigo-100" />
-            <div className="text-xs font-bold uppercase">Cuối kỳ</div>
-            <div className="text-xl font-bold">{data.tongSoDangVien?.toLocaleString()}</div>
+            <div className="text-xs font-bold uppercase mb-1">Cuối kỳ</div>
+            <div className="text-xl font-bold ">{data.tongSoDangVien?.toLocaleString()}</div>
           </div>
         </div>
         <div className="h-72">{bienDongOption && <ReactECharts option={bienDongOption} style={{ height: "100%" }} />}</div>
