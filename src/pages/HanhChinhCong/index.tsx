@@ -2,10 +2,10 @@ import { Icon } from "@iconify/react";
 import { useHanhChinhCong } from "./useHook";
 // import { formatNumberVI } from "../../utils";
 import ReactECharts from "echarts-for-react";
-import { createHoSoHanhChinhOption, createBarOption } from "./useHook";
+import {  createBarOption } from "./useHook";
 
 export default function HanhChinhCong() {
-  const { cchcChuyenDoiSoData, tthccList, tthccOption, hoSoHanhChinhData, hoSoHanhChinhOption } = useHanhChinhCong();
+  const { cchcChuyenDoiSoData, tthccList, tthccOption, hoSoHanhChinhData } = useHanhChinhCong();
 
   const renderTTHCC = () => (
     <div className="col-span-1 md:col-span-2 card p-4">
