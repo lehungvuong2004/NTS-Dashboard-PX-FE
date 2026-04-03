@@ -7,55 +7,49 @@ export default function CongTacDang() {
   if (!data) return null;
 
   return (
-    <div className="flex flex-col gap-6 p-6 min-h-screen">
-      <div>
+    <div className="grid grid-cols-12 gap-4">
+      <div className="col-span-12">
         <h2 className="text-3xl font-bold text-slate-800 uppercase">Công tác Đảng</h2>
         <p className="text-lg text-slate-500">Quý 1/2026</p>
       </div>
-      <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
-          <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">
-            <div>
-              <div className="text-xl text-gray-500  font-medium">Tổng số Đảng viên</div>
-              <div className="text-4xl font-bold text-orange-500 mt-1">{data?.tongSoDangVien?.toLocaleString()}</div>
-            </div>
-            <Icon icon="lucide:users" className="text-orange-400 w-8 h-8" />
+      <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
+        <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">
+          <div>
+            <div className="text-xl text-gray-500  font-medium">Tổng số Đảng viên</div>
+            <div className="text-4xl font-bold text-orange-500 mt-1">{data?.tongSoDangVien?.toLocaleString()}</div>
           </div>
-
-          <div className="bg-[#ECF5E7] border border-[#ACCE99] p-5 rounded-2xl flex justify-between items-center shadow-sm">
-            <div>
-              <div className="text-xl text-gray-500  font-medium">Kết nạp</div>
-              <div className="text-4xl font-bold text-green-600 mt-1">{data?.soLuongDaKetNap?.toLocaleString()}</div>
-            </div>
-            <Icon icon="mdi:diploma" className="text-green-500 w-8 h-8" />
-          </div>
-          <div className="bg-[#EBF0FE] border border-[#9CB4D3] p-5 rounded-2xl flex justify-between items-center shadow-sm">
-            <div>
-              <div className="text-xl text-gray-500  font-medium">Nguồn bồi dưỡng</div>
-              <div className="text-4xl font-bold text-blue-600 mt-1">{data?.nguonBoiDuong || 0}</div>
-            </div>
-            <Icon icon="solar:book-bookmark-bold" className="text-blue-500 w-8 h-8" />
-          </div>
-
-          <div className="bg-[#ECF5F4] border border-[#ADCBC8] p-5 rounded-2xl flex justify-between items-center shadow-sm">
-            <div>
-              <div className="text-xl text-gray-500  font-medium">Số lượng chi bộ</div>
-              <div className="text-4xl font-bold text-teal-600 mt-1">{data?.tongSoChiBo || 0}</div>
-            </div>
-            <Icon icon="solar:user-id-bold" className="text-teal-500 w-8 h-8" />
-          </div>
+          <Icon icon="lucide:users" className="text-orange-400 w-8 h-8" />
         </div>
-
-        <div className="col-span-12 lg:col-span-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-          <div className="flex items-center gap-2 mb-4 font-bold text-slate-700 upppercase text-2xl">
-            <Icon icon="mdi:users-group-outline" className="text-blue-600 w-8 h-8" />
-            Tổng số Đảng viên
+        <div className="bg-[#ECF5E7] border border-[#ACCE99] p-5 rounded-2xl flex justify-between items-center shadow-sm">
+          <div>
+            <div className="text-xl text-gray-500  font-medium">Kết nạp</div>
+            <div className="text-4xl font-bold text-green-600 mt-1">{data?.soLuongDaKetNap?.toLocaleString()}</div>
           </div>
-          <div className="h-48">{donutOption && <ReactECharts option={donutOption} style={{ height: "100%" }} />}</div>
+          <Icon icon="mdi:diploma" className="text-green-500 w-8 h-8" />
+        </div>
+        <div className="bg-[#EBF0FE] border border-[#9CB4D3] p-5 rounded-2xl flex justify-between items-center shadow-sm">
+          <div>
+            <div className="text-xl text-gray-500  font-medium">Nguồn bồi dưỡng</div>
+            <div className="text-4xl font-bold text-blue-600 mt-1">{data?.nguonBoiDuong || 0}</div>
+          </div>
+          <Icon icon="solar:book-bookmark-bold" className="text-blue-500 w-8 h-8" />
+        </div>
+        <div className="bg-[#ECF5F4] border border-[#ADCBC8] p-5 rounded-2xl flex justify-between items-center shadow-sm">
+          <div>
+            <div className="text-xl text-gray-500  font-medium">Số lượng chi bộ</div>
+            <div className="text-4xl font-bold text-teal-600 mt-1">{data?.tongSoChiBo || 0}</div>
+          </div>
+          <Icon icon="solar:user-id-bold" className="text-teal-500 w-8 h-8" />
         </div>
       </div>
-
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+      <div className="col-span-12 md:col-span-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+        <div className="flex items-center gap-2 mb-4 font-bold text-slate-700 upppercase text-2xl">
+          <Icon icon="mdi:users-group-outline" className="text-blue-600 w-8 h-8" />
+          Tổng số Đảng viên
+        </div>
+        <div className="h-48">{donutOption && <ReactECharts option={donutOption} style={{ height: "100%" }} />}</div>
+      </div>
+      <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-6 font-bold text-slate-700 upppercase text-2xl">
           <Icon icon="lucide:trending-up" className="text-blue-600 w-8 h-8" /> Biến động Đảng viên
         </div>
@@ -91,24 +85,20 @@ export default function CongTacDang() {
         </div>
         <div className="h-72">{bienDongOption && <ReactECharts option={bienDongOption} style={{ height: "100%" }} />}</div>
       </div>
-
-      <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-12 lg:col-span-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-          <div className="flex items-center gap-2 mb-4 font-bold text-slate-700 upppercase text-2xl">
-            <Icon icon="solar:heart-pulse-2-bold" className="text-blue-600 w-8 h-8" />
-            Cơ cấu tuổi Đảng
-          </div>
-          <div className="h-72">{coCauTuoiOption && <ReactECharts option={coCauTuoiOption} style={{ height: "100%" }} />}</div>
+      <div className="col-span-12 md:col-span-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+        <div className="flex items-center gap-2 mb-4 font-bold text-slate-700 upppercase text-2xl">
+          <Icon icon="solar:heart-pulse-2-bold" className="text-blue-600 w-8 h-8" />
+          Cơ cấu tuổi Đảng
         </div>
-
-        <div className="col-span-12 lg:col-span-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-          <div className="flex items-center gap-2 mb-4 font-bold text-slate-700 upppercase text-2xl">
-            <Icon icon="lucide:book-open" className="text-blue-600 w-8 h-8" /> Nguồn phát triển Đảng viên
-          </div>
-          <div className="h-72">{nguonPhatTrienOption && <ReactECharts option={nguonPhatTrienOption} style={{ height: "100%" }} />}</div>
-        </div>
+        <div className="h-72">{coCauTuoiOption && <ReactECharts option={coCauTuoiOption} style={{ height: "100%" }} />}</div>
       </div>
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+      <div className="col-span-12 md:col-span-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+        <div className="flex items-center gap-2 mb-4 font-bold text-slate-700 upppercase text-2xl">
+          <Icon icon="lucide:book-open" className="text-blue-600 w-8 h-8" /> Nguồn phát triển Đảng viên
+        </div>
+        <div className="h-72">{nguonPhatTrienOption && <ReactECharts option={nguonPhatTrienOption} style={{ height: "100%" }} />}</div>
+      </div>
+      <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-8 font-bold text-slate-800 text-2xl">
           <Icon icon="solar:shield-star-bold" className="text-blue-700 w-8 h-8" /> Đánh giá chung
         </div>
