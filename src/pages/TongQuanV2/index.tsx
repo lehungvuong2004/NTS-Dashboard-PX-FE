@@ -25,16 +25,6 @@ export default function TongQuanV2() {
           <div className="text-xl text-gray-900 text-right">{date}</div>
         </div>
 
-        {/* <div className="col-span-1 md:col-span-3 card flex flex-col gap-2 p-4">
-          <div className="flex items-center justify-between">
-            <div className="h-10 w-10 bg-red-700 rounded-lg flex items-center justify-center">
-              <span className="text-yellow-400 text-4xl">☭</span>
-            </div>
-            <div className="text-gray-500 font-semibold">kết nạp: {data?.congTacDang?.soLuongDaKetNap}/{data?.congTacDang?.chiTieuKetNap}</div>
-          </div>
-          <h3 className="text-lg font-semibold text-gray-600">Công tác Đảng</h3>
-        </div> */}
-
         <div className="col-span-1 md:col-span-3 card p-6">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-10 h-10 bg-red-700 rounded-lg flex items-center justify-center">
@@ -58,9 +48,9 @@ export default function TongQuanV2() {
           <p className="text-lg text-gray-500 mt-1">KH: {formatNumberVI(data?.thuNganSach?.tongSoKeHoach)} {data?.thuNganSach?.donViTinh}</p>
           <div className="mt-2">
             <div className="progress-bar">
-              <div className="progress-fill bg-red-500" style={{ width: `${data?.thuNganSach?.tyLe}%` }}></div>
+              <div className="progress-fill bg-yellow-500" style={{ width: `${data?.thuNganSach?.tyLe}%` }}></div>
             </div>
-            <p className="text-lg text-red-600 mt-1">{formatNumberVI(data?.thuNganSach?.tyLe) }% - Đang tiếp tục</p>
+            <p className="text-lg text-yellow-600 mt-1">{formatNumberVI(data?.thuNganSach?.tyLe) }% - Đang tiếp tục</p>
           </div>
         </div>
 

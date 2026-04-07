@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
-import { useLoadingActions } from "../../features/generral/generralHooks";
+import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
 import { getDashboardQuocPhongAnNinh } from "../../api/dashboardApi";
-import { EDashboardKyDuLieu, EDashboardQuocPhongAnNinh, EDashboardQuocPhongAnNinhLabel, EResponseStatus } from "../../enums";
+import { EDashboardQuocPhongAnNinh, EDashboardQuocPhongAnNinhLabel, EResponseStatus } from "../../enums";
 import { QUALITATIVE_PALETTE } from "../../constants/colors";
 import { getRootFontSizePx } from "../../utils";
 
 export const useQuocPhongAnNinh = () => {
 	const { showLoading, hideLoading } = useLoadingActions();
-  const [kyDuLieu, setKyDuLieu] = useState<any>({ kyDuLieu: EDashboardKyDuLieu.QUY, thoiGianThongKe: '01/2026' });
+  const dataPeriod = useDataPeriodSelector();
 	const [congAnData, setCongAnData] = useState<any>(null);
 	const [soLieuCongAnOption, setSoLieuCongAnOption] = useState<any>(null);
 	const [quanSuOption, setQuanSuOption] = useState<any>(null);
 	useEffect(() => {
 	  (async () => {
 		  showLoading();
-      const response = await getDashboardQuocPhongAnNinh(kyDuLieu.kyDuLieu, kyDuLieu.thoiGianThongKe);
+      const response = await getDashboardQuocPhongAnNinh(dataPeriod.type, dataPeriod.time);
       if (response.status === EResponseStatus.SUCCESS) {
         const soLieuCongAn: any[] = [];
         const quanSuDataTemp = {
@@ -80,9 +80,9 @@ export const useQuocPhongAnNinh = () => {
       }
       hideLoading();
     })();
-  }, [kyDuLieu]);
+  }, [ dataPeriod.type, dataPeriod.time ]);
 
-  return { congAnData, soLieuCongAnOption, quanSuOption, kyDuLieu, setKyDuLieu };
+  return { congAnData, soLieuCongAnOption, quanSuOption };
 };
 
 const createBarChartOption = (data: any[]) => {

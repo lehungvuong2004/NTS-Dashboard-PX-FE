@@ -1,66 +1,67 @@
 import { useEffect, useState } from "react";
 import { formatNumberVI, getRootFontSizePx, roundNumber } from "../../utils";
-import { useLoadingActions } from "../../features/generral/generralHooks";
+import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
 import { BLUE_PURPLE_01 as PhanAnhKienNghiColors } from "../../constants";
-import { EDashboardKyDuLieu, EResponseStatus } from "../../enums";
+import { EResponseStatus } from "../../enums";
 import { getDashboardPhanAnhKhieuNai } from "../../api/dashboardApi";
 
 export const usePhanAnhKhieuNai = () => {
   const { showLoading, hideLoading } = useLoadingActions();
+  const dataPeriod = useDataPeriodSelector();
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
 
-   // phan anh kien nghi mock
-    useEffect(() => {
-      (async () => {
-        showLoading();
-        const response = await getDashboardPhanAnhKhieuNai(EDashboardKyDuLieu.NAM, '2025');
-        if (response.status === EResponseStatus.SUCCESS) {
-          let tong = 0;
-          let daGiaiQuyet = 0;
-          const phanLoaiPhanAnhList = response.data.phan_anh_kien_nghi.map((item: any, index: number) => {
-            tong += item.tong;
-            daGiaiQuyet += item.tre_han_da_giai_quyet + item.dung_han_da_giai_quyet;
-            return {
-              phongBan: item.phong_ban,
-              tong: item.tong,
-              tongString: formatNumberVI(item.tong),
-              color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],
-            }
-          });
-          const tyLe = (daGiaiQuyet / tong) * 100;
-          setPhanAnhKienNghiData({
-            tong,
-            tongString: formatNumberVI(tong),
-            daGiaiQuyet,
-            daGiaiQuyetString: formatNumberVI(daGiaiQuyet),
-            tyLe,
-            tyleString: roundNumber(tyLe, 2),
-            phanLoaiPhanAnhList,
-            phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList , tong),
-          });
+  useEffect(() => {
+    (async () => {
+      showLoading();
+      const response = await getDashboardPhanAnhKhieuNai(dataPeriod.type, dataPeriod.time);
+      if (response.status === EResponseStatus.SUCCESS) {
+        let tong = 0;
+        let daGiaiQuyet = 0;
+        const phanLoaiPhanAnhList = response.data.phan_anh_kien_nghi.map((item: any, index: number) => {
+          tong += item.tong;
+          daGiaiQuyet += item.tre_han_da_giai_quyet + item.dung_han_da_giai_quyet;
+          return {
+            phongBan: item.phong_ban,
+            tong: item.tong,
+            tongString: formatNumberVI(item.tong),
+            color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],
+          }
+        });
+        const tyLe = (daGiaiQuyet / tong) * 100;
+        setPhanAnhKienNghiData({
+          tong,
+          tongString: formatNumberVI(tong),
+          daGiaiQuyet,
+          daGiaiQuyetString: formatNumberVI(daGiaiQuyet),
+          tyLe,
+          tyleString: roundNumber(tyLe, 2),
+          phanLoaiPhanAnhList,
+          phanLoaiPhanAnhOption: createPhanLoaiPhanAnhOption(phanLoaiPhanAnhList , tong),
+        });
 
-          const donThuKhieuNai = {
-            tong: response.data.don_thu_khieu_nai.tong_so,
-            dangXuLy: response.data.don_thu_khieu_nai.dung_han_dang_giai_quyet + response.data.don_thu_khieu_nai.tre_han_dang_giai_quyet,
-            daXuLy: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet + response.data.don_thu_khieu_nai.tre_han_da_giai_quyet,
-            thuocThamQuyen: response.data.don_thu_khieu_nai.don_thuoc_tham_quyen,
-            khongThuocThamQuyen: response.data.don_thu_khieu_nai.don_khong_thuoc_tham_quyen,
-            dangXuLyTrongHan: response.data.don_thu_khieu_nai.dung_han_dang_giai_quyet,
-            dangXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_dang_giai_quyet,
-            daXuLyDungHan: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet,
-            daXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_da_giai_quyet
-          };
-          setKhieuNaiData({
-            ...donThuKhieuNai,
-            khieuNaiOption: createKhieuNaiOption(donThuKhieuNai),
-            barDangXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.dangXuLyTrongHan, donThuKhieuNai.dangXuLyQuaHan, '#56AAE5'),
-            barDaXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.daXuLyDungHan, donThuKhieuNai.daXuLyQuaHan, '#1FAF86'),
-          });
-        }
-        hideLoading();
-      }) ();
-    }, []);
+        const donThuKhieuNai = {
+          tong: response.data.don_thu_khieu_nai.tong_so,
+          dangXuLy: response.data.don_thu_khieu_nai.dung_han_dang_giai_quyet + response.data.don_thu_khieu_nai.tre_han_dang_giai_quyet,
+          daXuLy: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet + response.data.don_thu_khieu_nai.tre_han_da_giai_quyet,
+          thuocThamQuyen: response.data.don_thu_khieu_nai.don_thuoc_tham_quyen,
+          khongThuocThamQuyen: response.data.don_thu_khieu_nai.don_khong_thuoc_tham_quyen,
+          dangXuLyTrongHan: response.data.don_thu_khieu_nai.dung_han_dang_giai_quyet,
+          dangXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_dang_giai_quyet,
+          daXuLyDungHan: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet,
+          daXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_da_giai_quyet
+        };
+        setKhieuNaiData({
+          ...donThuKhieuNai,
+          khieuNaiOption: createKhieuNaiOption(donThuKhieuNai),
+          barDangXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.dangXuLyTrongHan, donThuKhieuNai.dangXuLyQuaHan, '#56AAE5'),
+          barDaXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.daXuLyDungHan, donThuKhieuNai.daXuLyQuaHan, '#1FAF86'),
+        });
+      }
+      hideLoading();
+    }) ();
+  }, [ dataPeriod.type, dataPeriod.time ]);
+  
   return {
     phanAnhKienNghiData,
     khieuNaiData,

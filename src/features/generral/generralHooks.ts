@@ -49,3 +49,10 @@ export const useInfoActions = () => {
   const setInfo = useGenerralStore.getState().setInfo;
   return { setInfo };
 };
+
+export const getCurrentDataPeriod = () => useGenerralStore.getState().dataPeriod;
+export const useDataPeriodSelector = () => useGenerralStore((s) => s.dataPeriod);
+export const useDataPeriodAction = () => {
+  const setDataPeriod = useGenerralStore.getState().setDataPeriod;
+  return { setDataPeriod }
+}
