@@ -71,13 +71,12 @@ export default function KinhTe() {
   );
   const renderDauTuCong = () => {
     const getProgressColor = (value: number) => {
-      if (value >= 80) return "#1BAD6C";
-      if (value >= 50) return "#2F83D7";
-      if (value >= 20) return "#f59e0b";
-      return "#ef4444";
+      if (value >= 80) return "#14B0A3";
+      if (value >= 50) return "#268FEA";
+      if (value >= 20) return "#FFC146";
+      return "#e80d0d";
     };
 
-    const rem = getRootFontSizePx();
 
     return (
       <div className="col-span-2 md:col-span-6 card p-4">

@@ -171,7 +171,8 @@ const createThuNganSachOption = (data: any) => {
 
   const COLOR_KE_HOACH = "#2F83D7";
   const COLOR_THUC_HIEN = "#1BAD6C";
-
+  const BAR_WIDTH = (10 / 12) * rem;
+  const BORDER_RADIUS_VALUE = BAR_WIDTH / 2;
   const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430;
   const isMobile = windowWidth <= 430;
 
@@ -238,9 +239,9 @@ const createThuNganSachOption = (data: any) => {
         type: "bar",
         barWidth: (16 / 12) * rem,
         data: yAxisDataKeHoach,
-        itemStyle: { 
-          color: COLOR_KE_HOACH, 
-          borderRadius: [(2 / 12) * rem, (2 / 12) * rem, 0, 0] 
+        itemStyle: {
+          color: COLOR_KE_HOACH,
+          borderRadius: [BORDER_RADIUS_VALUE, BORDER_RADIUS_VALUE, 0, 0],
         },
       },
       {
@@ -249,8 +250,8 @@ const createThuNganSachOption = (data: any) => {
         barWidth: (16 / 12) * rem,
         data: yAxisDataThucHien,
         itemStyle: {
-          borderRadius: [(2 / 12) * rem, (2 / 12) * rem, 0, 0],
-          color: COLOR_THUC_HIEN, 
+          borderRadius: [BORDER_RADIUS_VALUE, BORDER_RADIUS_VALUE, 0, 0],
+          color: COLOR_THUC_HIEN,
         },
       },
       {
@@ -261,22 +262,23 @@ const createThuNganSachOption = (data: any) => {
         smooth: false,
         symbol: "circle",
         symbolSize: (8 / 12) * rem,
+        
         z: 10,
         itemStyle: {
           color: "#fff",
-          borderColor: COLOR_KE_HOACH, 
+          borderColor: COLOR_KE_HOACH,
           borderWidth: (2 / 12) * rem,
         },
         lineStyle: {
-          width: (2 / 12) * rem,
-          color: COLOR_KE_HOACH, 
+          width: (1 / 12) * rem,
+          color: COLOR_KE_HOACH,
         },
         label: {
           show: true,
           position: "top",
           formatter: "{c}%",
           fontSize: (10 / 12) * rem,
-          fontWeight: "bold",
+          fontWeight: "normal",
           color: "#000",
         },
       },
