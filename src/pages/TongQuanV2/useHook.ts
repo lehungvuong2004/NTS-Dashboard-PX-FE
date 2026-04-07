@@ -60,9 +60,9 @@ export const useTongQuanV2 = () => {
       },
       thuNganSach: {
         tongSoThucHien: 22893,
-        tongSoKeHoach: 87500000,
+        tongSoKeHoach: 87500,
         donViTinh: "triệu",
-        tyLe: 2.6,
+        tyLe: 38.22,
       },
       chiNganSach: {
         tongSoThucHien: 44835,

@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import TimeFilterDropdown from "../../components/TimeFilterDropdown";
 import { useQuocPhongAnNinh } from "./useHook";
-import { EDashboardKyDuLieu } from "../../enums";
 
 const CHART_CONFIG = {
   BAR_HEIGHT: 3,
@@ -11,7 +10,7 @@ const CHART_CONFIG = {
 };
 
 export default function QuocPhongAnNinh() {
-  const { congAnData, soLieuCongAnOption, quanSuOption, setKyDuLieu } = useQuocPhongAnNinh();
+  const { congAnData, soLieuCongAnOption, quanSuOption } = useQuocPhongAnNinh();
 
   const getDynamicHeight = (dataLength: number) => {
     const calculated = dataLength * CHART_CONFIG.BAR_HEIGHT + CHART_CONFIG.BASE_PADDING;
@@ -115,25 +114,7 @@ export default function QuocPhongAnNinh() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <div className="col-span-1 md:col-span-2 flex flex-col">
         <h2 className="text-3xl font-bold text-slate-800">Quốc phòng - An ninh</h2>
-        <TimeFilterDropdown
-          onChange={value => {
-            let thoiGianThongKe = '';
-            if (value.periodType === EDashboardKyDuLieu.NAM) {
-              thoiGianThongKe = value.year.toString();
-            } else if (value.periodType === EDashboardKyDuLieu.QUY) {
-              thoiGianThongKe = `0${value.quarter}/${value.year}`;
-            } else if (value.periodType === EDashboardKyDuLieu.THANG && value.month < 10) {
-              thoiGianThongKe = `0${value.month}/${value.year}`;
-            } else if (value.periodType === EDashboardKyDuLieu.THANG && value.month >= 10) {
-              thoiGianThongKe = `${value.month}/${value.year}`;
-            }
-            setKyDuLieu({ kyDuLieu: value.periodType, thoiGianThongKe })
-        }} initialValue={{
-          periodType: EDashboardKyDuLieu.QUY,
-          year: 2026,
-          quarter: 1,
-          month: 1,
-        }} />
+        <TimeFilterDropdown />
       </div>
       {renderCongAn()}
       {renderQuanSu()}

@@ -181,7 +181,7 @@ body {
 }
 
 .ticker {
-  animation: ticker 30s linear infinite;
+  animation: ticker 20s linear infinite;
 }
 
 @keyframes ticker {
@@ -196,9 +196,22 @@ body {
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
+.progress-bar {
+  height: 8px;
+  background: hsl(220 14% 96%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
 
 /*xóa..............................*/
-.gradient-header {
+/* .gradient-header {
   background: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(220 80% 40%) 100%);
 }
 
@@ -233,64 +246,4 @@ body {
   background: hsl(0 84% 60% / 0.1); 
   border-color: hsl(0 84% 60% / 0.3); 
   color: hsl(0 84% 60%); 
-}
-
-.progress-bar {
-  height: 8px;
-  background: hsl(220 14% 96%);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.5s ease;
-}
-
-.grid-2 { 
-  display: grid; 
-  grid-template-columns: repeat(2, 1fr); 
-  gap: 1rem; 
-}
-
-.grid-3 { 
-  display: grid; 
-  grid-template-columns: repeat(3, 1fr); 
-  gap: 1rem; 
-}
-
-.grid-4 { 
-  display: grid; 
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 1rem; 
-}
-
-.grid-5 { 
-  display: grid; 
-  grid-template-columns: repeat(5, 1fr); 
-  gap: 0.75rem; 
-}
-
-@media (max-width: 768px) {
-  .grid-2, .grid-3, .grid-4, .grid-5 { 
-    grid-template-columns: 1fr; 
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-  .grid-3, .grid-4 { 
-    grid-template-columns: repeat(2, 1fr); 
-  }
-  .grid-5 { 
-    grid-template-columns: repeat(3, 1fr); 
-  }
-}
-
-.tab-content { 
-  display: none; 
-}
-
-.tab-content.active { 
-  display: block; 
-}
+} */

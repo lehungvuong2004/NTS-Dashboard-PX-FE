@@ -1,6 +1,7 @@
 import { usePhanAnhKhieuNai } from "./useHook";
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
+import TimeFilterDropdown from "../../components/TimeFilterDropdown";
 
 export default function PhanAnhKhieuNai() {
   const { phanAnhKienNghiData, khieuNaiData } = usePhanAnhKhieuNai();
@@ -138,7 +139,7 @@ export default function PhanAnhKhieuNai() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="grid-cols-1 md:col-span-2 flex flex-col">
         <h2 className="text-3xl font-bold text-slate-800">Phản ánh - Khiếu nại</h2>
-        <span className="text-lg">Quý 1/2026</span>
+        <TimeFilterDropdown />
       </div>
       {renderPhanAnhKienNghi()}
       {renderKhieuNai()}
