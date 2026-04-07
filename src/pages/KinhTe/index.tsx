@@ -1,164 +1,141 @@
-import { formatNumberVI } from "../../utils";
-import {  useKinhTe } from "./useHook";
+import { formatNumberVI, getRootFontSizePx } from "../../utils";
+import { useKinhTe } from "./useHook";
 import ProgressBarPercent from "../../components/ProgressBarPercent";
-import { Icon } from "@iconify/react";  
+import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useState } from "react";
 export default function KinhTe() {
-  const {
-    overviewData,
-    thuNganSachOption,
-    chiTietThuList,
-    tongDauTuCong,
-    dauTuCongList,
-    handleShowMoreDauTuCong
-  } = useKinhTe();
+  const { overviewData, thuNganSachOption, tongDauTuCong, dauTuCongList, handleShowMoreDauTuCong } = useKinhTe();
 
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
 
   const handleShowMoreDauTuCongAAA = () => {
     setIsShowMoreDauTuCong(false);
     handleShowMoreDauTuCong();
-  }
+  };
 
-  const renderOverview = () => (
-    <>
-      <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
-        <div className="text-gray-600">Kế hoạch năm 2026</div>
-        <div className="text-4xl font-bold text-gray-900">
-          {overviewData?.keHoach ? formatNumberVI(overviewData?.keHoach) + ' ' + overviewData?.keHoachDonViTinh : '---'}
+  const renderOverview = () => {
+    const formatValue = (value: any, unit: any) => {
+      return value ? `${formatNumberVI(value)} ${unit || ""}` : "---";
+    };
+
+    return (
+      <>
+        <div className="col-span-1 md:col-span-2 border p-6 rounded-2xl flex flex-col gap-3 transition-all bg-[#EBF0FE] border-[#9CB4D3]">
+          <div className="flex justify-between items-start">
+            <span className="text-gray-600 font-medium text-sm uppercase tracking-wide">Kế hoạch năm 2026</span>
+            <Icon icon="tabler:clipboard-list-filled" className="text-blue-600 text-4xl" />
+          </div>
+          <div className="text-4xl font-bold text-blue-700">{formatValue(overviewData?.keHoach, overviewData?.keHoachDonViTinh)}</div>
         </div>
-      </div>
-      <div className="col-span-1 md:col-span-2 card p-6 flex flex-col gap-2">
-        <div className="text-gray-600">Thực hiện</div>
-        <div className="text-4xl font-bold text-blue-800/85">{overviewData?.thucHien ? formatNumberVI(overviewData?.thucHien) + ' ' + overviewData?.thucHienDonViTinh : '---'}</div>
-      </div>
-      <div className="col-span-2 md:col-span-2 card p-6 flex justify-between items-end bg-blue-50/50!">
-        <div className="flex flex-col gap-2">
-          <div className="text-gray-600">TỶ LỆ HOÀN THÀNH</div>
-          <div className="text-4xl font-bold text-blue-800/85">{overviewData?.tyLe ?? '---'}%</div>
+
+        <div className="col-span-1 md:col-span-2 border p-6 rounded-2xl flex flex-col gap-3 transition-all bg-[#F2FAF1] border-[#ACCE99]">
+          <div className="flex justify-between items-start">
+            <span className="text-gray-600 font-medium text-sm uppercase tracking-wide">Thực hiện</span>
+            <Icon icon="mdi:clipboard-check" className="text-green-600 text-4xl" />
+          </div>
+          <div className="text-4xl font-bold text-green-600">{formatValue(overviewData?.thucHien, overviewData?.thucHienDonViTinh)}</div>
         </div>
-        <div>
-          <Icon icon="heroicons:arrow-trending-up-solid" width="3rem" height="3rem"
-            className="text-blue-800/85 bg-white rounded-full p-2" />
+
+        <div className="col-span-2 md:col-span-2 border p-6 rounded-2xl flex flex-col gap-3 transition-all bg-[#FCF1E5] border-[#E6C29D]">
+          <div className="flex justify-between items-start">
+            <span className="text-gray-600 font-medium text-sm uppercase tracking-wide">Tỷ lệ hoàn thành</span>
+            <Icon icon="solar:round-graph-bold" className="text-orange-500 text-4xl" />
+          </div>
+          <div className="text-4xl font-bold text-orange-600">{overviewData?.tyLe ?? "---"}%</div>
         </div>
-      </div>
-    </>
-  )
+      </>
+    );
+  };
   const renderThuNganSach = () => (
-    <div className="col-span-2 md:col-span-6 card p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
+    <div className="col-span-2 md:col-span-3 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
+      <div className="flex items-center gap-2 mb-6">
+        <Icon icon="solar:bill-list-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Chi tiết thu ngân sách (Phân tích theo khoản mục)</div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-        <div className="col-span-1 md:col-span-3 min-h-[280px]">
-          {thuNganSachOption != null && <ReactECharts option={thuNganSachOption ?? { series: [] }} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}
-        </div>
-        <div className="col-span-1 md:col-span-2 flex flex-col">
-          {chiTietThuList.map((item: any, index: number) => {
-            let statusTextClass = '';
-            let statusBgClass = '';
-            if (item.status === 'TỐT') {
-              statusTextClass = 'text-green-600';
-              statusBgClass = 'bg-green-50';
-            } else if (item.status === 'CHẬM') {
-              statusTextClass = 'text-red-600';
-              statusBgClass = 'bg-red-50';
-            } else if (item.status === 'THEO DÕI') {
-              statusTextClass = 'text-amber-600';
-              statusBgClass = 'bg-amber-50';
-            }
-            return (
-              <div key={item.label} className={`flex justify-between items-center py-2 ${index !== 0 ? 'border-t border-t-gray-200' : '' }`}>
-                <div className="flex flex-col gap-1">
-                  <div className="font-semibold text-gray-900">{item.label}</div>
-                  <div className="text-sm text-gray-500">{formatNumberVI(item.thucHien)} {item.donViTinh} / {formatNumberVI(item.keHoach)} {item.donViTinh}</div>
-                </div>
-                <div className="flex items-center justify-end gap-2">
-                  <div className={`text-sm font-bold ${statusTextClass}`}>{item.tyLe}%</div>
-                  <div className={`inline-flex w-fit text-xs font-semibold px-2 py-1 rounded-full ${statusTextClass} ${statusBgClass}`}>{item.status}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-1 gap-8">
+        <div className="min-h-[350px] w-full">{thuNganSachOption != null && <ReactECharts option={thuNganSachOption} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}</div>
       </div>
     </div>
-  )
-  const renderDauTuCong = () => (
-    <div className="col-span-2 md:col-span-6 card p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
-        <div className="text-lg font-bold text-gray-900">
-          Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatNumberVI(tongDauTuCong) : '---'})
-        </div>
+  );
+  const renderEmptyCard = () => (
+    <div className="col-span-2 md:col-span-3 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
+      <div className="flex flex-col items-center gap-4 text-gray-300">
+        <Icon icon="solar:Widget-add-bold-duotone" width="3rem" height="3rem" />
+        <span className="font-medium">Dữ liệu phân tích đang được cập nhật...</span>
       </div>
-      <div className="w-full overflow-y-auto">
-        <table className="w-full text-sm">
-          <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
-            <tr>
-              <th className="px-4 py-2 text-left w-200">THÔNG TIN DỰ ÁN</th>
-              <th className="px-4 py-2 text-center">NGÂN SÁCH</th>
-              <th className="px-4 py-2 text-left">TIẾN ĐỘ THI CÔNG</th>
-              <th className="px-4 py-2 text-right min-w-35">TRẠNG THÁI</th>
-            </tr>
-          </thead>
-          <tbody>
-            {dauTuCongList.map((item: any, index: number) => {
-              let badgeTextClass = '';
-              let badgeBgClass = '';
-              if (item.trangThai === 'Đang thực hiện') {
-                badgeTextClass = 'text-blue-700';
-                badgeBgClass = 'bg-blue-50';
-              } else if (item.trangThai === 'Hoàn thành') {
-                badgeTextClass = 'text-emerald-700';
-                badgeBgClass = 'bg-emerald-50';
-              } else if (item.trangThai === 'Chuẩn bị') {
-                badgeTextClass = 'text-amber-700';
-                badgeBgClass = 'bg-amber-50';
-              }
-              return (
-                <tr key={item.tenDuAn} className={index !== 0 ? 'border-t border-gray-100' : ''}>
+
+      <div className="min-h-[350px]"></div>
+    </div>
+  );
+  const renderDauTuCong = () => {
+    const getProgressColor = (value: number) => {
+      if (value >= 80) return "#14B0A3";
+      if (value >= 50) return "#268FEA";
+      if (value >= 20) return "#FFC146";
+      return "#e80d0d";
+    };
+
+
+    return (
+      <div className="col-span-2 md:col-span-6 card p-4">
+        <div className="flex items-center gap-2 mb-4">
+          <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
+          <div className="text-lg font-bold text-gray-900">Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatNumberVI(tongDauTuCong) : "---"})</div>
+        </div>
+
+        <div className="w-full overflow-y-auto">
+          <table className="w-full text-sm">
+            <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
+              <tr>
+                <th className="px-4 py-2 text-left w-200">THÔNG TIN DỰ ÁN</th>
+                <th className="px-4 py-2 text-center">NGÂN SÁCH</th>
+                <th className="px-4 py-2 text-left">TIẾN ĐỘ THI CÔNG</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dauTuCongList.map((item: any, index: number) => (
+                <tr key={item.tenDuAn} className={index !== 0 ? "border-t border-gray-100" : ""}>
                   <td className="flex flex-col gap-0.5 align-middle px-4 py-3">
                     <div className="font-semibold text-gray-900">{item.tenDuAn}</div>
                     <div className="text-xs text-gray-500">{item.linhVuc}</div>
                   </td>
-                  <td className="px-4 py-3 text-center align-middles text-gray-900 font-medium whitespace-nowrap">
+                  <td className="px-4 py-3 text-center align-middle text-gray-900 font-medium whitespace-nowrap">
                     {formatNumberVI(item.nganSach)} {item.donViTinh}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-4">
                       <div className="flex-1">
-                        <ProgressBarPercent value={item.tienDo} color="#2563eb" height={4} />
+                        <ProgressBarPercent value={item.tienDo} color={getProgressColor(item.tienDo)} height={10} />
                       </div>
-                      <div className="w-10 text-right text-sm text-gray-700">{item.tienDo}%</div>
+                      <div className="w-12 text-right text-sm font-bold text-gray-700">{item.tienDo}%</div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right align-middle">
-                    <span className={`inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full ${badgeTextClass} ${badgeBgClass}`}>
-                      {item.trangThai}
-                    </span>
-                  </td>
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        {isShowMoreDauTuCong && <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800" onClick={handleShowMoreDauTuCongAAA}>
-          Xem tất cả 10 dự án đầu tư công →
-        </div>}
+              ))}
+            </tbody>
+          </table>
+
+          {isShowMoreDauTuCong && (
+            <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800" onClick={handleShowMoreDauTuCongAAA}>
+              Xem tất cả dự án đầu tư công →
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  )
+    );
+  };
   return (
-    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      <div className="col-span-2 md:col-span-6 flex flex-col">
+    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0 p-4 bg-slate-50 min-h-screen">
+      <div className="col-span-2 md:col-span-6 flex flex-col mb-2">
         <h2 className="text-3xl font-bold text-slate-800">Kinh tế</h2>
-        <span className="text-lg">Quý 1/2026</span>
+        <span className="text-lg text-gray-500">Quý 1/2026</span>
       </div>
+
       {renderOverview()}
       {renderThuNganSach()}
+      {renderEmptyCard()}
       {renderDauTuCong()}
     </div>
   );
