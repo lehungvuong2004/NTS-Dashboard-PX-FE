@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useLoadingActions } from "../../features/generral/generralHooks";
+import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
 import { getDashboardKinhTe } from "../../api/dashboardApi";
 import { getRootFontSizePx } from "../../utils";
 // import { chiTietThuItems, dauTuCongItems } from "./mock";
 // import { createThuNganSachOption } from "./chart";
 export const useKinhTe = () => {
   const { showLoading, hideLoading } = useLoadingActions();
+  const dataPeriod = useDataPeriodSelector();
   const [overviewData, setOverviewData] = useState<any>(null);
   const [chiTietThuList, setChiTietThuList] = useState<any>([]);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
@@ -17,7 +18,7 @@ export const useKinhTe = () => {
       showLoading();
       // await waitFor(500);
       hideLoading();
-      const response = await getDashboardKinhTe();
+      const response = await getDashboardKinhTe(dataPeriod.type, dataPeriod.time);
       const data = response.data;
       const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
         label: item.loai_danh_muc,
@@ -32,16 +33,16 @@ export const useKinhTe = () => {
         tenDuAn: item.ten_cong_trinh,
         linhVuc: item.linh_vuc,
         nganSach: item.tong_dau_tu,
-        donViTinh: item.tong_dau_tu_don_vi_tinh,
+        // donViTinh: item.tong_dau_tu_don_vi_tinh,
         tienDo: item.tien_do,
         trangThai: item.trang_thai === "tốt" ? "Hoàn thành" : "Đang thực hiện",
       }));
       // lấy overview data
       setOverviewData({
         keHoach: data.tong_quan.du_toan_thu,
-        keHoachDonViTinh: data.tong_quan.du_toan_thu_don_vi_tinh,
+        keHoachDonViTinh: data.tong_quan.don_vi_tinh,
         thucHien: data.tong_quan.thuc_hien_thu,
-        thucHienDonViTinh: data.tong_quan.thuc_hien_thu_don_vi_tinh,
+        thucHienDonViTinh: data.tong_quan.don_vi_tinh,
         tyLe: data.tong_quan.phan_tram,
         keHoachTyLe: 0,
       });
@@ -54,110 +55,14 @@ export const useKinhTe = () => {
       setTongDauTuCong(tongDauTuValue);
       setDauTuCongList(dauTuCongItems);
     })();
-  }, []);
-  const handleShowMoreDauTuCong = () => {
-    const dataThem = [
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Lắp mới tấm đan mương thoát nước ấp 1,2,10 xã Hoà Hội (đã có mương)",
-        linh_vuc: "Các hoạt động kinh tế",
-        tong_dau_tu: 5_846,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Xây mới mương thoát nước ấp 1,2,3,4,5,6,7,10,11 xã Hoà Hội",
-        linh_vuc: "Các hoạt động kinh tế (giao thông)",
-        tong_dau_tu: 40_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Xây mới mương thoát nước ấp 12,13,16,18 xã Hoà Hội",
-        linh_vuc: "Các hoạt động kinh tế (giao thông)",
-        tong_dau_tu: 40_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Nâng cấp đường đất 3-5m thành đường bê tông xi măng hoặc bê tông nhựa ấp 1,3,4,8,9,12,14 xã Hoà Hội",
-        linh_vuc: "Các hoạt động kinh tế (giao thông)",
-        tong_dau_tu: 19_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Nâng cấp đường đất 3-6m thành đường bê tông nhựa và mương thoát nước ấp 2,4,6,8,16,17 xã Hoà Hội",
-        linh_vuc: "Các hoạt động kinh tế (giao thông)",
-        tong_dau_tu: 76_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Nâng cấp đường nhựa và đường BTXM 3-6m đã xuống cấp thành đường BT nhựa và mương thoát nước ấp 2,3,5,11 xã Hoà Hội",
-        linh_vuc: "Các hoạt động kinh tế (giao thông)",
-        tong_dau_tu: 40_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Nâng cấp đường nhựa và đường BTXM 3-6m đã xuống cấp thành đường BT nhựa và mương thoát nước ấp 13,14,15,16,17,18 xã Hoà Hội",
-        linh_vuc: "Các hoạt động kinh tế (giao thông)",
-        tong_dau_tu: 76_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Xây dựng nhà văn hóa dân tộc và cổng chào ấp 5, xã Hòa Hội",
-        linh_vuc: "Văn hóa",
-        tong_dau_tu: 15_870,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-      {
-        id: "3a70a382-069b-4655-98ed-46518db7584e",
-        ten_cong_trinh: "Xây mới nhà văn hóa ấp 2,3,5 và cải tạo sửa chữa nhà văn hóa ấp 6,8,9,12,13,17 xã Hòa Hội",
-        linh_vuc: "Văn hóa",
-        tong_dau_tu: 19_000,
-        tong_dau_tu_don_vi_tinh: "triệu",
-        tien_do: 100,
-        trang_thai: "tốt",
-      },
-    ];
-    setDauTuCongList(() => [
-      ...dauTuCongList,
-      ...dataThem.map((item: any) => ({
-        tenDuAn: item.ten_cong_trinh,
-        linhVuc: item.linh_vuc,
-        nganSach: item.tong_dau_tu,
-        donViTinh: item.tong_dau_tu_don_vi_tinh,
-        tienDo: item.tien_do,
-        trangThai: item.trang_thai === "tốt" ? "Hoàn thành" : "Đang thực hiện",
-      })),
-    ]);
-  };
+  }, [dataPeriod]);
+
   return {
     overviewData,
     thuNganSachOption,
     chiTietThuList,
     tongDauTuCong,
     dauTuCongList,
-    handleShowMoreDauTuCong,
   };
 };
 

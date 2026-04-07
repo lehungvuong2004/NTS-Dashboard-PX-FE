@@ -1,18 +1,23 @@
-import { formatNumberVI, getRootFontSizePx } from "../../utils";
+import { formatNumberVI } from "../../utils";
 import { useKinhTe } from "./useHook";
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 export default function KinhTe() {
-  const { overviewData, thuNganSachOption, tongDauTuCong, dauTuCongList, handleShowMoreDauTuCong } = useKinhTe();
+  const { overviewData, thuNganSachOption, tongDauTuCong, dauTuCongList } = useKinhTe();
 
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
+  const [dauTuCongViewList, setDauTuCongViewList] = useState<any>([]);
 
-  const handleShowMoreDauTuCongAAA = () => {
-    setIsShowMoreDauTuCong(false);
-    handleShowMoreDauTuCong();
-  };
+  useEffect(() => {
+    if (isShowMoreDauTuCong) {
+      setDauTuCongViewList(dauTuCongList.slice(0, 5));
+    } else {
+      setDauTuCongViewList(dauTuCongList);
+    }
+  }, [isShowMoreDauTuCong, dauTuCongList]);
 
   const renderOverview = () => {
     const formatValue = (value: any, unit: any) => {
@@ -47,6 +52,7 @@ export default function KinhTe() {
       </>
     );
   };
+  
   const renderThuNganSach = () => (
     <div className="col-span-2 md:col-span-3 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
       <div className="flex items-center gap-2 mb-6">
@@ -95,7 +101,7 @@ export default function KinhTe() {
               </tr>
             </thead>
             <tbody>
-              {dauTuCongList.map((item: any, index: number) => (
+              {dauTuCongViewList.map((item: any, index: number) => (
                 <tr key={item.tenDuAn} className={index !== 0 ? "border-t border-gray-100" : ""}>
                   <td className="flex flex-col gap-0.5 align-middle px-4 py-3">
                     <div className="font-semibold text-gray-900">{item.tenDuAn}</div>
@@ -117,9 +123,9 @@ export default function KinhTe() {
             </tbody>
           </table>
 
-          {isShowMoreDauTuCong && (
-            <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800" onClick={handleShowMoreDauTuCongAAA}>
-              Xem tất cả dự án đầu tư công →
+          {dauTuCongList.length > 5 && (
+            <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800" onClick={() => setIsShowMoreDauTuCong(!isShowMoreDauTuCong)}>
+              {isShowMoreDauTuCong ? 'Xem tất cả dự án đầu tư công →' : 'Ẩn bớt dự án đầu tư công ←'}
             </div>
           )}
         </div>
@@ -130,7 +136,7 @@ export default function KinhTe() {
     <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0 p-4 bg-slate-50 min-h-screen">
       <div className="col-span-2 md:col-span-6 flex flex-col mb-2">
         <h2 className="text-3xl font-bold text-slate-800">Kinh tế</h2>
-        <span className="text-lg text-gray-500">Quý 1/2026</span>
+        <PeriodFilterDropdown />
       </div>
 
       {renderOverview()}

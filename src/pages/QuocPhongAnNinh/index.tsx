@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import TimeFilterDropdown from "../../components/TimeFilterDropdown";
+import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 import { useQuocPhongAnNinh } from "./useHook";
 
 const CHART_CONFIG = {
@@ -114,7 +114,7 @@ export default function QuocPhongAnNinh() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <div className="col-span-1 md:col-span-2 flex flex-col">
         <h2 className="text-3xl font-bold text-slate-800">Quốc phòng - An ninh</h2>
-        <TimeFilterDropdown />
+        <PeriodFilterDropdown />
       </div>
       {renderCongAn()}
       {renderQuanSu()}

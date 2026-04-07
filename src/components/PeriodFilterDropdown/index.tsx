@@ -75,7 +75,7 @@ const buildDataPeriodFromFilter = (filter: TimeFilterValue): { type: number; tim
   }
 };
 
-export default function TimeFilterDropdown() {
+export default function PeriodFilterDropdown() {
   const dataPeriod = useDataPeriodSelector();
   const { setDataPeriod } = useDataPeriodAction();
 

@@ -3,6 +3,7 @@ import { useHanhChinhCong } from "./useHook";
 // import { formatNumberVI } from "../../utils";
 import ReactECharts from "echarts-for-react";
 import {  createBarOption } from "./useHook";
+import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 
 export default function HanhChinhCong() {
   const { cchcChuyenDoiSoData, tthccList, tthccOption, hoSoHanhChinhData } = useHanhChinhCong();
@@ -50,7 +51,6 @@ export default function HanhChinhCong() {
 
   const renderHoSoHanhChinh = () => {
     const data = hoSoHanhChinhData;
-
     return (
       <div className="col-span-1 p-6 bg-white rounded-2xl shadow-sm flex flex-col gap-4">
         <div className="flex items-center gap-2 mb-2">
@@ -99,6 +99,7 @@ export default function HanhChinhCong() {
       </div>
     );
   };
+
   const renderChuyenDoiSo = () => (
     <div className="col-span-1 md:col-span-1 card p-4">
       <div className="flex items-center gap-2 mb-4">
@@ -171,7 +172,7 @@ export default function HanhChinhCong() {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-2 flex flex-col">
         <h2 className="text-3xl font-bold text-slate-800">Hành chính công</h2>
-        <span className="text-lg">Quý 1/2026</span>
+        <PeriodFilterDropdown />
       </div>
       {renderTTHCC()}
       {renderHoSoHanhChinh()}
