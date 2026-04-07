@@ -169,12 +169,8 @@ const createThuNganSachOption = (data: any) => {
   const yAxisDataThucHien = data.map((item: any) => item.thucHien);
   const yAxisDataTyLe = data.map((item: any) => item.tyLe);
 
-  const getColorByPercent = (value: number) => {
-    if (value >= 80) return "#10b981";
-    if (value >= 50) return "#3b82f6";
-    if (value >= 20) return "#f59e0b";
-    return "#ef4444";
-  };
+  const COLOR_KE_HOACH = "#2F83D7";
+  const COLOR_THUC_HIEN = "#1BAD6C";
 
   const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430;
   const isMobile = windowWidth <= 430;
@@ -193,7 +189,7 @@ const createThuNganSachOption = (data: any) => {
         let html = `${params[0].name}<br/>`;
         params.forEach((p: any) => {
           const unit = p.seriesType === "line" ? "%" : "";
-          const color = typeof p.color === "function" ? p.color(p) : p.color;
+          const color = p.color;
           html += `<span style="display:inline-block;margin-right:0.33rem;border-radius:1rem;width:0.83rem;height:0.83rem;background-color:${color};"></span> ${p.seriesName}: <b>${p.value}</b>${unit}<br/>`;
         });
         return html;
@@ -242,7 +238,10 @@ const createThuNganSachOption = (data: any) => {
         type: "bar",
         barWidth: (16 / 12) * rem,
         data: yAxisDataKeHoach,
-        itemStyle: { color: "#94a3b8", borderRadius: [(2 / 12) * rem, (2 / 12) * rem, 0, 0] },
+        itemStyle: { 
+          color: COLOR_KE_HOACH, 
+          borderRadius: [(2 / 12) * rem, (2 / 12) * rem, 0, 0] 
+        },
       },
       {
         name: "Thực hiện",
@@ -251,10 +250,7 @@ const createThuNganSachOption = (data: any) => {
         data: yAxisDataThucHien,
         itemStyle: {
           borderRadius: [(2 / 12) * rem, (2 / 12) * rem, 0, 0],
-          color: (params: any) => {
-            const percent = data[params.dataIndex].tyLe;
-            return getColorByPercent(percent);
-          },
+          color: COLOR_THUC_HIEN, 
         },
       },
       {
@@ -268,12 +264,12 @@ const createThuNganSachOption = (data: any) => {
         z: 10,
         itemStyle: {
           color: "#fff",
-          borderColor: (params: any) => getColorByPercent(params.value),
+          borderColor: COLOR_KE_HOACH, 
           borderWidth: (2 / 12) * rem,
         },
         lineStyle: {
           width: (2 / 12) * rem,
-          color: "#3b82f6",
+          color: COLOR_KE_HOACH, 
         },
         label: {
           show: true,

@@ -1,11 +1,11 @@
-import { formatNumberVI } from "../../utils";
+import { formatNumberVI, getRootFontSizePx } from "../../utils";
 import { useKinhTe } from "./useHook";
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useState } from "react";
 export default function KinhTe() {
-  const { overviewData, thuNganSachOption, chiTietThuList, tongDauTuCong, dauTuCongList, handleShowMoreDauTuCong } = useKinhTe();
+  const { overviewData, thuNganSachOption, tongDauTuCong, dauTuCongList, handleShowMoreDauTuCong } = useKinhTe();
 
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
 
@@ -70,6 +70,15 @@ export default function KinhTe() {
     </div>
   );
   const renderDauTuCong = () => {
+    const getProgressColor = (value: number) => {
+      if (value >= 80) return "#1BAD6C";
+      if (value >= 50) return "#2F83D7";
+      if (value >= 20) return "#f59e0b";
+      return "#ef4444";
+    };
+
+    const rem = getRootFontSizePx();
+
     return (
       <div className="col-span-2 md:col-span-6 card p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -99,7 +108,7 @@ export default function KinhTe() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-4">
                       <div className="flex-1">
-                        <ProgressBarPercent value={item.tienDo} color="#268FEA" height={10} />
+                        <ProgressBarPercent value={item.tienDo} color={getProgressColor(item.tienDo)} height={10} />
                       </div>
                       <div className="w-12 text-right text-sm font-bold text-gray-700">{item.tienDo}%</div>
                     </div>
