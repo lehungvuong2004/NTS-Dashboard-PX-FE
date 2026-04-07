@@ -152,7 +152,7 @@ export default function KinhTeXaHoi() {
           </tbody>
         </table>
         <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800">
-          Xem tất cả 10 dự án đầu tư công →
+          Xem tất cả dự án đầu tư công →
         </div>
       </div>
     </div>
