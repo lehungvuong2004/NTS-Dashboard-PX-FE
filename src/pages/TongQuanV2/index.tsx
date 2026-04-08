@@ -74,7 +74,7 @@ export default function TongQuanV2() {
             <Icon className="text-blue-600" icon="streamline:investment-selection" width="2rem" height="2rem" />
             <span className="text-2xl font-bold text-gray-900">Đầu tư công</span>
           </div>
-          <p className="text-2xl font-bold text-gray-900">{formatNumberVI(data?.dauTuCong?.tongSoDauTu)} triệu</p>
+          <p className="text-2xl font-bold text-gray-900">{formatNumberVI(data?.dauTuCong?.tongSoDauTu)} {data?.dauTuCong?.donViTinh}</p>
           <p className="text-lg text-gray-500 mt-1">{data?.dauTuCong?.tongSoDuAn} dự án</p>
           <div className="mt-2 pt-2 border-t">
             <p className="text-lg text-blue-600">Đang triển khai lập dự án</p>
@@ -115,7 +115,7 @@ export default function TongQuanV2() {
             <div className="progress-bar">
               <div className="progress-fill bg-green-500" style={{ width: `${data?.phanAnhKienNghi?.tyLePhanAnhDaXuLy ?? 0}%` }}></div>
             </div>
-            <p className="text-lg text-green-600 mt-1">Xử lý: {data?.phanAnhKienNghi?.tyLePhanAnhDaXuLy}%</p>
+            <p className="text-lg text-green-600 mt-1">Xử lý: {data?.phanAnhKienNghi?.tyLePhanAnhDaXuLyText}%</p>
           </div>
         </div>
 

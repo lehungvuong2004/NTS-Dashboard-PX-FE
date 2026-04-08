@@ -23,7 +23,6 @@ export default function KinhTe() {
     const formatValue = (value: any, unit: any) => {
       return value ? `${formatNumberVI(value)} ${unit || ""}` : "---";
     };
-
     return (
       <>
         <div className="col-span-1 md:col-span-2 border p-6 rounded-2xl flex flex-col gap-3 transition-all bg-[#EBF0FE] border-[#9CB4D3]">
@@ -65,6 +64,7 @@ export default function KinhTe() {
       </div>
     </div>
   );
+
   const renderEmptyCard = () => (
     <div className="col-span-2 md:col-span-3 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
       <div className="flex flex-col items-center gap-4 text-gray-300">
@@ -75,6 +75,7 @@ export default function KinhTe() {
       <div className="min-h-[350px]"></div>
     </div>
   );
+
   const renderDauTuCong = () => {
     const getProgressColor = (value: number) => {
       if (value >= 80) return "#14B0A3";
@@ -82,8 +83,6 @@ export default function KinhTe() {
       if (value >= 20) return "#FFC146";
       return "#e80d0d";
     };
-
-
     return (
       <div className="col-span-2 md:col-span-6 card p-4">
         <div className="flex items-center gap-2 mb-4">
@@ -132,13 +131,13 @@ export default function KinhTe() {
       </div>
     );
   };
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0 p-4 bg-slate-50 min-h-screen">
+    <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
       <div className="col-span-2 md:col-span-6 flex flex-col mb-2">
         <h2 className="text-3xl font-bold text-slate-800">Kinh tế</h2>
         <PeriodFilterDropdown />
       </div>
-
       {renderOverview()}
       {renderThuNganSach()}
       {renderEmptyCard()}

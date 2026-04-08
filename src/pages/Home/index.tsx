@@ -10,6 +10,7 @@ import TongQuanHoSoHanhChinh from "../../components/TongQuanPageComponents/TongQ
 import TongQuanPhanAnhKienNghi from "../../components/TongQuanPageComponents/TongQuanPhanAnhKienNghi";
 import TongQuanDanhGiaChung from "../../components/TongQuanPageComponents/TongQuanDanhGiaChung";
 import { ceilDiv, formatNumberVI } from '../../utils';
+import TongQuanV2 from '../TongQuanV2';
 
 export default function Home() {
   const { data, tickerData, time, date, year, updatedTime } = useHome();
@@ -245,7 +246,7 @@ export default function Home() {
   if (getCurrentInfo().maDonVi === 'phuongbinhhunghoa') { // TODO: trường hợp bình hưng hòa
     return phuongBinhHungHoaRender();
   } else if (getCurrentInfo().maDonVi === 'xahoahoi') {
-    return xaHoaHoiRender();
+    return <TongQuanV2 />;
   }
   return defaultRender();
 }

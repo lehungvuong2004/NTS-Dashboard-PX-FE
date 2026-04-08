@@ -1,10 +1,11 @@
-import { useLoadingActions } from "../../features/generral/generralHooks";
+import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
 import { useEffect, useState } from "react";
 import { getDashboardVanHoaXaHoi } from "../../api/dashboardApi";
 import { EResponseStatus } from "../../enums";
 
 export const useVanHoaXaHoi = () => {
   const { showLoading, hideLoading } = useLoadingActions();
+  const dataPeriod = useDataPeriodSelector();
   const [moiTruongData, setMoiTruongData] = useState<any>(null);
   const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
   const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
@@ -13,10 +14,9 @@ export const useVanHoaXaHoi = () => {
   useEffect(() => {
     (async () => {
       showLoading();
-      const response = await getDashboardVanHoaXaHoi(3, '2025');
+      const response = await getDashboardVanHoaXaHoi(dataPeriod.type, dataPeriod.time);
       if (response.status === EResponseStatus.SUCCESS) {
         setVanHoaXaHoiData(response.data.van_hoa_xa_hoi);
-        console.log("🚀 ~ useVanHoaXaHoi ~ response.data.van_hoa_xa_hoi:", response.data.van_hoa_xa_hoi)
       }
       hideLoading();
 
@@ -46,7 +46,7 @@ export const useVanHoaXaHoi = () => {
         });
       setMoiTruongOption(createMoiTruongOption(moiTruongItems));
     })()
-  }, []);
+  }, [dataPeriod.type, dataPeriod.time]);
 
   return {
     vanHoaXaHoiData,

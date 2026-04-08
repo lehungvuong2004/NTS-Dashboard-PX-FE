@@ -1,39 +1,37 @@
 import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
+import { getDashboardHanhChinhCong } from "../../api/dashboardApi";
+import { EResponseStatus } from "../../enums";
+import { useDataPeriodSelector } from "../../features/generral/generralHooks";
 
 export const useHanhChinhCong = () => {
+  const dataPeriod = useDataPeriodSelector();
   const [tthccList, setTthccList] = useState<any>([]);
   const [tthccOption, setTthccOption] = useState<any>(null);
   const [hoSoHanhChinhData, setHoSoHanhChinhData] = useState<any>(null);
   const [hoSoHanhChinhOption, setHoSoHanhChinhOption] = useState<any>(null);
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
   useEffect(() => {
-    const tthccItems = [
-      { loai: "TTHC cung cấp DVC trực tuyến toàn trình", soLuong: 70 },
-      { loai: "TTHC cung cấp DVC trực tuyến một phần", soLuong: 206 },
-      { loai: "TTHC cung cấp DVC chưa cung cấp trực tuyến", soLuong: 0 },
-      { loai: "TTHC phải ban hành quy trình nội bộ", soLuong: 0 },
-      { loai: "Số hoá tài liệu", soLuong: 110 },
-    ];
-    setTthccList(tthccItems);
-    setTthccOption(createTTHCCOption(tthccItems.map((item) => ({ value: item.soLuong, name: item.loai }))));
-
-    setHoSoHanhChinhData({
-      dangXuLy: 1306,
-      daXuLy: 7012,
-      dungHan: 8307,
-      quaHan: 11,
-      // dangXuLy: cchcChuyenDoiSoMock.tongSoNopTrucTuyen, // 1306
-      // daXuLy: cchcChuyenDoiSoMock.tongSoNopTrucTiep, // 7012
-      // dungHan: cchcChuyenDoiSoMock.dungHan, // 8307
-      // quaHan: cchcChuyenDoiSoMock.quaHan,
-    });
-    setHoSoHanhChinhOption(
-      createHoSoHanhChinhOption([
-        { value: 65, name: "Đang giải quyết", color: "#2563eb" },
-        { value: 48, name: "Đã giải quyết", color: "#10b981" },
-      ]),
-    );
+    (async () => {
+      const response = await getDashboardHanhChinhCong(dataPeriod.type, dataPeriod.time);
+      if (response.status === EResponseStatus.SUCCESS) {
+        const tthccItems = response.data.thu_tuc_hanh_chinh.map((item: any) => ({ loai: item.loai_tthc, soLuong: item.so_luong_tiep_nhan }));
+        setTthccList(tthccItems);
+        setTthccOption(createTTHCCOption(tthccItems.map((item: any) => ({ value: item.soLuong, name: item.loai }))));
+        setHoSoHanhChinhData({
+          dangXuLy: response.data.ho_so_hanh_chinh.dang_giai_quyet,
+          daXuLy: response.data.ho_so_hanh_chinh.da_giai_quyet,
+          dungHan: response.data.ho_so_hanh_chinh.dung_han,
+          quaHan: response.data.ho_so_hanh_chinh.tre_han,
+        });
+        setHoSoHanhChinhOption(
+          createHoSoHanhChinhOption([
+            { value: response.data.ho_so_hanh_chinh.dang_giai_quyet, name: "Đang giải quyết", color: "#2563eb" },
+            { value: response.data.ho_so_hanh_chinh.da_giai_quyet, name: "Đã giải quyết", color: "#10b981" },
+          ]),
+        );
+      }
+    })();
 
     // cchc chuyen doi so mock
     setCchcChuyenDoiSoData(
@@ -55,7 +53,8 @@ export const useHanhChinhCong = () => {
             chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
           },
     );
-  }, []);
+  }, [dataPeriod.type, dataPeriod.time]);
+
   return {
     cchcChuyenDoiSoData,
     tthccList,

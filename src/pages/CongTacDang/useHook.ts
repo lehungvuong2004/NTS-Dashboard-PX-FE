@@ -3,8 +3,10 @@ import { getDashboardCongTacDang } from "../../api/dashboardApi";
 import { EResponseStatus, EDashboardNhomDuLieuCongTacDang } from "../../enums";
 import { GOVERNMENT_STYLE_COOL_PALETTE } from "../../constants";
 import { getRootFontSizePx } from "../../utils";
+import { useDataPeriodSelector } from "../../features/generral/generralHooks";
 
 export const useCongTacDang = () => {
+  const dataPeriod = useDataPeriodSelector();
   const rem = getRootFontSizePx();
   const [data, setData] = useState<any>(null);
   const [donutOption, setDonutOption] = useState<any>(null);
@@ -14,7 +16,7 @@ export const useCongTacDang = () => {
 
   useEffect(() => {
     (async () => {
-      const response = await getDashboardCongTacDang();
+      const response = await getDashboardCongTacDang(dataPeriod.type, dataPeriod.time);
       if (response.status === EResponseStatus.SUCCESS) {
         const raw = response.data;
         const coCauList: any[] = [];
@@ -51,7 +53,7 @@ export const useCongTacDang = () => {
         setNguonPhatTrienOption(createNguonPhatTrienBarOption(nguonList, rem));
       }
     })();
-  }, [rem]);
+  }, [rem, dataPeriod.type, dataPeriod.time]);
 
   return { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption };
 };
@@ -82,10 +84,10 @@ const createDonutOption = (list: any[], total: number, rem: number) => ({
   ],
   graphic: {
     type: "text",
-    left: "30%",
+    left: "33%",
     top: "center",
     style: {
-      text: `${total}\nĐảng viên`,
+      text: `${total}`,
       textAlign: "center",
       fill: "#334155",
       fontWeight: "bold",

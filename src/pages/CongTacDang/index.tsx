@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useCongTacDang } from "./useHook";
+import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 
 export default function CongTacDang() {
   const { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption } = useCongTacDang();
@@ -10,7 +11,7 @@ export default function CongTacDang() {
     <div className="grid grid-cols-12 gap-4">
       <div className="col-span-12">
         <h2 className="text-3xl font-bold text-slate-800 uppercase">Công tác Đảng</h2>
-        <p className="text-lg text-slate-500">Quý 1/2026</p>
+        <PeriodFilterDropdown />
       </div>
       <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
         <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">

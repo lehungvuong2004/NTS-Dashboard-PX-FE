@@ -1,4 +1,4 @@
-import { get } from "./httpClient";
+import { get, getWithAuth } from "./httpClient";
 import type { BaseResponse } from "../types";
 import { getCurrentInfo } from "../features/generral/generralHooks";
 
@@ -10,13 +10,13 @@ export const getDanhMucList = async (): Promise<BaseResponse<any>> => {
 
 export const getDashboardQuocPhongAnNinh = async (kyDuLieu: number, thoiGianThongKe: string): Promise<BaseResponse<any>> => {
   const maDonVi = getCurrentInfo().maDonVi;
-  const response = await get<BaseResponse<any>>(`/dashboard/quoc-phong-an-ninh?maDonVi=${maDonVi}&kyDuLieu=${kyDuLieu}&thoiGianThongKe=${thoiGianThongKe}`);
+  const response = await get<BaseResponse<any>>(`/dashboard/quoc-phong-an-ninh?ma_don_vi=${maDonVi}&ky_du_lieu=${kyDuLieu}&thoi_gian_thong_ke=${thoiGianThongKe}`);
   return response;
 }
 
-export const getDashboardCongTacDang = async (): Promise<BaseResponse<any>> => {
+export const getDashboardCongTacDang = async (kyDuLieu: number, thoiGianThongKe: string): Promise<BaseResponse<any>> => {
   const maDonVi = getCurrentInfo().maDonVi;
-  const response = await get<BaseResponse<any>>(`/dashboard/cong-tac-dang?maDonVi=${maDonVi}`);
+  const response = await get<BaseResponse<any>>(`/dashboard/cong-tac-dang?ma_don_vi=${maDonVi}&ky_du_lieu=${kyDuLieu}&thoi_gian_thong_ke=${thoiGianThongKe}`);
   return response;
 }
 
@@ -172,5 +172,41 @@ export const getDashboardKinhTe = async (kyDuLieu: number, thoiGianThongKe: stri
 export const getDashboardPhanAnhKhieuNai = async (kyDuLieu: number, thoiGianThongKe: string): Promise<BaseResponse<any>> => {
   const maDonVi = getCurrentInfo().maDonVi;
   const response = await get<BaseResponse<any>>(`/dashboard/phan-anh-khieu-nai?ma_don_vi=${maDonVi}&ky_du_lieu=${kyDuLieu}&thoi_gian_thong_ke=${thoiGianThongKe}`);
+  return response;
+}
+
+export const getDashboardHanhChinhCong = async (kyDuLieu: number, thoiGianThongKe: string): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await get<BaseResponse<any>>(`/dashboard/hanh-chinh-cong?ma_don_vi=${maDonVi}&ky_du_lieu=${kyDuLieu}&thoi_gian_thong_ke=${thoiGianThongKe}`);
+  return response;
+}
+
+export const getDashboardTongQuanCongTacDang = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/cong-tac-dang?ma_don_vi=${maDonVi}`);
+  return response;
+}
+
+export const getDashboardTongQuanHoSoHanhChinh = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/ho-so-hanh-chinh?ma_don_vi=${maDonVi}`);
+  return response;
+}
+
+export const getDashboardTongQuanPhanAnhKienNghi = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/phan-anh-kien-nghi?ma_don_vi=${maDonVi}`);
+  return response;
+}
+
+export const getDashboardTongQuanAnNinhChinhTri = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/an-ninh-chinh-tri?ma_don_vi=${maDonVi}`);
+  return response;
+}
+
+export const getDashboardTongQuanDauTuCong = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/dau-tu-cong?ma_don_vi=${maDonVi}`);
   return response;
 }
