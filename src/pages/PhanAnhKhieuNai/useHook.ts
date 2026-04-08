@@ -7,14 +7,14 @@ import { getDashboardPhanAnhKhieuNai } from "../../api/dashboardApi";
 
 export const usePhanAnhKhieuNai = () => {
   const { showLoading, hideLoading } = useLoadingActions();
-  const dataPeriod = useDataPeriodSelector();
+  // const dataPeriod = useDataPeriodSelector();
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
   const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
 
   useEffect(() => {
     (async () => {
       showLoading();
-      const response = await getDashboardPhanAnhKhieuNai(dataPeriod.type, dataPeriod.time);
+      const response = await getDashboardPhanAnhKhieuNai(3, '08/2025');
       if (response.status === EResponseStatus.SUCCESS) {
         let tong = 0;
         let daGiaiQuyet = 0;
@@ -60,7 +60,7 @@ export const usePhanAnhKhieuNai = () => {
       }
       hideLoading();
     }) ();
-  }, [ dataPeriod.type, dataPeriod.time ]);
+  }, []);
   
   return {
     phanAnhKienNghiData,

@@ -4,7 +4,7 @@ import ProgressBarPercent from "../../components/ProgressBarPercent";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useEffect, useState } from "react";
-import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
+// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 export default function KinhTe() {
   const { overviewData, thuNganSachOption, tongDauTuCong, dauTuCongList } = useKinhTe();
 
@@ -53,7 +53,7 @@ export default function KinhTe() {
   };
   
   const renderThuNganSach = () => (
-    <div className="col-span-2 md:col-span-3 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
+    <div className="col-span-2 md:col-span-4 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
       <div className="flex items-center gap-2 mb-6">
         <Icon icon="solar:bill-list-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Chi tiết thu ngân sách (Phân tích theo khoản mục)</div>
@@ -65,14 +65,35 @@ export default function KinhTe() {
     </div>
   );
 
-  const renderEmptyCard = () => (
-    <div className="col-span-2 md:col-span-3 card p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
-      <div className="flex flex-col items-center gap-4 text-gray-300">
-        <Icon icon="solar:Widget-add-bold-duotone" width="3rem" height="3rem" />
-        <span className="font-medium">Dữ liệu phân tích đang được cập nhật...</span>
+  const renderMoiTruongOverview = () => (
+    <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
+      <div className="flex-1 relative p-5 rounded-2xl bg-[#EBF0FE] border border-[#9CB4D3] flex flex-col justify-center gap-1">
+        <div className="text-gray-600 text-base">Hộ dân dùng nước sạch</div>
+        <div className="flex items-baseline">
+          <span className="text-5xl font-extrabold text-blue-700">1354</span>
+          <span className="text-base ml-1 text-blue-500">/1736 hộ dân</span>
+        </div>
+        <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">78%</div>
+        <Icon icon="solar:waterdrops-bold" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
       </div>
-
-      <div className="min-h-[350px]"></div>
+      <div className="flex-1 relative p-5 rounded-2xl bg-[#ECF5F4] border border-[#ADCBC8] flex flex-col justify-center gap-1">
+        <div className="text-gray-600 text-base">Cơ sở kiểm tra môi trường</div>
+        <div className="flex items-baseline">
+          <span className="text-5xl font-extrabold text-emerald-700">48</span>
+          <span className="text-base ml-1 text-emerald-500">/48 cơ sở</span>
+        </div>
+        <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">100%</div>
+        <Icon icon="tdesign:building-filled" className="absolute top-4 right-4 text-[#0D887A] w-10 h-10" />
+      </div>
+      <div className="flex-1 relative p-5 rounded-2xl bg-[#F9F6D3] border border-[#EAD671] flex flex-col justify-center gap-1">
+        <div className="text-gray-600 text-base">Thu gom rác thải sinh hoạt</div>
+        <div className="flex items-baseline">
+          <span className="text-5xl font-extrabold text-amber-700">375</span>
+          <span className="text-base ml-1 text-amber-500">/546 tấn</span>
+        </div>
+        <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">68.7%</div>
+        <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E] w-10 h-10" />
+      </div>
     </div>
   );
 
@@ -89,7 +110,6 @@ export default function KinhTe() {
           <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
           <div className="text-lg font-bold text-gray-900">Đầu tư công 2026 - Danh mục dự án ({tongDauTuCong ? formatNumberVI(tongDauTuCong) : "---"})</div>
         </div>
-
         <div className="w-full overflow-y-auto">
           <table className="w-full text-sm">
             <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
@@ -121,7 +141,6 @@ export default function KinhTe() {
               ))}
             </tbody>
           </table>
-
           {dauTuCongList.length > 5 && (
             <div className="px-4 py-3 text-sm font-medium text-blue-700 text-center cursor-pointer hover:text-blue-800" onClick={() => setIsShowMoreDauTuCong(!isShowMoreDauTuCong)}>
               {isShowMoreDauTuCong ? 'Xem tất cả dự án đầu tư công →' : 'Ẩn bớt dự án đầu tư công ←'}
@@ -136,11 +155,11 @@ export default function KinhTe() {
     <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
       <div className="col-span-2 md:col-span-6 flex flex-col mb-2">
         <h2 className="text-3xl font-bold text-slate-800">Kinh tế</h2>
-        <PeriodFilterDropdown />
+        {/* <PeriodFilterDropdown /> */}
       </div>
       {renderOverview()}
       {renderThuNganSach()}
-      {renderEmptyCard()}
+      {renderMoiTruongOverview()}
       {renderDauTuCong()}
     </div>
   );

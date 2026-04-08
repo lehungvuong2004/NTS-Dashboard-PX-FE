@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 import { getDashboardQuocPhongAnNinh } from "../../api/dashboardApi";
 import { EDashboardQuocPhongAnNinh, EDashboardQuocPhongAnNinhLabel, EResponseStatus } from "../../enums";
 import { QUALITATIVE_PALETTE } from "../../constants/colors";
@@ -7,14 +7,14 @@ import { getRootFontSizePx } from "../../utils";
 
 export const useQuocPhongAnNinh = () => {
 	const { showLoading, hideLoading } = useLoadingActions();
-  const dataPeriod = useDataPeriodSelector();
+  // const dataPeriod = useDataPeriodSelector();
 	const [congAnData, setCongAnData] = useState<any>(null);
 	const [soLieuCongAnOption, setSoLieuCongAnOption] = useState<any>(null);
 	const [quanSuOption, setQuanSuOption] = useState<any>(null);
 	useEffect(() => {
 	  (async () => {
 		  showLoading();
-      const response = await getDashboardQuocPhongAnNinh(dataPeriod.type, dataPeriod.time);
+      const response = await getDashboardQuocPhongAnNinh(2, '01/2026');
       if (response.status === EResponseStatus.SUCCESS) {
         const soLieuCongAn: any[] = [];
         const quanSuDataTemp = {
@@ -80,7 +80,7 @@ export const useQuocPhongAnNinh = () => {
       }
       hideLoading();
     })();
-  }, [ dataPeriod.type, dataPeriod.time ]);
+  }, []);
 
   return { congAnData, soLieuCongAnOption, quanSuOption };
 };

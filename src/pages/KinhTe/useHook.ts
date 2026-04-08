@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 import { getDashboardKinhTe } from "../../api/dashboardApi";
 import { getRootFontSizePx } from "../../utils";
 // import { chiTietThuItems, dauTuCongItems } from "./mock";
 // import { createThuNganSachOption } from "./chart";
 export const useKinhTe = () => {
   const { showLoading, hideLoading } = useLoadingActions();
-  const dataPeriod = useDataPeriodSelector();
+  // const dataPeriod = useDataPeriodSelector();
   const [overviewData, setOverviewData] = useState<any>(null);
   const [chiTietThuList, setChiTietThuList] = useState<any>([]);
   const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
@@ -18,7 +18,7 @@ export const useKinhTe = () => {
       showLoading();
       // await waitFor(500);
       hideLoading();
-      const response = await getDashboardKinhTe(dataPeriod.type, dataPeriod.time);
+      const response = await getDashboardKinhTe(2, '01/2026');
       const data = response.data;
       const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
         label: item.loai_danh_muc,
@@ -55,7 +55,7 @@ export const useKinhTe = () => {
       setTongDauTuCong(tongDauTuValue);
       setDauTuCongList(dauTuCongItems);
     })();
-  }, [dataPeriod]);
+  }, []);
 
   return {
     overviewData,

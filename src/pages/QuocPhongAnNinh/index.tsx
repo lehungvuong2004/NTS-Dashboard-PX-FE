@@ -1,7 +1,8 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
+// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 import { useQuocPhongAnNinh } from "./useHook";
+import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 const CHART_CONFIG = {
   BAR_HEIGHT: 3,
@@ -21,7 +22,7 @@ export default function QuocPhongAnNinh() {
     <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6">
       <div className="flex items-center gap-3 mb-6">
         <Icon icon="mdi:police-badge" className="text-blue-600" width="2rem" />
-        <h3 className="font-bold text-slate-900 text-xl">Lĩnh vực Công an</h3>
+        <h3 className="font-bold text-slate-900 text-xl">{getCurrentInfo().maDonVi === 'xahoahoi' ? 'An ninh trật tự' : 'Lĩnh vực công an'}</h3>
       </div>
       <div style={{ height: `${getDynamicHeight(congAnData?.soLieu?.length || 0)}rem` }} className="mb-6">
         {soLieuCongAnOption && <ReactECharts
@@ -59,7 +60,7 @@ export default function QuocPhongAnNinh() {
     <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6">
       <div className="flex items-center gap-3 mb-6">
         <Icon icon="mdi:shield-check" className="text-emerald-600" width="2rem" />
-        <h3 className="font-bold text-slate-900 text-xl">Lĩnh vực Quốc phòng - An ninh</h3>
+        <h3 className="font-bold text-slate-900 text-xl">{getCurrentInfo().maDonVi === 'xahoahoi' ? 'Quân sự địa phương' : 'Lĩnh vực Quốc phòng'}</h3>
       </div>
       <div style={{ height: `${getDynamicHeight(2)}rem` }}>
         {quanSuOption && (
@@ -113,8 +114,8 @@ export default function QuocPhongAnNinh() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       <div className="col-span-1 md:col-span-2 flex flex-col">
-        <h2 className="text-3xl font-bold text-slate-800">Quốc phòng - An ninh</h2>
-        <PeriodFilterDropdown />
+        <h2 className="text-3xl font-bold text-slate-800">{getCurrentInfo().maDonVi === 'xahoahoi' ? 'An ninh trật tự' : 'Quốc phòng - An ninh'}</h2>
+        {/* <PeriodFilterDropdown /> */}
       </div>
       {renderCongAn()}
       {renderQuanSu()}

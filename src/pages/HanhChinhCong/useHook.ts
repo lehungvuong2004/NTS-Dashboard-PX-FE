@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../utils";
 import { getDashboardHanhChinhCong } from "../../api/dashboardApi";
 import { EResponseStatus } from "../../enums";
-import { useDataPeriodSelector } from "../../features/generral/generralHooks";
+// import { useDataPeriodSelector } from "../../features/generral/generralHooks";
 
 export const useHanhChinhCong = () => {
-  const dataPeriod = useDataPeriodSelector();
+  // const dataPeriod = useDataPeriodSelector();
   const [tthccList, setTthccList] = useState<any>([]);
   const [tthccOption, setTthccOption] = useState<any>(null);
   const [hoSoHanhChinhData, setHoSoHanhChinhData] = useState<any>(null);
@@ -13,7 +13,7 @@ export const useHanhChinhCong = () => {
   const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
   useEffect(() => {
     (async () => {
-      const response = await getDashboardHanhChinhCong(dataPeriod.type, dataPeriod.time);
+      const response = await getDashboardHanhChinhCong(3, '01/2026');
       if (response.status === EResponseStatus.SUCCESS) {
         const tthccItems = response.data.thu_tuc_hanh_chinh.map((item: any) => ({ loai: item.loai_tthc, soLuong: item.so_luong_tiep_nhan }));
         setTthccList(tthccItems);
@@ -53,7 +53,7 @@ export const useHanhChinhCong = () => {
             chiTieuKTXH: cchcChuyenDoiSoMock.chiTieuKTXH,
           },
     );
-  }, [dataPeriod.type, dataPeriod.time]);
+  }, []);
 
   return {
     cchcChuyenDoiSoData,

@@ -3,10 +3,10 @@ import { getDashboardCongTacDang } from "../../api/dashboardApi";
 import { EResponseStatus, EDashboardNhomDuLieuCongTacDang } from "../../enums";
 import { GOVERNMENT_STYLE_COOL_PALETTE } from "../../constants";
 import { getRootFontSizePx } from "../../utils";
-import { useDataPeriodSelector } from "../../features/generral/generralHooks";
+// import { useDataPeriodSelector } from "../../features/generral/generralHooks";
 
 export const useCongTacDang = () => {
-  const dataPeriod = useDataPeriodSelector();
+  // const dataPeriod = useDataPeriodSelector();
   const rem = getRootFontSizePx();
   const [data, setData] = useState<any>(null);
   const [donutOption, setDonutOption] = useState<any>(null);
@@ -16,7 +16,7 @@ export const useCongTacDang = () => {
 
   useEffect(() => {
     (async () => {
-      const response = await getDashboardCongTacDang(dataPeriod.type, dataPeriod.time);
+      const response = await getDashboardCongTacDang(3, '01/2026');
       if (response.status === EResponseStatus.SUCCESS) {
         const raw = response.data;
         const coCauList: any[] = [];
@@ -53,7 +53,7 @@ export const useCongTacDang = () => {
         setNguonPhatTrienOption(createNguonPhatTrienBarOption(nguonList, rem));
       }
     })();
-  }, [rem, dataPeriod.type, dataPeriod.time]);
+  }, [rem]);
 
   return { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption };
 };

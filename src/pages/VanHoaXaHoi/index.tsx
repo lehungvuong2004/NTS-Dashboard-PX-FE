@@ -1,12 +1,12 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useVanHoaXaHoi } from "./useHook";
-import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
+// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 export default function VanHoaXaHoi() {
   const { vanHoaXaHoiData, moiTruongData, moiTruongOption, cchcChuyenDoiSoData } = useVanHoaXaHoi();
 
   const renderVanHoaXaHoi = () => (
-    <div className="col-span-1 md:col-span-3 card p-4 space-y-2">
+    <div className="col-span-1 md:col-span-6 card p-4 space-y-2">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Văn hóa - Xã hội</div>
@@ -143,11 +143,11 @@ export default function VanHoaXaHoi() {
     <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-6 flex flex-col">
         <h2 className="text-3xl font-bold text-slate-800">Văn hóa - Xã hội</h2>
-        <PeriodFilterDropdown />
+        {/* <PeriodFilterDropdown /> */}
       </div>
       {false && renderMoiTruongOverview()}
       {false && renderMoiTruongChart()}
-      {renderChuyenDoiSo()}
+      {false && renderChuyenDoiSo()}
       {renderVanHoaXaHoi()}
     </div>
   );
