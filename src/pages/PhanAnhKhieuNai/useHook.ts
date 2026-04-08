@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { formatNumberVI, getRootFontSizePx, roundNumber } from "../../utils";
-import { useDataPeriodSelector, useLoadingActions } from "../../features/generral/generralHooks";
+import { useLoadingActions } from "../../features/generral/generralHooks";
 import { BLUE_PURPLE_01 as PhanAnhKienNghiColors } from "../../constants";
 import { EResponseStatus } from "../../enums";
 import { getDashboardPhanAnhKhieuNai } from "../../api/dashboardApi";
