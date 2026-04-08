@@ -17,18 +17,14 @@ export default function VanHoaXaHoi() {
             <span className="text-gray-600">
               {item.nhiem_vu}{" "}
               <b>
-                ({item.danh_gia} / {item.chi_tieu})
+                ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
               </b>
             </span>
           </div>
-          {item.noi_dung_thuc_hien < 50 && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">Đạt {item.noi_dung_thuc_hien}%</div>}
-          {item.noi_dung_thuc_hien >= 50 && item.noi_dung_thuc_hien < 80 && (
-            <div className="text-orange-700 bg-orange-50 rounded-full border border-orange-700 px-4">Đạt {item.noi_dung_thuc_hien}%</div>
-          )}
-          {item.noi_dung_thuc_hien >= 80 && item.noi_dung_thuc_hien <= 100 && (
-            <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">Đạt {item.noi_dung_thuc_hien}%</div>
-          )}
-          {item.noi_dung_thuc_hien > 100 && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">Vượt {item.noi_dung_thuc_hien - 100}%</div>}
+
+          {item.danh_gia === "Chưa đạt" && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">{item.danh_gia}</div>}
+          {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">{item.danh_gia}</div>}
+          {item.danh_gia === "Chưa đánh giá" && <div className="text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 px-4">{item.danh_gia}</div>}
         </div>
       ))}
     </div>
