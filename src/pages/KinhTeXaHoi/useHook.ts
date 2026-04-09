@@ -23,7 +23,6 @@ export const useKinhTeXaHoi = () => {
   const [moiTruongData, setMoiTruongData] = useState<any>(null);
   const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
   const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
-  const [cchcChuyenDoiSoDataVHXH, setCchcChuyenDoiSoDataVHXH] = useState<any>(null);
 
   // khiếu nại
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
@@ -116,20 +115,20 @@ export const useKinhTeXaHoi = () => {
       }
 
       setCchcChuyenDoiSoData(
-        !cchcChuyenDoiSoDataVHXH
+        !cchcChuyenDoiSoData
           ? null
           : {
-              tongSoHoSo: cchcChuyenDoiSoDataVHXH.tongSoHoSo,
-              tyLeDungHan: cchcChuyenDoiSoDataVHXH.tyLeDungHan,
-              tyLeQuaHan: cchcChuyenDoiSoDataVHXH.tyLeQuaHan,
-              vneidKichHoat: cchcChuyenDoiSoDataVHXH.vneidKichHoat,
-              soHoaHoSo: cchcChuyenDoiSoDataVHXH.soHoaHoSo,
-              dichVuMuc4: cchcChuyenDoiSoDataVHXH.dichVuMuc4,
-              tyLeSoHoa: cchcChuyenDoiSoDataVHXH.tyLeSoHoa,
-              phienCdsCongDong: cchcChuyenDoiSoDataVHXH.phienCdsCongDong,
-              tongSoNopTrucTuyen: cchcChuyenDoiSoDataVHXH.tongSoNopTrucTuyen,
-              tongSoNopTrucTiep: cchcChuyenDoiSoDataVHXH.tongSoNopTrucTiep,
-              chiTieuKTXH: cchcChuyenDoiSoDataVHXH.chiTieuKTXH,
+              tongSoHoSo: cchcChuyenDoiSoData.tongSoHoSo,
+              tyLeDungHan: cchcChuyenDoiSoData.tyLeDungHan,
+              tyLeQuaHan: cchcChuyenDoiSoData.tyLeQuaHan,
+              vneidKichHoat: cchcChuyenDoiSoData.vneidKichHoat,
+              soHoaHoSo: cchcChuyenDoiSoData.soHoaHoSo,
+              dichVuMuc4: cchcChuyenDoiSoData.dichVuMuc4,
+              tyLeSoHoa: cchcChuyenDoiSoData.tyLeSoHoa,
+              phienCdsCongDong: cchcChuyenDoiSoData.phienCdsCongDong,
+              tongSoNopTrucTuyen: cchcChuyenDoiSoData.tongSoNopTrucTuyen,
+              tongSoNopTrucTiep: cchcChuyenDoiSoData.tongSoNopTrucTiep,
+              chiTieuKTXH: cchcChuyenDoiSoData.chiTieuKTXH,
             },
       );
 
@@ -196,11 +195,7 @@ export const useKinhTeXaHoi = () => {
 
     (async () => {
       showLoading();
-      await Promise.all([
-        fetchHanhChinhCongData(),
-        fetchKinhTeData(),
-        fetchVanHoaXaHoi(), 
-        fetchPhanAnhKienNghi()]);
+      (waitFor(1000), await Promise.all([fetchHanhChinhCongData(), fetchKinhTeData(), fetchVanHoaXaHoi(), fetchPhanAnhKienNghi()]));
       hideLoading();
     })();
   }, []);
@@ -208,6 +203,7 @@ export const useKinhTeXaHoi = () => {
     kinhTeOverview,
     thuNganSach,
     dauTuCongList,
+    kinhTetongDauTuCong,
     // hành chính công
     cchcChuyenDoiSoData,
     tthccList,
@@ -218,10 +214,9 @@ export const useKinhTeXaHoi = () => {
     vanHoaXaHoiData,
     moiTruongData,
     moiTruongOption,
-    cchcChuyenDoiSoDataVHXH,
     // phản ánh kiến nghị
     phanAnhKienNghiData,
-    khieuNaiData
+    khieuNaiData,
   };
 };
 const createThuNganSachOption = (data: any) => {
