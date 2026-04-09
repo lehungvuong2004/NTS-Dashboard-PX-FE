@@ -1,9 +1,7 @@
 import { Icon } from "@iconify/react";
 import { useHanhChinhCong } from "./useHook";
-// import { formatNumberVI } from "../../utils";
 import ReactECharts from "echarts-for-react";
 import {  createBarOption } from "./useHook";
-// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 
 export default function HanhChinhCong() {
   const { cchcChuyenDoiSoData, tthccList, tthccOption, hoSoHanhChinhData } = useHanhChinhCong();
@@ -170,10 +168,6 @@ export default function HanhChinhCong() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16 md:mb-0">
-      <div className="col-span-1 md:col-span-2 flex flex-col">
-        <h2 className="text-3xl font-bold text-slate-800">Hành chính công</h2>
-        {/* <PeriodFilterDropdown /> */}
-      </div>
       {renderTTHCC()}
       {renderHoSoHanhChinh()}
       {renderChuyenDoiSo()}

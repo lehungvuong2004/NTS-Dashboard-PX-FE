@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useVanHoaXaHoi } from "./useHook";
-// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 export default function VanHoaXaHoi() {
   const { vanHoaXaHoiData, moiTruongData, moiTruongOption, cchcChuyenDoiSoData } = useVanHoaXaHoi();
 
@@ -21,7 +20,6 @@ export default function VanHoaXaHoi() {
               </b>
             </span>
           </div>
-
           {item.danh_gia === "Chưa đạt" && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">{item.danh_gia}</div>}
           {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">{item.danh_gia}</div>}
           {item.danh_gia === "Chưa đánh giá" && <div className="text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 px-4">{item.danh_gia}</div>}
@@ -137,10 +135,6 @@ export default function VanHoaXaHoi() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      <div className="col-span-1 md:col-span-6 flex flex-col">
-        <h2 className="text-3xl font-bold text-slate-800">Văn hóa - Xã hội</h2>
-        {/* <PeriodFilterDropdown /> */}
-      </div>
       {false && renderMoiTruongOverview()}
       {false && renderMoiTruongChart()}
       {false && renderChuyenDoiSo()}

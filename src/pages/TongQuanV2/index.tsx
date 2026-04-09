@@ -27,8 +27,11 @@ export default function TongQuanV2() {
 
         <div className="col-span-1 md:col-span-3 card p-6">
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-10 h-10 bg-red-700 rounded-lg flex items-center justify-center">
+            {/* <div className="w-10 h-10 bg-red-700 rounded-lg flex items-center justify-center">
               <span className="text-yellow-400 text-3xl">☭</span>
+            </div> */}
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center">
+              <img src="/logo-dang.png" alt="" className="w-full h-full object-cover rounded-lg" />
             </div>
             <span className="text-2xl font-bold text-gray-900">Công tác Đảng</span>
           </div>

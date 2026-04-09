@@ -109,9 +109,6 @@ export const useTongQuanV2 = () => {
           tyLePhanAnhDaXuLy,
           tyLePhanAnhDaXuLyText
         };
-        console.log("🚀 ~ getPhanAnhKienNghiData ~ tongSoPhanAnh:", tongSoPhanAnh)
-        console.log("🚀 ~ getPhanAnhKienNghiData ~ tongSoPhanAnhDaGiaiQuyet:", tongSoPhanAnhDaGiaiQuyet)
-        console.log("🚀 ~ getPhanAnhKienNghiData ~ phanAnhKienNghiData:", phanAnhKienNghiData)
         tickers.push(`✅ Tỷ lệ phản ánh đã xử lý: ${tyLePhanAnhDaXuLyText}%`)
       }
     }

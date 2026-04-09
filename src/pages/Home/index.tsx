@@ -14,14 +14,14 @@ import TongQuanV2 from '../TongQuanV2';
 
 export default function Home() {
   // const { data, tickerData, time, date, year, updatedTime } = useHome();
-  const { data, year, updatedTime } = useHome();
+  const { data, year } = useHome();
   if (data === undefined) console.error("Home: data is not loaded");
 
   const defaultRender = () => (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-1 flex flex-col pr-3 border-r border-white/50">
         <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
-        <span className="text-gray-700">Thời gian cập nhật dữ liệu: {updatedTime}</span>
+        <span className="text-gray-700">Thời gian cập nhật dữ liệu: 08/04/2026 10:07</span>
       </div>
       <div className="col-span-1 md:col-span-2 flex justify-end gap-2 text-base">
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">
@@ -66,7 +66,7 @@ export default function Home() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 md:mb-0">
       <div className="col-span-1 md:col-span-1 flex flex-col pr-3 border-r border-white/50">
         <h2 className="text-2xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
-        <span className="text-gray-700">Thời gian cập nhật dữ liệu: {updatedTime}</span>
+        <span className="text-gray-700">Thời gian cập nhật dữ liệu: 08/04/2026 10:07</span>
       </div>
       <div className="col-span-1 md:col-span-2 flex justify-end gap-2 text-base">
         <div className="flex items-center gap-2 bg-white rounded-full h-8 px-4">
