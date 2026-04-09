@@ -34,7 +34,7 @@ export default function VanHoaXaHoi() {
         <div className="text-gray-600 text-base">Hộ dân dùng nước sạch</div>
         <div className="flex items-baseline">
           <span className="text-5xl font-extrabold text-blue-700">{moiTruongData?.textHoDanDungNuocSach ?? "0/0"}</span>
-          <span className="text-base ml-1 text-blue-500">/{moiTruongData?.tongHoDan ?? "0"} hộ dân</span>
+          <span className="text-base ml-1 text-blue-700"> hộ dân</span>
         </div>
         <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeHoDanDungNuocSach ?? 0}%</div>
         <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
@@ -43,7 +43,7 @@ export default function VanHoaXaHoi() {
         <div className="text-gray-600 text-base">Cơ sở kiểm tra môi trường</div>
         <div className="flex items-baseline">
           <span className="text-5xl font-extrabold text-emerald-700">{moiTruongData?.textCoSoKiemTraMoiTruong ?? "0/0"}</span>
-          <span className="text-base ml-1 text-emerald-500">/{moiTruongData?.tongCoSo ?? "0"} cơ sở</span>
+          <span className="text-base ml-1 text-emerald-700"> cơ sở</span>
         </div>
         <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeCoSoKiemTraMoiTruong ?? 0}%</div>
         <Icon icon="tdesign:building-filled" className="absolute top-4 right-4 text-[#0D887A] w-10 h-10" />
@@ -52,7 +52,7 @@ export default function VanHoaXaHoi() {
         <div className="text-gray-600 text-base">Thu gom rác thải sinh hoạt</div>
         <div className="flex items-baseline">
           <span className="text-5xl font-extrabold text-amber-700">{moiTruongData?.textRacThaiThuGom ?? "0/0"}</span>
-          <span className="text-base ml-1 text-amber-500">/{moiTruongData?.tongRacThai ?? "0"} tấn</span>
+          <span className="text-base ml-1 text-amber-700"> tấn</span>
         </div>
         <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeRacThaiThuGom ?? 0}%</div>
         <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E] w-10 h-10" />

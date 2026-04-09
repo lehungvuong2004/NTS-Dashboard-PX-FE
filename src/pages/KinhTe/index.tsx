@@ -101,7 +101,7 @@ export default function KinhTe() {
           <div className="text-gray-600 text-base">Hộ dân dùng nước sạch</div>
           <div className="flex items-baseline">
             <span className="text-5xl font-extrabold text-blue-700">1354</span>
-            <span className="text-base ml-1 text-blue-500">/1736 hộ dân</span>
+            <span className="text-base ml-1 text-blue-700">/1736 hộ dân</span>
           </div>
           {renderBadge(78)}
           <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
@@ -111,7 +111,7 @@ export default function KinhTe() {
           <div className="text-gray-600 text-base">Cơ sở kiểm tra môi trường</div>
           <div className="flex items-baseline">
             <span className="text-5xl font-extrabold text-emerald-700">48</span>
-            <span className="text-base ml-1 text-emerald-500">/48 cơ sở</span>
+            <span className="text-base ml-1 text-emerald-700">/48 cơ sở</span>
           </div>
           {renderBadge(100)}
           <Icon icon="tdesign:building-filled" className="absolute top-4 right-4 text-[#0D887A] w-10 h-10" />
@@ -122,7 +122,7 @@ export default function KinhTe() {
           <div className="text-gray-600 text-base">Thu gom rác thải sinh hoạt</div>
           <div className="flex items-baseline">
             <span className="text-5xl font-extrabold text-amber-700">375</span>
-            <span className="text-base ml-1 text-amber-500">/546 tấn</span>
+            <span className="text-base ml-1 text-amber-700">/546 tấn</span>
           </div>
           {renderBadge(25)}
           <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E] w-10 h-10" />

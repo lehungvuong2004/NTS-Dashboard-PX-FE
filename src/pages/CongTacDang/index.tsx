@@ -20,8 +20,8 @@ export default function CongTacDang() {
           <div>
             <div className="text-xl text-gray-500 font-medium">Kết nạp</div>
             <div className="text-5xl font-extrabold text-green-600 mt-1 flex items-end gap-2">
-              {data?.soLuongDaKetNap?.toLocaleString()}
-              <span className="text-lg text-gray-500 font-normal">/ {data?.chiTieuKetNap?.toLocaleString()}</span>
+              {data?.soLuongDaKetNap?.toLocaleString()} / {data?.chiTieuKetNap?.toLocaleString()}
+              <span className="text-lg text-gray-500 font-normal">{data?.tyLeDaKetNap?.toFixed(2).toLocaleString()}%</span>
             </div>
           </div>
           <Icon icon="mdi:diploma" className="text-green-500 w-8 h-8" />

@@ -49,7 +49,7 @@ export default function KinhTeXaHoi() {
         </div>
         <div className="flex-1 relative p-6 rounded-2xl border bg-[#FCF1E5] border-[#E6C29D] flex flex-col justify-center gap-1">
           <div className="text-gray-600 text-base">Tỷ lệ hoàn thành</div>
-          <div className="text-4xl font-extrabold text-orange-500">{formatValue(kinhTeOverview?.thucHien, kinhTeOverview?.thucHienDonViTinh)}</div>
+          <div className="text-4xl font-extrabold text-orange-500">{kinhTeOverview?.tyLe ?? "---"}%</div>
           <Icon icon="solar:round-graph-bold" className="absolute top-4 right-4 text-orange-500 w-8 h-8" />
         </div>
       </div>
@@ -303,7 +303,7 @@ export default function KinhTeXaHoi() {
           <div className="text-gray-600 text-base">Hộ dân dùng nước sạch</div>
           <div className="flex items-baseline">
             <span className="text-5xl font-extrabold text-blue-700">{moiTruongData?.textHoDanDungNuocSach ?? "0/0"}</span>
-            <span className="text-base ml-1 text-blue-500">/{moiTruongData?.tongHoDan ?? "0"} hộ dân</span>
+            <span className="text-base ml-1 text-blue-700"> hộ dân</span>
           </div>
           {renderBadge(78)}
           <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
@@ -312,7 +312,7 @@ export default function KinhTeXaHoi() {
           <div className="text-gray-600 text-base">Cơ sở kiểm tra môi trường</div>
           <div className="flex items-baseline">
             <span className="text-5xl font-extrabold text-emerald-700">{moiTruongData?.textCoSoKiemTraMoiTruong ?? "0/0"}</span>
-            <span className="text-base ml-1 text-emerald-500">/{moiTruongData?.tongCoSo ?? "0"} cơ sở</span>
+            <span className="text-base ml-1 text-emerald-700"> cơ sở</span>
           </div>
           {renderBadge(100)}
           <Icon icon="tdesign:building-filled" className="absolute top-4 right-4 text-[#0D887A] w-10 h-10" />
@@ -321,7 +321,7 @@ export default function KinhTeXaHoi() {
           <div className="text-gray-600 text-base">Thu gom rác thải sinh hoạt</div>
           <div className="flex items-baseline">
             <span className="text-5xl font-extrabold text-amber-700">{moiTruongData?.textRacThaiThuGom ?? "0/0"}</span>
-            <span className="text-base ml-1 text-amber-500">/{moiTruongData?.tongRacThai ?? "0"} tấn</span>
+            <span className="text-base ml-1 text-amber-700"> tấn</span>
           </div>
           {renderBadge(25)}
           <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E] w-10 h-10" />

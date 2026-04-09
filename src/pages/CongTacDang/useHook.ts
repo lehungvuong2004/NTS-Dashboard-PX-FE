@@ -35,9 +35,11 @@ export const useCongTacDang = () => {
 
         const nguonBoiDuong = nguonList.reduce((acc: number, item: any) => acc + item.value, 0);
         const tongGiam = (raw.soLuongXinRa || 0) + (raw.soLuongXoaTen || 0) + (raw.soLuongKhaiTru || 0) + (raw.soLuongChuyenDi || 0);
+        const tyLeDaKetNap = raw.chiTieuKetNap > 0 ? (raw.soLuongDaKetNap / raw.chiTieuKetNap) * 100 : 0;
 
         setData({
           ...raw,
+          tyLeDaKetNap,
           tongGiam,
           nguonBoiDuong, 
           danhGia: {
