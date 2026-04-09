@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
-// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 import { useQuocPhongAnNinh } from "./useHook";
 import { getCurrentInfo } from "../../features/generral/generralHooks";
 
@@ -112,11 +111,7 @@ export default function QuocPhongAnNinh() {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-      <div className="col-span-1 md:col-span-2 flex flex-col">
-        <h2 className="text-3xl font-bold text-slate-800">{getCurrentInfo().maDonVi === 'xahoahoi' ? 'An ninh trật tự' : 'Quốc phòng - An ninh'}</h2>
-        {/* <PeriodFilterDropdown /> */}
-      </div>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {renderCongAn()}
       {renderQuanSu()}
     </div>

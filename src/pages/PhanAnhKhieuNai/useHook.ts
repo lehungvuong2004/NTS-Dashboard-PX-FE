@@ -22,7 +22,8 @@ export const usePhanAnhKhieuNai = () => {
           tong += item.tong;
           daGiaiQuyet += item.tre_han_da_giai_quyet + item.dung_han_da_giai_quyet;
           return {
-            phongBan: item.phong_ban,
+            maPhongBan: item.phong_ban,
+            tenPhongBan: item.ten_phong_ban,
             tong: item.tong,
             tongString: formatNumberVI(item.tong),
             color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],

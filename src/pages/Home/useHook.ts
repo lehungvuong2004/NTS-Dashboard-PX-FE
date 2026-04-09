@@ -13,9 +13,6 @@ export const useHome = () => {
   const [updatedTime, setUpdatedTime] = useState<string>('');
 
   useEffect(() => {
-  }, []);
-
-  useEffect(() => {
     // clock
     const updateClock = () => {
       const now = new Date();
@@ -125,7 +122,7 @@ export const useHome = () => {
         ],
       })
    
-      setUpdatedTime('24/03/2026 09:07');
+      setUpdatedTime('08/04/2026 10:07');
       const interval = setInterval(updateClock, 1000);
   
       return () => clearInterval(interval);

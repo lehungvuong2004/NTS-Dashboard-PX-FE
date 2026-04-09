@@ -4,7 +4,6 @@ import ProgressBarPercent from "../../components/ProgressBarPercent";
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useEffect, useState } from "react";
-// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 export default function KinhTe() {
   const { overviewData, thuNganSachOption, tongDauTuCong, dauTuCongList } = useKinhTe();
 
@@ -153,10 +152,6 @@ export default function KinhTe() {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      <div className="col-span-2 md:col-span-6 flex flex-col mb-2">
-        <h2 className="text-3xl font-bold text-slate-800">Kinh tế</h2>
-        {/* <PeriodFilterDropdown /> */}
-      </div>
       {renderOverview()}
       {renderThuNganSach()}
       {renderMoiTruongOverview()}

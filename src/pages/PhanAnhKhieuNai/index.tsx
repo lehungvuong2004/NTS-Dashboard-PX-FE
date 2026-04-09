@@ -1,33 +1,16 @@
 import { usePhanAnhKhieuNai } from "./useHook";
 import { Icon } from "@iconify/react";  
 import ReactECharts from "echarts-for-react";
-// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 
 export default function PhanAnhKhieuNai() {
   const { phanAnhKienNghiData, khieuNaiData } = usePhanAnhKhieuNai();
 
   const renderPhanAnhKienNghi = () => (
-    <div className="col-span-1 bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
-      <div className="flex items-center gap-2 mb-6">
-        <Icon icon="ant-design:message-filled" width="2.4rem" height="2.4rem" className="text-blue-700" />
-        <div className="text-2xl font-bold text-gray-800">Phản ánh kiến nghị</div>
+    <div className="col-span-1 flex flex-col gap-4 bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+      <div className="flex items-center gap-2">
+        <Icon icon="ant-design:message-filled" width="2rem" height="2rem" className="text-blue-700" />
+        <div className="text-xl font-bold text-gray-800">Phản ánh kiến nghị</div>
       </div>
-
-      <div className="flex items-center gap-4 mb-10">
-        <div className="text-gray-500 font-medium text-lg whitespace-nowrap w-20 leading-tight">
-          Phản ánh<br/>đã xử lý
-        </div>
-        <div className="flex-1 h-10 bg-[#DDFEE9] rounded-sm overflow-hidden relative rounded-r-xl">
-          <div 
-            className="h-full bg-[#1BAD6C] transition-all duration-500 rounded-r-xl"
-            style={{ width: `${(phanAnhKienNghiData?.daGiaiQuyet / phanAnhKienNghiData?.tong) * 100}%` }}
-          />
-        </div>
-        <div className="font-bold text-lg text-gray-800 whitespace-nowrap">
-          {phanAnhKienNghiData?.daGiaiQuyet}/{phanAnhKienNghiData?.tong}
-        </div>
-      </div>
-
       <div className="grid grid-cols-12 gap-4 items-center">
         <div className="col-span-7 h-72">
           {phanAnhKienNghiData?.phanLoaiPhanAnhOption && (
@@ -39,14 +22,28 @@ export default function PhanAnhKhieuNai() {
         </div>
         <div className="col-span-5 space-y-5">
           {phanAnhKienNghiData?.phanLoaiPhanAnhList.map((item: any) => (
-            <div key={item.phongBan} className="flex items-center justify-between">
+            <div key={item.maPhongBan} className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="w-4 h-4 rounded-full" style={{ backgroundColor: item.color }}  />
-                <span className="text-gray-600 text-lg">{item.phongBan}</span>
+                <span className="text-gray-600 text-lg">{item.tenPhongBan}</span>
               </div>
               <span className="font-bold text-gray-900 text-lg">{item.tong}</span>
             </div>
           ))}
+        </div>
+      </div>
+      <div className="flex items-center gap-4">
+        <div className="text-gray-500 font-medium text-lg whitespace-nowrap leading-tight">
+          Phản ánh đã xử lý
+        </div>
+        <div className="flex-1 h-10 bg-[#DDFEE9] rounded-sm overflow-hidden relative rounded-r-xl">
+          <div 
+            className="h-full bg-[#1BAD6C] transition-all duration-500 rounded-r-xl"
+            style={{ width: `${(phanAnhKienNghiData?.daGiaiQuyet / phanAnhKienNghiData?.tong) * 100}%` }}
+          />
+        </div>
+        <div className="font-bold text-lg text-gray-800 whitespace-nowrap">
+          {phanAnhKienNghiData?.daGiaiQuyet}/{phanAnhKienNghiData?.tong}
         </div>
       </div>
     </div>
@@ -56,8 +53,8 @@ export default function PhanAnhKhieuNai() {
     return (
       <div className="col-span-1 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-full">
         <div className="flex items-center gap-2 mb-6">
-          <Icon icon="mdi:note-edit" width="2.4rem" height="2.4rem" className="text-blue-800" />
-          <div className="text-2xl font-bold text-gray-900">Đơn thư khiếu nại</div>
+          <Icon icon="mdi:note-edit" width="2rem" height="2rem" className="text-blue-800" />
+          <div className="text-xl font-bold text-gray-900">Đơn thư khiếu nại</div>
         </div>
         <div className="grid grid-cols-2 gap-8">
           <div className="flex flex-col items-center">
@@ -137,10 +134,6 @@ export default function PhanAnhKhieuNai() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="grid-cols-1 md:col-span-2 flex flex-col">
-        <h2 className="text-3xl font-bold text-slate-800">Phản ánh - Khiếu nại</h2>
-        {/* <PeriodFilterDropdown /> */}
-      </div>
       {renderPhanAnhKienNghi()}
       {renderKhieuNai()}
     </div>

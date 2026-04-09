@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useCongTacDang } from "./useHook";
-// import PeriodFilterDropdown from "../../components/PeriodFilterDropdown";
 
 export default function CongTacDang() {
   const { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption } = useCongTacDang();
@@ -9,10 +8,6 @@ export default function CongTacDang() {
 
   return (
     <div className="grid grid-cols-12 gap-4">
-      <div className="col-span-12">
-        <h2 className="text-3xl font-bold text-slate-800 uppercase">Công tác Đảng</h2>
-        {/* <PeriodFilterDropdown /> */}
-      </div>
       <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
         <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>
@@ -105,7 +100,7 @@ export default function CongTacDang() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-8 gap-x-12">
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-green-100 rounded-full flex-shrink-0">
+            <div className="p-3 bg-green-100 rounded-full shrink-0">
               <Icon icon="solar:chat-round-dots-bold" className="text-green-600 w-8 h-8" />
             </div>
             <div>
@@ -116,7 +111,7 @@ export default function CongTacDang() {
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-yellow-100 rounded-full flex-shrink-0">
+            <div className="p-3 bg-yellow-100 rounded-full shrink-0">
               <Icon icon="solar:flag-bold" className="text-yellow-600 w-8 h-8" />
             </div>
             <div>
@@ -128,7 +123,7 @@ export default function CongTacDang() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-purple-100 rounded-full flex-shrink-0">
+            <div className="p-3 bg-purple-100 rounded-full shrink-0">
               <Icon icon="solar:clipboard-list-bold" className="text-purple-600 w-8 h-8" />
             </div>
             <div>
