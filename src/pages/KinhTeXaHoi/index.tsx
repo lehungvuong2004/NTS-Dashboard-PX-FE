@@ -19,7 +19,7 @@ export default function KinhTeXaHoi() {
     khieuNaiData,
     phanAnhKienNghiData,
     moiTruongOption,
-    kinhTetongDauTuCong
+    kinhTetongDauTuCong,
   } = useKinhTeXaHoi();
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
   const [dauTuCongViewList, setDauTuCongViewList] = useState<any>([]);
@@ -39,23 +39,17 @@ export default function KinhTeXaHoi() {
       <div className="flex gap-4">
         <div className="flex-1 relative p-6 rounded-2xl border bg-[#EBF0FE] border-[#9CB4D3] flex flex-col justify-center gap-1">
           <div className="text-gray-600 text-base">Kế hoạch năm 2026</div>
-          <div className="text-4xl font-extrabold text-blue-700">
-            {formatValue(kinhTeOverview?.keHoach, kinhTeOverview?.keHoachDonViTinh)}
-          </div>
+          <div className="text-5xl font-extrabold text-blue-700">{formatValue(kinhTeOverview?.keHoach, kinhTeOverview?.keHoachDonViTinh)}</div>
           <Icon icon="tabler:clipboard-list-filled" className="absolute top-4 right-4 text-[#2663EB] w-8 h-8" />
         </div>
         <div className="flex-1 relative p-6 rounded-2xl border bg-[#F2FAF1] border-[#ACCE99] flex flex-col justify-center gap-1">
           <div className="text-gray-600 text-base">Thực hiện</div>
-          <div className="text-4xl font-extrabold text-green-600">
-            {formatValue(kinhTeOverview?.thucHien, kinhTeOverview?.thucHienDonViTinh)}
-          </div>
+          <div className="text-5xl font-extrabold text-green-600">{formatValue(kinhTeOverview?.thucHien, kinhTeOverview?.thucHienDonViTinh)}</div>
           <Icon icon="mdi:clipboard-check" className="absolute top-4 right-4 text-green-600 w-8 h-8" />
         </div>
         <div className="flex-1 relative p-6 rounded-2xl border bg-[#FCF1E5] border-[#E6C29D] flex flex-col justify-center gap-1">
           <div className="text-gray-600 text-base">Tỷ lệ hoàn thành</div>
-          <div className="text-4xl font-extrabold text-orange-500">
-            {formatValue(kinhTeOverview?.thucHien, kinhTeOverview?.thucHienDonViTinh)}
-          </div>
+          <div className="text-5xl font-extrabold text-orange-500">{formatValue(kinhTeOverview?.thucHien, kinhTeOverview?.thucHienDonViTinh)}</div>
           <Icon icon="solar:round-graph-bold" className="absolute top-4 right-4 text-orange-500 w-8 h-8" />
         </div>
       </div>
