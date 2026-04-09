@@ -19,6 +19,7 @@ export default function KinhTeXaHoi() {
     khieuNaiData,
     phanAnhKienNghiData,
     moiTruongOption,
+    kinhTetongDauTuCong
   } = useKinhTeXaHoi();
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
   const [dauTuCongViewList, setDauTuCongViewList] = useState<any>([]);
@@ -85,7 +86,7 @@ export default function KinhTeXaHoi() {
       <div className="col-span-2 md:col-span-6 card p-4">
         <div className="flex items-center gap-2 mb-4">
           <Icon icon="hugeicons:money-02" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
-          <div className="text-lg font-bold text-gray-900">Đầu tư công 2026 - Danh mục dự án ({kinhTeOverview ? formatNumberVI(kinhTeOverview) : "---"})</div>
+          <div className="text-lg font-bold text-gray-900">Đầu tư công 2026 - Danh mục dự án ({kinhTeOverview ? formatNumberVI(kinhTetongDauTuCong) : "---"})</div>
         </div>
         <div className="w-full overflow-y-auto">
           <table className="w-full text-sm">
