@@ -12,28 +12,31 @@ export default function CongTacDang() {
         <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>
             <div className="text-xl text-gray-500  font-medium">Tổng số Đảng viên</div>
-            <div className="text-4xl font-bold text-orange-500 mt-1">{data?.tongSoDangVien?.toLocaleString()}</div>
+            <div className="text-5xl font-extrabold text-orange-500 mt-1">{data?.tongSoDangVien?.toLocaleString()}</div>
           </div>
           <Icon icon="lucide:users" className="text-orange-400 w-8 h-8" />
         </div>
         <div className="bg-[#ECF5E7] border border-[#ACCE99] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>
-            <div className="text-xl text-gray-500  font-medium">Kết nạp</div>
-            <div className="text-4xl font-bold text-green-600 mt-1">{data?.soLuongDaKetNap?.toLocaleString()}</div>
+            <div className="text-xl text-gray-500 font-medium">Kết nạp</div>
+            <div className="text-5xl font-extrabold text-green-600 mt-1 flex items-end gap-2">
+              {data?.soLuongDaKetNap?.toLocaleString()}
+              <span className="text-lg text-gray-500 font-normal">/ {data?.chiTieuKetNap?.toLocaleString()}</span>
+            </div>
           </div>
           <Icon icon="mdi:diploma" className="text-green-500 w-8 h-8" />
         </div>
         <div className="bg-[#EBF0FE] border border-[#9CB4D3] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>
             <div className="text-xl text-gray-500  font-medium">Nguồn bồi dưỡng</div>
-            <div className="text-4xl font-bold text-blue-600 mt-1">{data?.nguonBoiDuong || 0}</div>
+            <div className="text-5xl font-extrabold text-blue-600 mt-1">{data?.nguonBoiDuong || 0}</div>
           </div>
           <Icon icon="solar:book-bookmark-bold" className="text-blue-500 w-8 h-8" />
         </div>
         <div className="bg-[#ECF5F4] border border-[#ADCBC8] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>
             <div className="text-xl text-gray-500  font-medium">Số lượng chi bộ</div>
-            <div className="text-4xl font-bold text-teal-600 mt-1">{data?.tongSoChiBo || 0}</div>
+            <div className="text-5xl font-extrabold text-teal-600 mt-1">{data?.tongSoChiBo || 0}</div>
           </div>
           <Icon icon="solar:user-id-bold" className="text-teal-500 w-8 h-8" />
         </div>
