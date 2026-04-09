@@ -195,10 +195,16 @@ export const useKinhTeXaHoi = () => {
 
     (async () => {
       showLoading();
-      (waitFor(1000), await Promise.all([fetchHanhChinhCongData(), fetchKinhTeData(), fetchVanHoaXaHoi(), fetchPhanAnhKienNghi()]));
+      await Promise.all([
+        fetchHanhChinhCongData(),
+        fetchKinhTeData(),
+        fetchVanHoaXaHoi(),
+        fetchPhanAnhKienNghi()
+      ]);
       hideLoading();
     })();
   }, []);
+
   return {
     kinhTeOverview,
     thuNganSach,
