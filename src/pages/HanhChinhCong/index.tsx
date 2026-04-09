@@ -13,7 +13,7 @@ export default function HanhChinhCong() {
         <div className="text-lg font-bold text-gray-900">Thủ tục hành chính</div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-        <div className="col-span-1 md:col-span-3 min-h-[280px]">
+        <div className="col-span-1 md:col-span-3 h-60">
           {tthccOption != null && <ReactECharts option={tthccOption ?? { series: [] }} opts={{ renderer: "canvas" }} style={{ height: "100%", width: "100%" }} />}
         </div>
         <div className="col-span-1 md:col-span-2 flex flex-col">

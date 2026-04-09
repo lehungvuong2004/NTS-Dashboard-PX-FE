@@ -30,7 +30,6 @@ export const useKinhTeXaHoi = () => {
 
   useEffect(() => {
     // kinh te
-
     const fetchKinhTeData = async () => {
       const response = await getDashboardKinhTe(2, "01/2026");
       const data = response.data;
@@ -66,6 +65,7 @@ export const useKinhTeXaHoi = () => {
       setKinhTeTongDauTuCong(tongDauTuValue);
       setDauTuCongList(dauTuCongItems);
     };
+
     // hành chính công
     const fetchHanhChinhCongData = async () => {
       const response = await getDashboardHanhChinhCong(3, "01/2026");
@@ -155,7 +155,8 @@ export const useKinhTeXaHoi = () => {
           tong += item.tong;
           daGiaiQuyet += item.tre_han_da_giai_quyet + item.dung_han_da_giai_quyet;
           return {
-            phongBan: item.phong_ban,
+            maphongBan: item.phong_ban,
+            tenPhongBan: item.ten_phong_ban,
             tong: item.tong,
             tongString: formatNumberVI(item.tong),
             color: PhanAnhKienNghiColors[index % PhanAnhKienNghiColors.length],
@@ -547,6 +548,8 @@ const cchcChuyenDoiSoMock = {
   phienCdsCongDong: 3,
   tongSoNopTrucTuyen: 1306,
   tongSoNopTrucTiep: 7012,
+  tongSoXuLyDungHan: 193,
+  tongSoXuLyQuaHan: 4,
   chiTieuKTXH: ["Hộ gia đình văn hóa: 34.711/34.879 (99,5%)", "Khu phố văn hóa: 91/92 (98,9%)", "Thu gom rác: 100%"],
 };
 

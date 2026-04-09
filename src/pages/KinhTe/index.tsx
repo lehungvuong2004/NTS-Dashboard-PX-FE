@@ -65,31 +65,31 @@ export default function KinhTe() {
   );
 
   const renderMoiTruongOverview = () => {
-    const getStatusConfig = (percent) => {
+    const getStatusConfig = (percent: number) => {
       if (percent < 30) {
         return {
-          className: "bg-red-400 text-red-600 border-red-200",
+          className: "bg-red-50 text-red-700 border-red-400",
         };
       }
       if (percent < 50) {
         return {
-          className: "bg-orange-300 text-orange-600 border-orange-200",
+          className: "bg-orange-50 text-orange-700 border-orange-400",
         };
       }
       if (percent < 80) {
         return {
-          className: "bg-yellow-200 text-yellow-600 border-yellow-200",
+          className: "bg-yellow-50 text-yellow-700 border-yellow-400",
         };
       }
       return {
-        className: "bg-green-200 text-green-600 border-green-200",
+        className: "bg-green-50 text-green-700 border-green-400",
       };
     };
     const renderBadge = (percent: any) => {
       const config = getStatusConfig(percent);
       return (
-        <div className={`self-start px-2 py-0.5 rounded-full text-lg font-bold border ${config.className}`}>
-          {percent}% {config.label}
+        <div className={`self-start px-4 py-1 rounded-full text-base font-bold ${config.className}`}>
+          {percent}%
         </div>
       );
     };
@@ -104,7 +104,7 @@ export default function KinhTe() {
             <span className="text-base ml-1 text-blue-500">/1736 hộ dân</span>
           </div>
           {renderBadge(78)}
-          <Icon icon="solar:waterdrops-bold" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
+          <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
         </div>
 
         <div className="flex-1 relative p-5 rounded-2xl bg-[#ECF5F4] border border-[#ADCBC8] flex flex-col justify-center gap-1">

@@ -37,7 +37,7 @@ export default function VanHoaXaHoi() {
           <span className="text-base ml-1 text-blue-500">/{moiTruongData?.tongHoDan ?? "0"} hộ dân</span>
         </div>
         <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeHoDanDungNuocSach ?? 0}%</div>
-        <Icon icon="solar:waterdrops-bold" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
+        <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
       </div>
       <div className="flex-1 relative p-5 rounded-2xl bg-[#ECF5F4] border border-[#ADCBC8] flex flex-col justify-center gap-1">
         <div className="text-gray-600 text-base">Cơ sở kiểm tra môi trường</div>
