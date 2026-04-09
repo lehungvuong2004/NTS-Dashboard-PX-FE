@@ -7,12 +7,12 @@ export default function TongQuanChiNganSach() {
   if (data === undefined) console.error("TongQuanChiNganSach: data is not loaded");
 
   return (
-    <div className="h-full card p-4">
+    <div className="flex flex-col gap-4 h-full card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
         <span className="text-2xl font-bold text-gray-900">Chi ngân sách <span className="text-base font-normal italic">(triệu VNĐ)</span></span>
       </div>
-      <div className="flex gap-4 items-center">
+      <div className="flex gap-4 items-center flex-1">
         <div className="h-58 w-60">
           {chartOption != null && <ReactECharts
             option={chartOption ?? { series: [] }}

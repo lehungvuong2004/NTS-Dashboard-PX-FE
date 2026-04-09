@@ -1,38 +1,37 @@
 import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../../utils";
+import { getDashboardTongQuanDauTuCong } from "../../../api/dashboardApi";
+import { EResponseStatus } from "../../../enums";
+import { BLUE_PURPLE_01 as COLORS } from "../../../constants";
 
 export const useTongQuanDauTuCong = () => {
   const [data, setData] = useState<any>(null);
   const [chartOption, setChartOption] = useState<any>(null);
 
-  useEffect(() => { (async () => {
-    setData(null);
-    // TODO: Get data from API
-    
-    // lấy dữ liệu kinh tế - xã hội
-    setChartOption(createChartOption([
-      {
-        value: 1,
-        name: "Đang thực hiện",
-        color: "#22d3ee",
-      },
-      {
-        value: 2,
-        name: "Đang nghiệm thu",
-        color: "#3b82f6",
-      },
-      {
-        value: 1,
-        name: "Đang thẩm định",
-        color: "#8b5cf6",
-      },
-      {
-        value: 8,
-        name: "Đang lập trình duyệt dự án",
-        color: "#7c3aed",
-      },
-    ]));
-  })() }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await getDashboardTongQuanDauTuCong();
+      if (response.status === EResponseStatus.SUCCESS) {
+        response.data.chiTiet = [
+          { trangThai: "Đang thực hiện", soDuAn: 1 },
+          { trangThai: "Đang nghiệm thu", soDuAn: 2 },
+          { trangThai: "Đang thẩm định", soDuAn: 1 },
+          { trangThai: "Đang lập trình duyệt dự án", soDuAn: 8 },
+        ];
+        const chiTiet = response.data.chiTiet.map((item: any, index: number) => ({ value: item.soDuAn, name: item.trangThai, color: COLORS[index % COLORS.length] }));
+        setData({
+          tongSoDauTu: response.data.tongMucDauTu,
+          donViTinh: "triệu", // response.data.donViTinh,
+          tongSoDuAn: response.data.tongDuAn,
+          chiTiet,
+        });
+        setChartOption(createChartOption(chiTiet));
+      }
+    }
+    (async () => {
+      fetchData();
+    })();
+  }, []);
 
   return { data, chartOption }
 }
