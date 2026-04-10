@@ -237,28 +237,27 @@ export default function KinhTeXaHoi() {
   );
 
   const renderVanHoaXaHoi = () => (
-    <div className="h-full bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+    <div className="h-full flex flex-col gap-2 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
         <div className="text-lg font-bold text-gray-900">Văn hóa - Xã hội</div>
       </div>
-      {vanHoaXaHoiData &&
-        vanHoaXaHoiData.map((item: any) => (
-          <div key={item.id} className="flex items-center justify-between">
-            <div className="flex flex-col gap-2">
-              <span className="text-gray-600">
-                {item.nhiem_vu}{" "}
-                <b>
-                  ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
-                </b>
-              </span>
-            </div>
-
-            {item.danh_gia === "Chưa đạt" && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">{item.danh_gia}</div>}
-            {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">{item.danh_gia}</div>}
-            {item.danh_gia === "Chưa đánh giá" && <div className="text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 px-4">{item.danh_gia}</div>}
+      {vanHoaXaHoiData && vanHoaXaHoiData.map((item: any) => (
+        <div key={item.id} className="flex items-center justify-between">
+          <div className="flex flex-col gap-2">
+            <span className="text-gray-600">
+              {item.nhiem_vu}{" "}
+              <b>
+                ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
+              </b>
+            </span>
           </div>
-        ))}
+
+          {item.danh_gia === "Chưa đạt" && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">{item.danh_gia}</div>}
+          {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">{item.danh_gia}</div>}
+          {item.danh_gia === "Chưa đánh giá" && <div className="text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 px-4">{item.danh_gia}</div>}
+        </div>
+      ))}
     </div>
   );
 
