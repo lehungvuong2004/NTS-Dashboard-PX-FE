@@ -7,33 +7,30 @@ import { EResponseStatus } from "../../enums";
 export const useKinhTeXaHoi = () => {
   const { showLoading, hideLoading } = useLoadingActions();
   // kinh tế
-  const [kinhTeOverview, setKinhTeOverview] = useState<any>(null);
-  const [thuNganSach, setKinhTeThuNganSachOption] = useState<any>(null);
-  const [kinhTetongDauTuCong, setKinhTeTongDauTuCong] = useState<any>(null);
-  const [dauTuCongList, setDauTuCongList] = useState<any>([]);
+  const [kinhTeOverviewData, setKinhTeOverviewData] = useState<any>(null);
+  const [thuNganSachData, setThuNganSachData] = useState<any>(null);
+  const [dauTuCongData, setDauTuCongData] = useState<any>([]);
 
   // hành chính công
-  const [tthccList, setTthccList] = useState<any>([]);
-  const [tthccOption, setTthccOption] = useState<any>(null);
+  const [tthccData, setTthccData] = useState<any>(null);
   const [hoSoHanhChinhData, setHoSoHanhChinhData] = useState<any>(null);
-  const [hoSoHanhChinhOption, setHoSoHanhChinhOption] = useState<any>(null);
-  const [cchcChuyenDoiSoData, setCchcChuyenDoiSoData] = useState<any>(null);
+  const [chuyenDoiSoData, setChuyenDoiSoData] = useState<any>(null);
 
   // văn hóa xã hội
-  const [moiTruongData, setMoiTruongData] = useState<any>(null);
-  const [moiTruongOption, setMoiTruongOption] = useState<any>(null);
+  const [moiTruongOverviewData, setMoiTruongOverviewData] = useState<any>(null);
+  const [moiTruongChartData, setMoiTruongChartData] = useState<any>(null);
   const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
 
   // khiếu nại
   const [phanAnhKienNghiData, setPhanAnhKienNghiData] = useState<any>(null);
-  const [khieuNaiData, setKhieuNaiData] = useState<any>(null);
+  const [donThukhieuNaiData, setDonThuKhieuNaiData] = useState<any>(null);
 
   useEffect(() => {
     // kinh te
     const fetchKinhTeData = async () => {
       const response = await getDashboardKinhTe(2, "01/2026");
       const data = response.data;
-      setKinhTeOverview({
+      setKinhTeOverviewData({
         keHoach: data.tong_quan.du_toan_thu,
         keHoachDonViTinh: data.tong_quan.don_vi_tinh,
         thucHien: data.tong_quan.thuc_hien_thu,
@@ -60,10 +57,12 @@ export const useKinhTeXaHoi = () => {
       }));
       // setChiTietThuList(chiTietThuItems);
 
-      setKinhTeThuNganSachOption(createThuNganSachOption(chiTietThuItems));
+      setThuNganSachData(createThuNganSachOption(chiTietThuItems));
       const tongDauTuValue = dauTuCongItems.reduce((sum: number, item: any) => sum + item.nganSach, 0);
-      setKinhTeTongDauTuCong(tongDauTuValue);
-      setDauTuCongList(dauTuCongItems);
+      setDauTuCongData({
+        list: dauTuCongItems,
+        total: tongDauTuValue,
+      });
     };
 
     // hành chính công
@@ -71,22 +70,16 @@ export const useKinhTeXaHoi = () => {
       const response = await getDashboardHanhChinhCong(3, "01/2026");
       if (response.status === EResponseStatus.SUCCESS) {
         const tthccItems = response.data.thu_tuc_hanh_chinh.map((item: any) => ({ loai: item.loai_tthc, soLuong: item.so_luong_tiep_nhan }));
-        setTthccList(tthccItems);
-        setTthccOption(createTTHCCOption(tthccItems.map((item: any) => ({ value: item.soLuong, name: item.loai }))));
-        setHoSoHanhChinhData({
-          dangXuLy: response.data.ho_so_hanh_chinh.dang_giai_quyet,
-          daXuLy: response.data.ho_so_hanh_chinh.da_giai_quyet,
-          dungHan: response.data.ho_so_hanh_chinh.dung_han,
-          quaHan: response.data.ho_so_hanh_chinh.tre_han,
+        setTthccData({
+          list: tthccItems,
+          option: createTTHCCOption(tthccItems.map((item: any) => ({ value: item.soLuong, name: item.loai }))),
         });
-        setHoSoHanhChinhOption(
-          createHoSoHanhChinhOption([
-            { value: response.data.ho_so_hanh_chinh.dang_giai_quyet, name: "Đang giải quyết", color: "#2563eb" },
-            { value: response.data.ho_so_hanh_chinh.da_giai_quyet, name: "Đã giải quyết", color: "#10b981" },
-          ]),
-        );
+        setHoSoHanhChinhData({
+          daDangXuLyOption: createHoSoHanhChinhOption(response.data.ho_so_hanh_chinh.dang_giai_quyet || 0, response.data.ho_so_hanh_chinh.da_giai_quyet || 0, "#2E7AE0", "#56AAE5"),
+          dungQuaHanOption: createHoSoHanhChinhOption(response.data.ho_so_hanh_chinh.dung_han || 0, response.data.ho_so_hanh_chinh.tre_han || 0, "#1BAD6C", "#EC6F49"),
+        });
       }
-      setCchcChuyenDoiSoData(
+      setChuyenDoiSoData(
         !cchcChuyenDoiSoMock
           ? null
           : {
@@ -114,27 +107,9 @@ export const useKinhTeXaHoi = () => {
         setVanHoaXaHoiData(response.data.van_hoa_xa_hoi);
       }
 
-      setCchcChuyenDoiSoData(
-        !cchcChuyenDoiSoData
-          ? null
-          : {
-              tongSoHoSo: cchcChuyenDoiSoData.tongSoHoSo,
-              tyLeDungHan: cchcChuyenDoiSoData.tyLeDungHan,
-              tyLeQuaHan: cchcChuyenDoiSoData.tyLeQuaHan,
-              vneidKichHoat: cchcChuyenDoiSoData.vneidKichHoat,
-              soHoaHoSo: cchcChuyenDoiSoData.soHoaHoSo,
-              dichVuMuc4: cchcChuyenDoiSoData.dichVuMuc4,
-              tyLeSoHoa: cchcChuyenDoiSoData.tyLeSoHoa,
-              phienCdsCongDong: cchcChuyenDoiSoData.phienCdsCongDong,
-              tongSoNopTrucTuyen: cchcChuyenDoiSoData.tongSoNopTrucTuyen,
-              tongSoNopTrucTiep: cchcChuyenDoiSoData.tongSoNopTrucTiep,
-              chiTieuKTXH: cchcChuyenDoiSoData.chiTieuKTXH,
-            },
-      );
-
       // cchc chuyen doi so mock
       // hoc tap dat
-      setMoiTruongData({
+      setMoiTruongOverviewData({
         textHoDanDungNuocSach: "1354/1736",
         tyLeHoDanDungNuocSach: 78,
         textCoSoKiemTraMoiTruong: "48/48",
@@ -142,7 +117,7 @@ export const useKinhTeXaHoi = () => {
         textRacThaiThuGom: "375/546",
         tyLeRacThaiThuGom: 68.7,
       });
-      setMoiTruongOption(createMoiTruongOption(moiTruongItems));
+      setMoiTruongChartData(createMoiTruongOption(moiTruongItems));
     };
 
     // phản ánh kiến nghị
@@ -185,7 +160,7 @@ export const useKinhTeXaHoi = () => {
           daXuLyDungHan: response.data.don_thu_khieu_nai.dung_han_da_giai_quyet,
           daXuLyQuaHan: response.data.don_thu_khieu_nai.tre_han_da_giai_quyet,
         };
-        setKhieuNaiData({
+        setDonThuKhieuNaiData({
           ...donThuKhieuNai,
           khieuNaiOption: createKhieuNaiOption(donThuKhieuNai),
           barDangXuLyOption: createKhieuNaiBarOption(donThuKhieuNai.dangXuLyTrongHan, donThuKhieuNai.dangXuLyQuaHan, "#56AAE5"),
@@ -207,25 +182,20 @@ export const useKinhTeXaHoi = () => {
   }, []);
 
   return {
-    kinhTeOverview,
-    thuNganSach,
-    dauTuCongList,
-    kinhTetongDauTuCong,
-    // hành chính công
-    cchcChuyenDoiSoData,
-    tthccList,
-    tthccOption,
+    kinhTeOverviewData,
+    thuNganSachData,
+    dauTuCongData,
+    chuyenDoiSoData,
+    tthccData,
     hoSoHanhChinhData,
-    hoSoHanhChinhOption,
-    // van hoa xh
     vanHoaXaHoiData,
-    moiTruongData,
-    moiTruongOption,
-    // phản ánh kiến nghị
+    moiTruongOverviewData,
+    moiTruongChartData,
     phanAnhKienNghiData,
-    khieuNaiData,
+    donThukhieuNaiData,
   };
 };
+
 const createThuNganSachOption = (data: any) => {
   const rem = getRootFontSizePx();
 
@@ -392,33 +362,7 @@ const createTTHCCOption = (data: { value: number; name: string }[]) => {
   };
 };
 
-export const createHoSoHanhChinhOption = (data: { value: number; name: string; color: string }[]) => {
-  const rem = getRootFontSizePx();
-  const mapingData = data.map((item) => ({
-    value: item.value,
-    name: item.name,
-    itemStyle: { color: item.color },
-  }));
-  return {
-    tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
-    series: [
-      {
-        type: "pie",
-        radius: ["40%", "90%"],
-        center: ["50%", "50%"],
-        padAngle: 3,
-        itemStyle: {
-          borderRadius: 0.5 * rem,
-        },
-        avoidLabelOverlap: false,
-        label: { show: false },
-        labelLine: { show: false },
-        data: mapingData,
-      },
-    ],
-  };
-};
-export const createBarOption = (val1: number, val2: number, color1: string, color2: string) => {
+const createHoSoHanhChinhOption = (val1: number, val2: number, color1: string, color2: string) => {
   const realTotal = val1 + val2;
   // giới hạn chiều dài 10% tổng để đảm bảo thanh luôn hiển thị dù giá trị nhỏ
   const minVisualValue = realTotal * 0.1;

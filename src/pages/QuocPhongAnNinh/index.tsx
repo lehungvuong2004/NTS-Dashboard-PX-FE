@@ -30,7 +30,6 @@ export default function QuocPhongAnNinh() {
           notMerge={true}
         />}
       </div>
-
       {/* Đánh giá chung */}
       <div className="border-t border-dashed border-t-gray-300 pt-6">
         <h4 className="font-bold text-slate-800 mb-4 text-xl">Đánh giá chung</h4>
@@ -70,8 +69,7 @@ export default function QuocPhongAnNinh() {
           />
         )}
       </div>
-
-      <div className="border-t border-dashed pt-6 border-gray-300 mt-[-40px]">
+      <div className="border-t border-dashed pt-6 border-gray-300 -mt-14">
         <h4 className="font-bold text-slate-800 mb-4 text-xl">
           Đánh giá chung
         </h4>
