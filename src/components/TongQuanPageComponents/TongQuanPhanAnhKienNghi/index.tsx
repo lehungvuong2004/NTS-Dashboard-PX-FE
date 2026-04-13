@@ -7,7 +7,7 @@ export default function TongQuanPhanAnhKienNghi() {
   if (data === undefined) console.error("TongQuanPhanAnhKienNghi: data is not loaded");
 
   return (
-    <div className="h-full card p-4">
+    <div className="h-auto md:h-90 card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon className="text-blue-600" icon="line-md:chat-filled" width="2rem" height="2rem" />
         <span className="text-2xl font-bold text-gray-900">Phản ánh kiến nghị</span>

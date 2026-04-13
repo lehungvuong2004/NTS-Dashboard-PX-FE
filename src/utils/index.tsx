@@ -1,4 +1,7 @@
+import { getCurrentInfo } from "../features/generral/generralHooks";
 import type { BaseResponse } from "../types/api";
+
+const MINIO_BASE_URL = import.meta.env.VITE_MINIO_BASE_URL ?? "http://10.70.55.186:9000";
 
 export const waitFor = (ms: number) => {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -106,3 +109,7 @@ export const roundNumber = (value: number, x: number = 1) => {
   if (!Number.isFinite(num)) return 0; // tránh NaN/Infinity
   return Number(num.toFixed(digits));
 };
+
+export const genMinIOUrl = (path: string | null | undefined) => path ? `${MINIO_BASE_URL}/${path}` : "";
+
+export const getLogoUrl = () => getCurrentInfo()?.logoUrl ? genMinIOUrl(getCurrentInfo()?.logoUrl) : "/logo.png";

@@ -56,3 +56,10 @@ export const useDataPeriodAction = () => {
   const setDataPeriod = useGenerralStore.getState().setDataPeriod;
   return { setDataPeriod }
 }
+
+export const getLastUpdateTime = () => useGenerralStore.getState().lastUpdateTime;
+export const useLastUpdateTimeSelector = () => useGenerralStore((s) => s.lastUpdateTime);
+export const useLastUpdateTimeActions = () => {
+  const setLastUpdateTime = useGenerralStore.getState().setLastUpdateTime;
+  return { setLastUpdateTime };
+}

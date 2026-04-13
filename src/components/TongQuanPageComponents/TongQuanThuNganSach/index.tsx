@@ -6,7 +6,7 @@ export default function TongQuanThuNganSach() {
   const { data, chartOption } = useTongQuanThuNganSach();
 
   return (
-    <div className="flex flex-col gap-4 h-full card p-4">
+    <div className="flex flex-col gap-4 h-90 card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
         <span className="text-2xl font-bold text-gray-900">Thu ngân sách <span className="text-base font-normal italic">(triệu VNĐ)</span></span>

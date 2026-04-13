@@ -8,12 +8,12 @@ export default function TongQuanCongTacDang() {
   if (data === undefined) console.error("TongQuanCongTacDang: data is not loaded");
 
   return (
-    <div className="h-full card p-4">
+    <div className="h-90 card p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon className="text-blue-600 shrink-0" icon="solar:users-group-two-rounded-bold" width="2rem" height="2rem" />
         <span className="text-2xl font-bold text-gray-900">Công tác Đảng</span>
       </div>
-      <div className="text-base text-gray-500 mb-4">
+      <div className="text-base text-gray-500 mb-2">
         <span className="text-6xl font-bold text-gray-900">804</span>
         {' '}Tổng số Đảng viên (42 chi bộ)
       </div>

@@ -4,34 +4,52 @@ import { EDashboardKyDuLieu } from "../../enums";
 
 interface GenerralState {
   isLoading: boolean;
-  toast: GenerralToast | null;
-  Confirmation: GenerralConfirmation | null;
-  currentAdminPageName: string;
-  isSidebarExpand: boolean;
-  info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean };
-  dataPeriod: { type: number, time: string };
   setLoading: (value: boolean) => void;
+
+  toast: GenerralToast | null;
   setToast: (toast: GenerralToast) => void;
+  
+  Confirmation: GenerralConfirmation | null;
   setConfirmation: (confirmation: GenerralConfirmation | null) => void;
+  
+  currentAdminPageName: string;
   setCurrentAdminPageName: (name: string) => void;
+  
+  isSidebarExpand: boolean;
   setIsSidebarExpand: (value: boolean) => void;
-  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean }) => void;
+  
+  info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, maTrangChu: string | null };
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, maTrangChu: string | null }) => void;
+  
+  dataPeriod: { type: number, time: string };
   setDataPeriod: (value: { type: number, time: string }) => void;
+  
+  lastUpdateTime: Date | null;
+  setLastUpdateTime: (time: Date | null) => void;
 }
 
 export const useGenerralStore = create<GenerralState>((set) => ({
   isLoading: false,
-  toast: null,
-  Confirmation: null,
-  currentAdminPageName: "",
-  isSidebarExpand: true,
-  info: { maDonVi: "", tenDonVi: "", isUsedIKnow: false },
-  dataPeriod: { type: EDashboardKyDuLieu.NAM, time: '2025' },
   setLoading: (value) => set({ isLoading: value }),
+  
+  toast: null,
   setToast: (toast) => set({ toast }),
+  
+  Confirmation: null,
   setConfirmation: (confirmation) => set({ Confirmation: confirmation }),
+  
+  currentAdminPageName: "",
   setCurrentAdminPageName: (name) => set({ currentAdminPageName: name }),
+  
+  isSidebarExpand: true,
   setIsSidebarExpand: (value) => set({ isSidebarExpand: value }),
-  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean }) => set({ info }),
+  
+  info: { maDonVi: "", tenDonVi: "", isUsedIKnow: false, logoUrl: null, maTrangChu: null },
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, maTrangChu: string | null }) => set({ info }),
+  
+  dataPeriod: { type: EDashboardKyDuLieu.NAM, time: '2025' },
   setDataPeriod: (dataPeriod: { type: number, time: string }) => set({ dataPeriod }),
+  
+  lastUpdateTime: null,
+  setLastUpdateTime: (time: Date | null) => set({ lastUpdateTime: time }),
 }));

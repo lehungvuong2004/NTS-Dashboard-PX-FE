@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import { useSidebarSelector, useSidebarActions } from "../../features/generral/generralHooks";
 import { MENU_ITEMS } from "../../constants";
 import { getCurrentInfo } from "../../features/generral/generralHooks";
+import { getLogoUrl } from "../../utils";
 
 const isItemWithChildren = (item: any) => {
   return "children" in item;
@@ -41,7 +42,7 @@ export default function AdminSidebar() {
       <div className={`flex items-center ${isSidebarExpand ? "justify-between pl-4 pr-2 gap-16 py-4" : "justify-center py-2.5"}`}>
         {isSidebarExpand && (
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <img src="/logo.png" alt="logo" className="h-12 w-12 shrink-0" />
+            <img src={getLogoUrl()} alt="logo" className="h-12 w-12 shrink-0" />
             <div className="min-w-0 leading-none text-gray-700">
               <span className="text-sm">QUẢN TRỊ</span>
               <br />

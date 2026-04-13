@@ -8,7 +8,7 @@ export default function TongQuanDauTuCong() {
   if (data === null) return <></>;
 
   return (
-    <div className="flex flex-col gap-4 h-full card p-4">
+    <div className="flex flex-col gap-4 h-90 card p-4">
       <div className="flex items-center gap-2">
         <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
         <span className="text-2xl font-bold text-gray-900">Đầu tư công</span>
@@ -24,7 +24,7 @@ export default function TongQuanDauTuCong() {
         </div>
       </div>
       <div className="flex gap-4 items-center flex-1">
-        <div className="h-full min-h-58 flex-1">
+        <div className="h-full flex-1">
           {chartOption != null && <ReactECharts
             option={chartOption ?? { series: [] }}
             style={{ height: "100%", width: "100%" }}

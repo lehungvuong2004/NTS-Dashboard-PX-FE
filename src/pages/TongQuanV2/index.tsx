@@ -6,7 +6,7 @@ export default function TongQuanV2() {
   const { data, tickerData, time, date, year } = useTongQuanV2();
   if (data === undefined) console.error("Home: data is not loaded");
 
-  const xaHoaHoiRender = () => (
+  return (
     <div className="relative mb-16 md:mb-0 pt-14">
       <div className="absolute items-center bg-orange-200 h-14 -top-6 -left-8 -right-8 z-10 overflow-x-hidden">
         <div className="ticker h-full flex items-center whitespace-nowrap text-gray-700">
@@ -147,7 +147,5 @@ export default function TongQuanV2() {
         </div>
       </div>
     </div>
-  )
-
-  return xaHoaHoiRender();
+  );
 }
