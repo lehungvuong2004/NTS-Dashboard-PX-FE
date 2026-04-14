@@ -1,68 +1,83 @@
 import { useEffect, useState } from "react";
-import { useLoadingActions } from "../../features/generral/generralHooks";
-import { getDashboardKinhTe } from "../../api/dashboardApi";
+import { getDashboardKinhTe, getDashboardVanHoaXaHoi } from "../../api/dashboardApi";
 import { getRootFontSizePx } from "../../utils";
-// import { chiTietThuItems, dauTuCongItems } from "./mock";
-// import { createThuNganSachOption } from "./chart";
+import { EResponseStatus } from "../../enums";
 export const useKinhTe = () => {
-  const { showLoading, hideLoading } = useLoadingActions();
-  // const dataPeriod = useDataPeriodSelector();
-  const [overviewData, setOverviewData] = useState<any>(null);
-  const [chiTietThuList, setChiTietThuList] = useState<any>([]);
-  const [thuNganSachOption, setThuNganSachOption] = useState<any>(null);
-  const [tongDauTuCong, setTongDauTuCong] = useState<any>(null);
-  const [dauTuCongList, setDauTuCongList] = useState<any>([]);
-
+  const [kinhTeOverviewData, setKinhTeOverviewData] = useState<any>(null);
+  const [thuNganSachData, setThuNganSachData] = useState<any>(null);
+  const [dauTuCongData, setDauTuCongData] = useState<any>([]);
+  const [moiTruongOverviewData, setMoiTruongOverviewData] = useState<any>(null);
+  const [vanHoaXaHoiData, setVanHoaXaHoiData] = useState<any>(null);
+  const [moiTruongChartData, setMoiTruongChartData] = useState<any>(null);
   useEffect(() => {
     (async () => {
-      showLoading();
-      // await waitFor(500);
-      hideLoading();
-      const response = await getDashboardKinhTe(2, '01/2026');
-      const data = response.data;
-      const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
-        label: item.loai_danh_muc,
-        thucHien: item.thuc_hien_thu,
-        keHoach: item.du_toan_thu,
-        donViTinh: item.don_vi_tinh,
-        tyLe: item.phan_tram,
-        status: item.trang_thai ? item.trang_thai.toUpperCase() : "THEO DÕI",
-      }));
+      const fetchKinhTeData = async () => {
+        const response = await getDashboardKinhTe(2, "01/2026");
+        const data = response.data;
+        setKinhTeOverviewData({
+          keHoach: data.tong_quan.du_toan_thu,
+          keHoachDonViTinh: data.tong_quan.don_vi_tinh,
+          thucHien: data.tong_quan.thuc_hien_thu,
+          thucHienDonViTinh: data.tong_quan.don_vi_tinh,
+          tyLe: data.tong_quan.phan_tram,
+          keHoachTyLe: 0,
+        });
 
-      const dauTuCongItems = data.dau_tu_cong.map((item: any) => ({
-        tenDuAn: item.ten_cong_trinh,
-        linhVuc: item.linh_vuc,
-        nganSach: item.tong_dau_tu,
-        // donViTinh: item.tong_dau_tu_don_vi_tinh,
-        tienDo: item.tien_do,
-        trangThai: item.trang_thai === "tốt" ? "Hoàn thành" : "Đang thực hiện",
-      }));
-      // lấy overview data
-      setOverviewData({
-        keHoach: data.tong_quan.du_toan_thu,
-        keHoachDonViTinh: data.tong_quan.don_vi_tinh,
-        thucHien: data.tong_quan.thuc_hien_thu,
-        thucHienDonViTinh: data.tong_quan.don_vi_tinh,
-        tyLe: data.tong_quan.phan_tram,
-        keHoachTyLe: 0,
-      });
-      // chi tiet thu list
-      setChiTietThuList(chiTietThuItems);
-      // thu ngan sach option
-      setThuNganSachOption(createThuNganSachOption(chiTietThuItems));
-      // dau tu cong
-      const tongDauTuValue = dauTuCongItems.reduce((sum: number, item: any) => sum + item.nganSach, 0);
-      setTongDauTuCong(tongDauTuValue);
-      setDauTuCongList(dauTuCongItems);
+        const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
+          label: item.loai_danh_muc,
+          thucHien: item.thuc_hien_thu,
+          keHoach: item.du_toan_thu,
+          donViTinh: item.don_vi_tinh,
+          tyLe: item.phan_tram,
+          status: item.trang_thai ? item.trang_thai.toUpperCase() : "THEO DÕI",
+        }));
+        const dauTuCongItems = data.dau_tu_cong.map((item: any) => ({
+          tenDuAn: item.ten_cong_trinh,
+          linhVuc: item.linh_vuc,
+          nganSach: item.tong_dau_tu,
+          // donViTinh: item.tong_dau_tu_don_vi_tinh,
+          tienDo: item.tien_do,
+          trangThai: item.trang_thai === "tốt" ? "Hoàn thành" : "Đang thực hiện",
+        }));
+        // setChiTietThuList(chiTietThuItems);
+
+        setThuNganSachData(createThuNganSachOption(chiTietThuItems));
+        const tongDauTuValue = dauTuCongItems.reduce((sum: number, item: any) => sum + item.nganSach, 0);
+        setDauTuCongData({
+          list: dauTuCongItems,
+          total: tongDauTuValue,
+        });
+      };
+      const fetchVanHoaXaHoi = async () => {
+        const response = await getDashboardVanHoaXaHoi(1, "2026");
+        if (response.status === EResponseStatus.SUCCESS) {
+          setVanHoaXaHoiData(response.data.van_hoa_xa_hoi);
+        }
+
+        // cchc chuyen doi so mock
+        // hoc tap dat
+        setMoiTruongOverviewData({
+          textHoDanDungNuocSach: "1354/1736",
+          tyLeHoDanDungNuocSach: 78,
+          textCoSoKiemTraMoiTruong: "48/48",
+          tyLeCoSoKiemTraMoiTruong: 100,
+          textRacThaiThuGom: "375/546",
+          tyLeRacThaiThuGom: 68.7,
+        });
+        setMoiTruongChartData(createMoiTruongOption(moiTruongItems));
+      };
+      fetchVanHoaXaHoi();
+      fetchKinhTeData();
     })();
   }, []);
 
   return {
-    overviewData,
-    thuNganSachOption,
-    chiTietThuList,
-    tongDauTuCong,
-    dauTuCongList,
+    kinhTeOverviewData,
+    thuNganSachData,
+    dauTuCongData,
+    moiTruongOverviewData,
+    vanHoaXaHoiData,
+    moiTruongChartData,
   };
 };
 
@@ -167,7 +182,7 @@ const createThuNganSachOption = (data: any) => {
         smooth: false,
         symbol: "circle",
         symbolSize: (8 / 12) * rem,
-        
+
         z: 10,
         itemStyle: {
           color: "#fff",
@@ -186,6 +201,114 @@ const createThuNganSachOption = (data: any) => {
           fontWeight: "normal",
           color: "#000",
         },
+      },
+    ],
+  };
+};
+const moiTruongItems = [
+  { label: "Thu gom rác theo quy định", thucHien: 1354, keHoach: 1736 },
+  { label: "Tuyến, kênh thu gom", thucHien: 54, keHoach: 54 },
+  { label: "Khu dân cư xanh sạch", thucHien: 34, keHoach: 44 },
+  { label: "Phân loại nguồn", thucHien: 34, keHoach: 98 },
+  { label: "Không vi phạm ra ngoài", thucHien: 4, keHoach: 4 },
+];
+const createMoiTruongOption = (data: any, containerWidth?: number) => {
+  const rem = getRootFontSizePx();
+  const COLOR_KE_HOACH = "#FFC146";
+  const COLOR_THUC_HIEN = "#1FAF86";
+  const FONT_FAMILY = "Inter, sans-serif";
+  const xAxisData = data.map((item: any) => item.label);
+  const yAxisDataKeHoach = data.map((item: any) => item.keHoach);
+  const yAxisDataThucHien = data.map((item: any) => item.thucHien);
+  const chartWidth = containerWidth ?? (typeof window !== "undefined" ? window.innerWidth : 1024);
+  const isMobile = chartWidth <= 768;
+  const isSmallSE = chartWidth <= 375;
+
+  const xAxisLabelConfig = (() => {
+    if (isMobile) {
+      return {
+        color: "#4b5563",
+        fontSize: rem * (isSmallSE ? 0.8 : 0.9),
+        fontStyle: "italic",
+        interval: 0,
+        rotate: 45,
+        width: isSmallSE ? 4 * rem : 6 * rem,
+        overflow: "truncate",
+        ellipsis: "...",
+        lineHeight: (14 / 12) * rem,
+        align: "right",
+        verticalAlign: "middle",
+        margin: 1 * rem,
+      };
+    }
+    return {
+      color: "#4b5563",
+      fontSize: rem,
+      fontStyle: "normal",
+      interval: 0,
+      rotate: 0,
+      overflow: "break",
+      lineHeight: (14 / 12) * rem,
+      align: "center",
+      margin: 1 * rem,
+    };
+  })();
+
+  return {
+    textStyle: { fontFamily: "Inter" },
+    grid: {
+      left: 4 * rem,
+      right: 2 * rem,
+      top: 24,
+      bottom: isMobile ? (110 / 12) * rem : (60 / 12) * rem,
+    },
+    tooltip: {
+      trigger: "axis",
+      axisPointer: { type: "shadow" },
+    },
+    legend: {
+      data: ["Kế hoạch", "Thực hiện"],
+      bottom: 0,
+      itemGap: 16,
+      textStyle: { fontSize: rem, fontFamily: FONT_FAMILY },
+      itemWidth: 12,
+      itemHeight: 12,
+    },
+    xAxis: {
+      type: "category",
+      data: xAxisData,
+      axisTick: { alignWithLabel: true },
+      axisLine: { lineStyle: { color: "#e5e7eb" } },
+      axisLabel: xAxisLabelConfig,
+    },
+    yAxis: {
+      type: "value",
+      max: Math.max(...yAxisDataKeHoach, ...yAxisDataThucHien),
+      splitNumber: 4,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: "#9ca3af",
+        fontSize: rem,
+        fontStyle: "normal",
+        fontFamily: FONT_FAMILY,
+      },
+      splitLine: { lineStyle: { color: "#e5e7eb" } },
+    },
+    series: [
+      {
+        name: "Kế hoạch",
+        type: "bar",
+        barWidth: isMobile ? 12 : 20,
+        data: yAxisDataKeHoach,
+        itemStyle: { color: COLOR_KE_HOACH, borderRadius: [4, 4, 0, 0] },
+      },
+      {
+        name: "Thực hiện",
+        type: "bar",
+        barWidth: isMobile ? 12 : 20,
+        data: yAxisDataThucHien,
+        itemStyle: { color: COLOR_THUC_HIEN, borderRadius: [4, 4, 0, 0] },
       },
     ],
   };
