@@ -30,23 +30,23 @@ export default function KinhTeXaHoi() {
     }
   }, [isShowMoreDauTuCong, dauTuCongData?.list]);
 
-  const renderOverview = () => {
+  const renderKinhTeOverview = () => {
     const formatValue = (value: any, unit: any) => {
       return value ? `${formatNumberVI(value)} ${unit || ""}` : "---";
     };
     return (
-      <div className="flex items-center gap-4">
-        <div className="flex-1 relative p-6 rounded-xl border bg-[#EBF0FE] border-[#9CB4D3] flex flex-col justify-center gap-1">
+      <div className="flex flex-col md:flex-row  items-center gap-4">
+        <div className="flex-1 relative p-6 rounded-xl border bg-[#EBF0FE] border-[#9CB4D3] flex flex-col justify-center gap-1 w-full">
           <div className="text-gray-600 text-xl">Kế hoạch năm 2026</div>
           <div className="text-4xl font-extrabold text-blue-700">{formatValue(kinhTeOverviewData?.keHoach, kinhTeOverviewData?.keHoachDonViTinh)}</div>
           <Icon icon="tabler:clipboard-list-filled" className="absolute top-4 right-4 text-[#2663EB]" width="2rem" height="2rem" />
         </div>
-        <div className="flex-1 relative p-6 rounded-xl border bg-[#F2FAF1] border-[#ACCE99] flex flex-col justify-center gap-1">
+        <div className="flex-1 relative p-6 rounded-xl border bg-[#F2FAF1] border-[#ACCE99] flex flex-col justify-center gap-1 w-full">
           <div className="text-gray-600 text-xl">Thực hiện</div>
           <div className="text-4xl font-extrabold text-green-600">{formatValue(kinhTeOverviewData?.thucHien, kinhTeOverviewData?.thucHienDonViTinh)}</div>
           <Icon icon="mdi:clipboard-check" className="absolute top-4 right-4 text-green-600" width="2rem" height="2rem" />
         </div>
-        <div className="flex-1 relative p-6 rounded-xl border bg-[#FCF1E5] border-[#E6C29D] flex flex-col justify-center gap-1">
+        <div className="flex-1 relative p-6 rounded-xl border bg-[#FCF1E5] border-[#E6C29D] flex flex-col justify-center gap-1 w-full">
           <div className="text-gray-600 text-xl">Tỷ lệ hoàn thành</div>
           <div className="text-4xl font-extrabold text-orange-500">{kinhTeOverviewData?.tyLe ?? "---"}%</div>
           <Icon icon="solar:round-graph-bold" className="absolute top-4 right-4 text-orange-500" width="2rem" height="2rem" />
@@ -85,9 +85,10 @@ export default function KinhTeXaHoi() {
           <table className="w-full text-sm">
             <thead className="text-xs font-semibold text-gray-500 border-b border-gray-100">
               <tr>
-                <th className="px-4 py-2 text-left w-200 text-lg">THÔNG TIN DỰ ÁN</th>
-                <th className="px-4 py-2 text-center text-lg">NGÂN SÁCH</th>
-                <th className="px-4 py-2 text-left text-lg">TIẾN ĐỘ THI CÔNG</th>
+                <th className="px-4 py-2 text-left text-lg">THÔNG TIN DỰ ÁN</th>
+                <th className="px-4 py-2 text-center text-lg w-40">NGÂN SÁCH</th>
+                <th className="px-4 hidden py-2 sm:block text-left text-lg w-120">TIẾN ĐỘ THI CÔNG</th>
+                <th className="px-4 sm:hidden py-2 block text-center text-lg w-30">TIẾN ĐỘ</th>
               </tr>
             </thead>
             <tbody>
@@ -101,11 +102,13 @@ export default function KinhTeXaHoi() {
                     {formatNumberVI(item.nganSach)} {item.donViTinh}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-4">
-                      <div className="flex-1">
+                    <div className="flex items-center gap-4 justify-center">
+                      <div className="flex-1 hidden sm:block ">
                         <ProgressBarPercent value={item.tienDo} color={getProgressColor(item.tienDo)} height={10} />
                       </div>
-                      <div className="w-12 text-right text-base font-bold text-gray-700">{item.tienDo}%</div>
+                      <div className="w-12 text-center text-base font-bold" style={{ color: getProgressColor(item.tienDo) }}>
+                        {item.tienDo}%
+                      </div>
                     </div>
                   </td>
                 </tr>
@@ -123,7 +126,7 @@ export default function KinhTeXaHoi() {
   };
 
   const renderTTHCC = () => (
-    <div className="flex flex-col gap-4 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+    <div className="flex flex-1 flex-col gap-4 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
       <div className="flex items-center gap-2 mb-4">
         <Icon icon="solar:chart-2-bold" width="2rem" height="2rem" className="text-blue-800/85" />
         <div className="text-xl font-bold text-gray-900">Thủ tục hành chính</div>
@@ -149,7 +152,7 @@ export default function KinhTeXaHoi() {
   const renderHoSoHanhChinh = () => {
     const data = hoSoHanhChinhData;
     return (
-      <div className="flex flex-col gap-4 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+      <div className="flex flex-1 flex-col gap-4 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
         <div className="flex items-center gap-2 mb-2">
           <Icon icon="solar:document-add-bold" width="2rem" height="2rem" className="text-blue-800/85" />
 
@@ -220,29 +223,76 @@ export default function KinhTeXaHoi() {
       </div>
     </div>
   );
+  const renderVanHoaXaHoi = () => {
+    const groupedData = vanHoaXaHoiData?.reduce((acc: any, item: any) => {
+      const key = item.chi_tieu || "Khác";
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(item);
+      return acc;
+    }, {});
 
-  const renderVanHoaXaHoi = () => (
-    <div className="h-full flex flex-col gap-2 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="solar:book-bookmark-bold" width="2rem" height="2rem" className="text-blue-800/85" />
-        <div className="text-xl font-bold text-gray-900">Văn hóa - Xã hội</div>
+    const getGroupTitle = (key: string) => {
+      switch (key) {
+        case "1":
+          return "Thông tin Dân số";
+        case "2":
+          return "Giáo dục & Đào tạo";
+        case "3":
+          return "Y tế & Sức khỏe";
+        default:
+          return `Nhóm chỉ tiêu ${key}`;
+      }
+    };
+
+    return (
+      <div className="h-full flex flex-col gap-4 bg-white rounded-xl border border-gray-200 shadow-sm p-4 overflow-auto">
+        <div className="flex items-center gap-2">
+          <Icon icon="solar:book-bookmark-bold" width="2rem" height="2rem" className="text-blue-800/85" />
+          <div className="text-xl font-bold text-gray-900">Văn hóa - Xã hội</div>
+        </div>
+
+        {groupedData &&
+          Object.keys(groupedData)
+            .sort()
+            .map((key) => (
+              <div key={key} className="flex flex-col gap-2 ">
+                <h3 className="text-lg font-bold text-blue-900 border-l-4 border-blue-600 pl-2 bg-blue-100/50 rounded-r-md">{getGroupTitle(key)}</h3>
+                <div className="flex flex-col gap-2 mt-2">
+                  {groupedData[key].map((item: any) => (
+                    <div key={item.id} className="flex flex-col gap-1 sm:gap-4 min-[769px]:grid min-[769px]:grid-cols-12 min-[769px]:items-start">
+                      <div className="col-span-8 text-gray-700 text-base  leading-snug">{item.nhiem_vu}</div>
+                      <div className="flex items-center justify-between min-[769px]:contents">
+                        <div className="col-span-2 min-[769px]:text-right">
+                          <span className="text-base whitespace-nowrap  text-gray-600 font-semibold">
+                            ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
+                          </span>
+                        </div>
+                        <div className="col-span-2 flex justify-end">
+                          {item.danh_gia === "Chưa đạt" && (
+                            <div className="px-3 py-0.5 min-[769px]:w-full min-[769px]:max-w-[9.17rem] text-center text-red-700 bg-red-50 rounded-full border border-red-700 text-base font-medium">
+                              {item.danh_gia}
+                            </div>
+                          )}
+                          {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && (
+                            <div className="px-3 py-0.5 min-[769px]:w-full min-[769px]:max-w-[9.17rem] text-center text-green-700 bg-green-50 rounded-full border border-green-700 text-base font-medium">
+                              {item.danh_gia}
+                            </div>
+                          )}
+                          {item.danh_gia === "Chưa đánh giá" && (
+                            <div className="px-3 py-0.5 min-[769px]:w-full min-[769px]:max-w-[9.17rem] text-center text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 text-base font-medium whitespace-nowrap">
+                              {item.danh_gia}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
       </div>
-      {vanHoaXaHoiData &&
-        vanHoaXaHoiData.map((item: any) => (
-          <div key={item.id} className="flex items-center justify-between">
-            <span className="text-gray-600 text-base">{item.nhiem_vu}</span>
-            <div className="flex items-center gap-2">
-              <b className="me-4 text-base">
-                ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
-              </b>
-              {item.danh_gia === "Chưa đạt" && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4 text-base"> {item.danh_gia}</div>}
-              {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4 text-base">{item.danh_gia}</div>}
-              {item.danh_gia === "Chưa đánh giá" && <div className="text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 px-4 text-base">{item.danh_gia}</div>}
-            </div>
-          </div>
-        ))}
-    </div>
-  );
+    );
+  };
 
   const renderMoiTruongOverview = () => {
     const getStatusConfig = (percent: number) => {
@@ -481,10 +531,10 @@ export default function KinhTeXaHoi() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      <div className="col-span-1 md:col-span-6">{renderOverview()}</div>
+      <div className="col-span-1 md:col-span-6">{renderKinhTeOverview()}</div>
       <div className="col-span-1 md:col-span-6">{renderThuNganSach()}</div>
       <div className="col-span-1 md:col-span-6">{renderDauTuCong()}</div>
-      <div className="col-span-1 md:col-span-3 flex flex-col gap-4">
+      <div className="col-span-1 md:col-span-3 flex flex-col gap-4 h-full">
         {renderTTHCC()}
         {renderHoSoHanhChinh()}
         {renderChuyenDoiSo()}
