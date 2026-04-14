@@ -1,31 +1,49 @@
 import { useEffect, useState } from "react";
 import { getRootFontSizePx } from "../../../utils";
+import { getDashboardTongQuanPhanAnhKienNghi } from "../../../api/dashboardApi";
+import { EResponseStatus } from "../../../enums";
 
 export const useTongQuanPhanAnhKienNghi = () => {
   const [data, setData] = useState<any>(null);
-  const [phanAnhChartOption, setPhanAnhChartOption] = useState<any>(null);
-  const [phanAnhTreHanChartOption, setPhanAnhTreHanChartOption] = useState<any>(null);
+  const [trangThaiPhanAnhData, setTrangThaiPhanAnhData] = useState<any>(null);
+  const [trangThaiPhanAnhChartOption, setTrangThaiPhanAnhChartOption] = useState<any>(null);
+  const [phanAnhPhongBanChartOption, setPhanAnhPhongBanChartOption] = useState<any>(null);
 
-  useEffect(() => { (async () => {
-    setData(null);
-    // TODO: Get data from API
-    
-    setPhanAnhChartOption(createPhanAnhChartOption([
-      { value: 111, name: "Đã xử lý", color: "#14b8a6" },
-      { value: 8, name: "Đang xử lý", color: "#a7f3d0" },
-    ]));
-    setPhanAnhTreHanChartOption(createPhanAnhTreHanChartOption([
-      { value: 1, name: "VP. HĐND và UBND" },
-      { value: 3, name: "Phòng kinh tế" },
-      { value: 5, name: "Phòng Văn hoá - Xã hội" },
-      { value: 1, name: "TT Phục vụ Hành chính công" },
-    ]));
-  })() }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await getDashboardTongQuanPhanAnhKienNghi();
+      if (response.status === EResponseStatus.SUCCESS) {
+        let daGiaiQuyetDungHan = 0;
+        let daGiaiQuyetTreHan = 0;
+        let dangGiaiQuyetDungHan = 0;
+        let dangGiaiQuyetTreHan = 0;
+        const phanAnhPhongBanList: { value: number, name: string }[] = [];
+        response.data.forEach((item: any) => {
+          daGiaiQuyetDungHan += item.daGiaiQuyetDungHan;
+          daGiaiQuyetTreHan += item.daGiaiQuyetTreHan;
+          dangGiaiQuyetDungHan += item.dangGiaiQuyetDungHan;
+          dangGiaiQuyetTreHan += item.dangGiaiQuyetTreHan;
+          phanAnhPhongBanList.push({ value: item.tong, name: item.tenPhongBan });
+        });
+        const trangThaiPhanAnhDataPre = [
+          { value: daGiaiQuyetDungHan, name: "Đã giải quyết đúng hạn", color: "#2563eb" },
+          { value: daGiaiQuyetTreHan, name: "Đã giải quyết quá hạn", color: "#ef4444" },
+          { value: dangGiaiQuyetDungHan, name: "Đang giải quyết đúng hạn", color: "#22b8cf" },
+          { value: dangGiaiQuyetTreHan, name: "Đang giải quyết quá hạn", color: "#f59e0b" },
+        ]
+        setPhanAnhPhongBanChartOption(createPhanAnhPhongBanChartOption(phanAnhPhongBanList));
+        setTrangThaiPhanAnhChartOption(createTrangThaiPhanAnhChartOption(trangThaiPhanAnhDataPre));
+        setTrangThaiPhanAnhData(trangThaiPhanAnhDataPre);
+        setData(response.data);
+      }
+    }
+    fetchData();
+  }, []);
 
-  return { data, phanAnhChartOption, phanAnhTreHanChartOption }
+  return { data, trangThaiPhanAnhData, trangThaiPhanAnhChartOption, phanAnhPhongBanChartOption }
 }
 
-const createPhanAnhChartOption = (data: { value: number, name: string, color: string }[]) => {
+const createTrangThaiPhanAnhChartOption = (data: { value: number, name: string, color: string }[]) => {
   const rem = getRootFontSizePx();
   const mapingData = data.map((item) => ({
     value: item.value,
@@ -45,20 +63,11 @@ const createPhanAnhChartOption = (data: { value: number, name: string, color: st
           fontWeight: "bold",
         },
       },
-      {
-        type: "text",
-        left: "center",
-        top: "54%",
-        style: {
-          text: "Tổng phản ánh",
-          fontSize: .8 * rem,
-        },
-      },
     ],
     series: [
       {
         type: "pie",
-        radius: ["60%", "90%"],
+        radius: ["70%", "90%"],
         center: ["50%", "50%"],
         padAngle: 3,
         itemStyle: {
@@ -73,7 +82,7 @@ const createPhanAnhChartOption = (data: { value: number, name: string, color: st
   };
 }
 
-const createPhanAnhTreHanChartOption = (data: { value: number, name: string }[]) => {
+const createPhanAnhPhongBanChartOption = (data: { value: number, name: string }[]) => {
   const rem = getRootFontSizePx();
   return {
     grid: { left: 0, right: 0, top: 0, bottom: 0 },
@@ -81,7 +90,7 @@ const createPhanAnhTreHanChartOption = (data: { value: number, name: string }[])
     xAxis: {
       type: "value",
       min: 0,
-      max: 5,
+      max: Math.max(...data.map((item: any) => item.tong)),
       splitNumber: 5,
       axisLine: { show: false },
       axisTick: { show: false },

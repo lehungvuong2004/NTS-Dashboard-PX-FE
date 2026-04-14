@@ -63,7 +63,7 @@ export default function Header() {
   }
 
   const renderDesktop = () => 
-    <header className="hidden md:flex justify-between items-center gap-4 bg-blue-900 px-8">
+    <header className="hidden md:flex justify-between items-center gap-8 bg-blue-900 px-8">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
           <img src={getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
@@ -73,16 +73,19 @@ export default function Header() {
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
-      <div className="flex justify-center flex-wrap gap-8 flex-1">
+      <div className="flex-1 min-w-0 overflow-x-auto scrollbar-hide">
+        <div className="flex justify-center flex-nowrap gap-8 w-max mx-auto">
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => selectTab(tab.id)}
-            className={`py-5 my-1 flex items-center justify-center text-base transition-colors border-b-2 text-white
+            className={`py-5 my-1 shrink-0 flex items-center justify-center text-base transition-colors border-b-2 text-white
               ${ activeTab === tab.id ? 'font-bold' : 'border-transparent font-normal' } uppercase`}>
             {tab.label}
           </button>
         ))}
+        </div>
       </div>
       {isAuthenticated
       ? <div className="flex items-center gap-4">

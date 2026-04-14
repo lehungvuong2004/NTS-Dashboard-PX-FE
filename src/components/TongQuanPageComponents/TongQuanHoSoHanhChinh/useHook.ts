@@ -1,19 +1,26 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import { getRootFontSizePx } from "../../../utils";
+import { getDashboardTongQuanHoSoHanhChinh } from "../../../api/dashboardApi";
+import { EResponseStatus } from "../../../enums";
 
 export const useTongQuanHoSoHanhChinh = () => {
   const [data, setData] = useState<any>(null);
   const [chartOption, setChartOption] = useState<any>(null);
 
-  useEffect(() => { (async () => {
-    setData(null);
-    // TODO: Get data from API
-    setChartOption(createChartOption([
-      { value: 225, name: "Online", color: "#2563eb" },
-      { value: 116, name: "Trực tiếp", color: "#10b981" },
-    ]));
-  })() }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await getDashboardTongQuanHoSoHanhChinh();
+      if (response.status === EResponseStatus.SUCCESS) {
+        setData(response.data);
+        setChartOption(createChartOption([
+          { value: response.data.tongHoSoDungHan, name: "Đúng hạn", color: "#2563eb" },
+          { value: response.data.tongHoSoQuaHan ?? 0, name: "Quá hạn", color: "#ef4444" },
+        ]));
+      }
+    }
+    fetchData();
+  }, []);
 
   return { data, chartOption }
 }
