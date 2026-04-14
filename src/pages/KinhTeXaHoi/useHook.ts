@@ -6,6 +6,7 @@ import { getDashboardHanhChinhCong, getDashboardKinhTe, getDashboardPhanAnhKhieu
 import { EResponseStatus } from "../../enums";
 export const useKinhTeXaHoi = () => {
   const { showLoading, hideLoading } = useLoadingActions();
+
   // kinh tế
   const [kinhTeOverviewData, setKinhTeOverviewData] = useState<any>(null);
   const [thuNganSachData, setThuNganSachData] = useState<any>(null);
@@ -191,7 +192,7 @@ export const useKinhTeXaHoi = () => {
   };
 };
 
-const createThuNganSachOption = (data: any) => {
+const createThuNganSachOption = (data: any, containerWidth?: number) => {
   const rem = getRootFontSizePx();
 
   const xAxisData = data.map((item: any) => item.label);
@@ -203,18 +204,47 @@ const createThuNganSachOption = (data: any) => {
   const FONT_FAMILY = "Inter, sans-serif";
   const BAR_WIDTH = (10 / 12) * rem;
   const BORDER_RADIUS_VALUE = BAR_WIDTH / 2;
-  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430;
-  const isMobile = windowWidth <= 430;
+  const chartWidth = containerWidth ?? (typeof window !== "undefined" ? window.innerWidth : 1024);
+  const isMobile = chartWidth < 768;
+  const isSE = chartWidth <= 375;
+
+  const xAxisLabelConfig = (() => {
+    if (isMobile) {
+      return {
+        color: "#4b5563",
+        fontSize: rem * (isSE ? 0.8 : 0.9),
+        interval: 0,
+        rotate: 45,
+        width: isSE ? 4 * rem : 6 * rem,
+        overflow: "truncate",
+        ellipsis: "...",
+        lineHeight: (13 / 12) * rem,
+        align: "right",
+        verticalAlign: "middle",
+        margin: 1 * rem,
+      };
+    }
+
+    return {
+      color: "#4b5563",
+      fontSize: rem,
+      interval: 0,
+      rotate: 0,
+      width: (80 / 12) * rem,
+      overflow: "break",
+      lineHeight: (13 / 12) * rem,
+      align: "center",
+      margin: 1 * rem,
+    };
+  })();
 
   return {
-    textStyle: {
-      fontFamily: "Inter",
-    },
+    textStyle: { fontFamily: "Inter" },
     grid: {
       left: 4 * rem,
       right: 4 * rem,
       top: (40 / 12) * rem,
-      bottom: isMobile ? (80 / 12) * rem : (90 / 12) * rem,
+      bottom: isMobile ? (130 / 12) * rem : (90 / 12) * rem,
     },
     tooltip: {
       trigger: "axis",
@@ -233,26 +263,12 @@ const createThuNganSachOption = (data: any) => {
       data: ["Kế hoạch", "Thực hiện", "Tỷ lệ (%)"],
       bottom: 0,
       itemGap: (16 / 12) * rem,
-      textStyle: {
-        fontSize: rem,
-
-        fontFamily: FONT_FAMILY,
-      },
+      textStyle: { fontSize: rem, fontFamily: FONT_FAMILY },
     },
     xAxis: {
       type: "category",
       data: xAxisData,
-      axisLabel: {
-        color: "#4b5563",
-        fontSize: rem,
-        interval: 0,
-        width: (80 / 12) * rem,
-        overflow: "break",
-        lineHeight: (13 / 12) * rem,
-        align: "center",
-        margin: 1 * rem,
-        ...(isMobile && { rotate: 0, width: 5 * rem }),
-      },
+      axisLabel: xAxisLabelConfig,
     },
     yAxis: [
       {
@@ -266,7 +282,12 @@ const createThuNganSachOption = (data: any) => {
         name: "Tỷ lệ",
         min: 0,
         max: 120,
-        axisLabel: { formatter: "{value}%", color: "#3b82f6", fontSize: rem, fontFamily: FONT_FAMILY },
+        axisLabel: {
+          formatter: "{value}%",
+          color: "#3b82f6",
+          fontSize: rem,
+          fontFamily: FONT_FAMILY,
+        },
         splitLine: { show: false },
       },
     ],
@@ -299,17 +320,13 @@ const createThuNganSachOption = (data: any) => {
         smooth: false,
         symbol: "circle",
         symbolSize: 0.68 * rem,
-
         z: 10,
         itemStyle: {
           color: "#fff",
           borderColor: COLOR_KE_HOACH,
           borderWidth: (2 / 12) * rem,
         },
-        lineStyle: {
-          width: 0.083 * rem,
-          color: COLOR_KE_HOACH,
-        },
+        lineStyle: { width: 0.083 * rem, color: COLOR_KE_HOACH },
         label: {
           show: true,
           position: "top",
@@ -369,7 +386,6 @@ const createTTHCCOption = (data: { value: number; name: string }[]) => {
 
 const createHoSoHanhChinhOption = (val1: number, val2: number, color1: string, color2: string) => {
   const realTotal = val1 + val2;
-  // giới hạn chiều dài 10% tổng để đảm bảo thanh luôn hiển thị dù giá trị nhỏ
   const minVisualValue = realTotal * 0.1;
   // > 0 và < 10
   const displayVal1 = val1 > 0 && val1 < minVisualValue ? minVisualValue : val1;
@@ -448,28 +464,65 @@ const moiTruongItems = [
   { label: "Phân loại nguồn", thucHien: 34, keHoach: 98 },
   { label: "Không vi phạm ra ngoài", thucHien: 4, keHoach: 4 },
 ];
-const createMoiTruongOption = (data: any) => {
+const createMoiTruongOption = (data: any, containerWidth?: number) => {
   const rem = getRootFontSizePx();
   const COLOR_KE_HOACH = "#FFC146";
   const COLOR_THUC_HIEN = "#1FAF86";
+  const FONT_FAMILY = "Inter, sans-serif";
   const xAxisData = data.map((item: any) => item.label);
   const yAxisDataKeHoach = data.map((item: any) => item.keHoach);
   const yAxisDataThucHien = data.map((item: any) => item.thucHien);
-  const windowWidth = typeof window !== "undefined" ? window.innerWidth : 430;
-  const rotateLabels = windowWidth <= 430;
-  const isMobile = windowWidth <= 430;
+  const chartWidth = containerWidth ?? (typeof window !== "undefined" ? window.innerWidth : 1024);
+  const isMobile = chartWidth <= 768;
+  const isSmallSE = chartWidth <= 375;
+
+  const xAxisLabelConfig = (() => {
+    if (isMobile) {
+      return {
+        color: "#4b5563",
+        fontSize: rem * (isSmallSE ? 0.8 : 0.9),
+        fontStyle: "italic",
+        interval: 0,
+        rotate: 45,
+        width: isSmallSE ? 4 * rem : 6 * rem,
+        overflow: "truncate",
+        ellipsis: "...",
+        lineHeight: (14 / 12) * rem,
+        align: "right",
+        verticalAlign: "middle",
+        margin: 1 * rem,
+      };
+    }
+    return {
+      color: "#4b5563",
+      fontSize: rem,
+      fontStyle: "normal",
+      interval: 0,
+      rotate: 0,
+      overflow: "break",
+      lineHeight: (14 / 12) * rem,
+      align: "center",
+      margin: 1 * rem,
+    };
+  })();
 
   return {
-    textStyle: {
-      fontFamily: "Inter",
+    textStyle: { fontFamily: "Inter" },
+    grid: {
+      left: 4 * rem,
+      right: 2 * rem,
+      top: 24,
+      bottom: isMobile ? (110 / 12) * rem : (60 / 12) * rem,
     },
-    grid: { left: 48, right: 16, top: 24, bottom: isMobile ? (80 / 12) * rem : (60 / 12) * rem },
-    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    tooltip: {
+      trigger: "axis",
+      axisPointer: { type: "shadow" },
+    },
     legend: {
       data: ["Kế hoạch", "Thực hiện"],
       bottom: 0,
       itemGap: 16,
-      textStyle: { fontSize: rem },
+      textStyle: { fontSize: rem, fontFamily: FONT_FAMILY },
       itemWidth: 12,
       itemHeight: 12,
     },
@@ -478,24 +531,37 @@ const createMoiTruongOption = (data: any) => {
       data: xAxisData,
       axisTick: { alignWithLabel: true },
       axisLine: { lineStyle: { color: "#e5e7eb" } },
-      axisLabel: { color: "#4b5563", fontSize: rem, interval: 0, ...(rotateLabels && { rotate: 45 }) },
+      axisLabel: xAxisLabelConfig,
     },
     yAxis: {
       type: "value",
-      min: 0,
-      max: Math.max(...data.map((item: any) => item.keHoach)),
+      max: Math.max(...yAxisDataKeHoach, ...yAxisDataThucHien),
       splitNumber: 4,
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: {
         color: "#9ca3af",
         fontSize: rem,
+        fontStyle: "normal",
+        fontFamily: FONT_FAMILY,
       },
       splitLine: { lineStyle: { color: "#e5e7eb" } },
     },
     series: [
-      { name: "Kế hoạch", type: "bar", barWidth: 20, data: yAxisDataKeHoach, itemStyle: { color: COLOR_KE_HOACH, borderRadius: [4, 4, 0, 0] } },
-      { name: "Thực hiện", type: "bar", barWidth: 20, data: yAxisDataThucHien, itemStyle: { color: COLOR_THUC_HIEN, borderRadius: [4, 4, 0, 0] } },
+      {
+        name: "Kế hoạch",
+        type: "bar",
+        barWidth: isMobile ? 12 : 20,
+        data: yAxisDataKeHoach,
+        itemStyle: { color: COLOR_KE_HOACH, borderRadius: [4, 4, 0, 0] },
+      },
+      {
+        name: "Thực hiện",
+        type: "bar",
+        barWidth: isMobile ? 12 : 20,
+        data: yAxisDataThucHien,
+        itemStyle: { color: COLOR_THUC_HIEN, borderRadius: [4, 4, 0, 0] },
+      },
     ],
   };
 };
