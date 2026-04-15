@@ -13,8 +13,18 @@ export const useHoiDongNhanDan = () => {
           name: item.tenKyHop,
           color: COLORS[index % COLORS.length],
           list: item.dsCongViec.map((i: string) => {
+            let icon = "";
+            if (i.includes("Thông qua kết quả bầu cử")) icon = "streamline-flex:inbox-open-solid";
+            else if (i.includes("Thông qua thông báo")) icon = "bxs:id-card";
+            else if (i.includes("Tiến hành bầu")) icon = "mdi:vote";
+            else if (i.includes("Xem xét báo cáo")) icon = "solar:document-text-bold";
+            else if (i.includes("Thông qua Nghị quyết")) icon = "fa7-solid:legal";
+            else if (i.includes("Thảo luận và thông qua")) icon = "jam:messages-f";
+            else if (i.includes("Phê chuẩn")) icon = "solar:bill-check-bold";
+            else if (i.includes("Quyết toán")) icon = "solar:bill-list-bold";
+            else icon = "clock";
             return {
-              icon: "check",
+              icon,
               value: i,
             }
         }) })));
