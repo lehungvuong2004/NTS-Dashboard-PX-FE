@@ -64,7 +64,6 @@ const createBarOption = (hienTai: number, dinhMuc: number, color: string, bgColo
 
 const createGiaoDucOption = (data: any, rem: number) => {
   const colors = ["#1677FF", "#1FAF86", "#FFC146", "#EC6F49"];
-  const isMobile = window.innerWidth < 768;
   return {
     color: colors,
     textStyle: {

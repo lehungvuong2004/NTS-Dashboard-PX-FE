@@ -130,6 +130,7 @@ export default function HanhChinhCong() {
           </div>
 
           {/* Select tháng */}
+          {/* <Icon icon="solar:alt-arrow-down-bold" width="24" height="24"  style={{color: #991313}} /> */}
           <select className="border rounded-lg p-4 text-base">
             {months.map((m) => (
               <option key={m} value={m}>

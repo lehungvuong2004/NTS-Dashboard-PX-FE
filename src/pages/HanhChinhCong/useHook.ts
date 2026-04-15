@@ -7,9 +7,7 @@ export const useHanhChinhCong = () => {
   const [chartData, setChartData] = useState<any>(null);
   useEffect(() => {
     const rem = getRootFontSizePx();
-
     setHanhChinhCongData(hanhChinhCongMock);
-
     const tt = baoCaoHanhChinhCongMock;
     setThuTucHanhChinhData({
       ...tt,
@@ -70,7 +68,7 @@ const baoCaoHanhChinhCongMock = {
   soLuongThanhToan: 36,
   tyLeThanhToan: 30,
 };
-const createLineOption = (dates, seriesData, rem) => {
+const createLineOption = (dates: any, seriesData: any, rem: any) => {
   const isMobile = window.innerWidth < 768;
 
   return {
@@ -94,7 +92,7 @@ const createLineOption = (dates, seriesData, rem) => {
       left: "3%",
       right: "3%",
       bottom: isMobile ? "15%" : "3%",
-      top: isMobile ? "20%" : "18%", // 🔥 fix chính
+      top: isMobile ? "20%" : "18%",
       containLabel: true,
     },
 
@@ -114,25 +112,40 @@ const createLineOption = (dates, seriesData, rem) => {
         fontSize: 0.8 * rem,
       },
       splitLine: {
-        lineStyle: { type: "dashed" },
+        lineStyle: { type: "dashed", color: "#e5e7eb" },
       },
     },
 
-    series: seriesData.map((s) => ({
-      name: s.name,
-      type: "line",
-      data: s.data,
-      smooth: true,
-      symbol: isMobile ? "none" : "circle",
-      symbolSize: isMobile ? 0 : 6,
-      lineStyle: {
-        width: isMobile ? 1 : 2,
-        color: s.color,
-      },
-      itemStyle: {
-        color: s.color,
-      },
-    })),
+    series: seriesData.map((s: any) => {
+      const isTongHop = s.name === "Điểm tổng hợp";
+
+      return {
+        name: s.name,
+        type: "line",
+        data: s.data,
+        smooth: true,
+
+        symbol: isMobile ? "none" : "circle",
+        symbolSize: isMobile ? 0 : isTongHop ? 0.8 * rem : 0.6 * rem,
+
+        lineStyle: {
+          width: isTongHop ? 0.18 * rem : 0.18 * rem,
+          color: s.color,
+        },
+        itemStyle: isTongHop
+          ? {
+              color: "#fff",
+              borderColor: s.color,
+              borderWidth: 0.3 * rem,
+            }
+          : {
+              color: s.color,
+            },
+        opacity: isTongHop ? 1 : 0.7,
+
+        z: isTongHop ? 10 : 1,
+      };
+    }),
   };
 };
 const dates = [
