@@ -38,7 +38,7 @@ export default function TongQuanV2() {
           <p className="text-2xl font-bold text-gray-900">{formatNumberVI(data?.congTacDang?.tongSoDangVien)} đảng viên</p>
           <p className="text-lg text-gray-500 mt-1">{data?.congTacDang?.tongSoChiBo} chi bộ</p>
           <div className="mt-2 pt-2 border-t">
-            <p className="text-lg text-gray-500">Kết nạp: {data?.congTacDang?.soLuongDaKetNap}/{data?.congTacDang?.chiTieuKetNap} ({data?.congTacDang?.tyLeDaKetNap}%)</p>
+            <p className="text-lg text-gray-500">Kết nạp: {data?.congTacDang?.soLuongDaKetNap}/{data?.congTacDang?.chiTieuKetNap} ({data?.congTacDang?.tyLeDaKetNapText}%)</p>
           </div>
         </div>
 

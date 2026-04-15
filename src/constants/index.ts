@@ -4,6 +4,9 @@ export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'UBND Phường AB
 
 export const DEFAULT_PAGE_SIZE = 20;
 
+// Environment
+export { API_BASE_URL, MINIO_BASE_URL } from "./env";
+
 // Router
 export { CATEGORIES, MENU_ITEMS, MENU_ITEMS_DRAFT } from "./router";
 

@@ -14,8 +14,8 @@ export const useTongQuanHoSoHanhChinh = () => {
       if (response.status === EResponseStatus.SUCCESS) {
         setData(response.data);
         setChartOption(createChartOption([
-          { value: response.data.tongHoSoDungHan, name: "Đúng hạn", color: "#2563eb" },
-          { value: response.data.tongHoSoQuaHan ?? 0, name: "Quá hạn", color: "#ef4444" },
+          { value: response.data.dungHanDaGiaiQuyet + response.data.dungHanDangGiaiQuyet, name: "Đúng hạn", color: "#2563eb" },
+          { value: response.data.treHanDaGiaiQuyet + response.data.treHanDangGiaiQuyet, name: "Quá hạn", color: "#ef4444" },
         ]));
       }
     }

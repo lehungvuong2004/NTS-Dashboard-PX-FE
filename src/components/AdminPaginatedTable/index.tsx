@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import type { Pagination } from "../../types/tableData";
 import { Icon } from "@iconify/react";
 
@@ -6,22 +6,15 @@ export default function AdminPaginatedTable({ list, pagination, onPageChange, ma
   list: any[],
   pagination: Pagination,
   onPageChange: (page: number) => void,
-  maxHeight: string,
+  maxHeight?: string,
   headerElement: React.ReactNode,
   bodyElement: (item: any) => React.ReactNode,
 }) {
-
-  const [maxHeightClass, setMaxHeightClass] = useState("max-h-[calc(100vh-15rem)]");
-  
-  useEffect(() => {
-    setMaxHeightClass(maxHeight ? `max-h-[${maxHeight}]` : "max-h-[calc(100vh-46rem)]");
-  }, [maxHeight])
-  
   const handlePageChange = (page: number) => onPageChange(page);
 
   return (
     <>
-      <div className={`overflow-y-auto ${maxHeightClass}`}>
+      <div className="overflow-y-auto" style={{ maxHeight: maxHeight ?? "calc(100vh - 15rem)" }}>
         <table className="w-full text-base">
           <thead className="sticky top-0 z-10 bg-white text-base font-bold text-gray-600 border-b border-gray-200 pb-2">
             {headerElement}
