@@ -26,14 +26,14 @@ export default function TongQuanHoSoHanhChinh() {
               <span>Đã giải quyết</span>
               <Icon icon="ri:police-badge-fill" width="1rem" height="1rem" className="text-emerald-600" />
             </div>
-            <div className="text-2xl font-bold text-emerald-600 leading-none">{data.tongHoSoDaGiaiQuyet}</div>
+            <div className="text-2xl font-bold text-emerald-600 leading-none">{data?.treHanDaGiaiQuyet + data?.dungHanDaGiaiQuyet}</div>
           </div>
           <div className="rounded-2xl bg-blue-50 border border-blue-100 p-3 flex flex-col gap-2">
             <div className="flex items-center justify-between text-xs font-medium text-blue-800">
               <span>Đang giải quyết</span>
               <Icon icon="zondicons:shield" width="1rem" height="1rem" className="text-blue-600" />
             </div>
-            <div className="text-2xl font-bold text-blue-600 leading-none">{data.tongHoSoDangGiaiQuyet}</div>
+            <div className="text-2xl font-bold text-blue-600 leading-none">{data?.treHanDangGiaiQuyet + data?.dungHanDangGiaiQuyet}</div>
           </div>
         </div>
       </div>

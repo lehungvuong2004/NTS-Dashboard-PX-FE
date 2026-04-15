@@ -13,14 +13,14 @@ export default function TongQuanDauTuCong() {
         <Icon className="text-blue-600" icon="si:bar-chart-fill" width="2rem" height="2rem" />
         <span className="text-2xl font-bold text-gray-900">Đầu tư công</span>
       </div>
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2">
         <div className="flex-1 text-center border-r border-gray-200">
-          <div className="text-xs uppercase text-gray-700">Tổng dự án</div>
-          <div className="text-lg font-bold text-gray-900">{data?.tongSoDuAn}</div>
+          <div className="text-sm uppercase text-gray-700">Tổng dự án</div>
+          <div className="text-xl font-bold text-gray-900">{data?.tongSoDuAn}</div>
         </div>
         <div className="flex-1 text-center">
-          <div className="text-xs uppercase text-gray-700">Tổng mức đầu tư</div>
-          <div className="text-lg font-bold text-gray-900">{formatNumberVI(data?.tongSoDauTu)} {data?.donViTinh}</div>
+          <div className="text-sm uppercase text-gray-700">Tổng mức đầu tư</div>
+          <div className="text-xl font-bold text-gray-900">{formatNumberVI(data?.tongSoDauTu)} {data?.donViTinh}</div>
         </div>
       </div>
       <div className="flex gap-4 items-center flex-1">

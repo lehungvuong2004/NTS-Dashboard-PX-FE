@@ -22,7 +22,7 @@ export default function TongQuanPhanAnhKienNghi() {
             />}
           </div>
           {trangThaiPhanAnhData.map((item: any) => (
-            <div className="flex items-center justify-between md:mx-0 mx-30">
+            <div key={item.name} className="flex items-center justify-between md:mx-0 mx-30">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
                 <span className="text-gray-700">{item.name}</span>

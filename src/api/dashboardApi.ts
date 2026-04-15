@@ -210,3 +210,15 @@ export const getDashboardTongQuanDauTuCong = async (): Promise<BaseResponse<any>
   const response = await getWithAuth<BaseResponse<any>>(`/tongquan/dau-tu-cong?ma_don_vi=${maDonVi}`);
   return response;
 }
+
+export const getDashboardTongQuanThuNganSach = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/thu-ngan-sach?ma_don_vi=${maDonVi}`);
+  return response;
+}
+
+export const getDashboardTongQuanChiNganSach = async (): Promise<BaseResponse<any>> => {
+  const maDonVi = getCurrentInfo().maDonVi;
+  const response = await getWithAuth<BaseResponse<any>>(`/tongquan/chi-ngan-sach?ma_don_vi=${maDonVi}`);
+  return response;
+}

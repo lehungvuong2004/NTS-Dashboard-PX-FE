@@ -3,13 +3,15 @@ import { useLoadingActions } from "../../features/generral/generralHooks";
 import { EDashboardQuocPhongAnNinh, EResponseStatus } from "../../enums";
 // import { getCurrentInfo } from "../../features/generral/generralHooks";
 import {
-  // getDashboardTongQuanCongTacDang,
+  getDashboardTongQuanCongTacDang,
   getDashboardTongQuanHoSoHanhChinh,
   getDashboardTongQuanPhanAnhKienNghi,
   getDashboardTongQuanAnNinhChinhTri,
-  getDashboardTongQuanDauTuCong
+  getDashboardTongQuanDauTuCong,
+  getDashboardTongQuanThuNganSach,
+  getDashboardTongQuanChiNganSach,
 } from "../../api/dashboardApi";
-import { roundNumber } from "../../utils";
+import { formatNumberVI, roundNumber } from "../../utils";
 
 export const useTongQuanV2 = () => {
   const { showLoading, hideLoading } = useLoadingActions();
@@ -49,21 +51,7 @@ export const useTongQuanV2 = () => {
 
     let congTacDangData = {};
     const getCongTacDangData = async () => {
-      // const response = await getDashboardTongQuanCongTacDang();
-      const response = {
-        status: EResponseStatus.SUCCESS,
-        data: {
-          soDangVien: 804,
-          soChiBo: 42,
-          ketNap: 4,
-          chiTieu: 26,
-          tyLe: 15.38,
-          tongTang: 18,
-          tongGiam: 8,
-          dauKy: 794,
-          cuoiKy: 804,
-        }
-      }
+      const response = await getDashboardTongQuanCongTacDang();
       if (response.status === EResponseStatus.SUCCESS) {
         congTacDangData = {
           tongSoDangVien: response.data.soDangVien,
@@ -71,6 +59,7 @@ export const useTongQuanV2 = () => {
           chiTieuKetNap: response.data.chiTieu,
           soLuongDaKetNap: response.data.ketNap,
           tyLeDaKetNap: response.data.tyLe,
+          tyLeDaKetNapText: roundNumber(response.data.tyLe, 2),
         };
         tickers.push(`🏛️ Công tác Đảng: Tiến độ kết nạp đạt ${response.data.tyLe}% chỉ tiêu`);
       }
@@ -80,12 +69,13 @@ export const useTongQuanV2 = () => {
     const getHoSoHanhChinhData = async () => {
       const response = await getDashboardTongQuanHoSoHanhChinh();
       if (response.status === EResponseStatus.SUCCESS) {
-        const tyLeHoSoDangXuLy = response.data.tongHoSoTiepNhan > 0 ? (response.data.tongHoSoDungHan / response.data.tongHoSoTiepNhan) * 100 : 0;
+        const tongSoHoSoDangXuLy = response.data.treHanDangGiaiQuyet + response.data.dungHanDangGiaiQuyet;
+        const tyLeHoSoDangXuLy = response.data.tongHoSoTiepNhan > 0 ? (tongSoHoSoDangXuLy / response.data.tongHoSoTiepNhan) * 100 : 0;
         const tyLeHoSoDangXuLyText = roundNumber(tyLeHoSoDangXuLy)
         hoSoHanhChinhData = {
           tongSoHoSo: response.data.tongHoSoTiepNhan,
-          tongSoHoSoDungHan: response.data.tongHoSoDungHan,
-          tongSoHoSoDangXuLy: response.data.tongHoSoDangGiaiQuyet,
+          tongSoHoSoDungHan: response.data.dungHanDaGiaiQuyet,
+          tongSoHoSoDangXuLy,
           tyLeHoSoDangXuLy,
         }
         tickers.push(`✅ Tỷ lệ hồ sơ đúng hạn: ${tyLeHoSoDangXuLyText}%`)
@@ -157,19 +147,35 @@ export const useTongQuanV2 = () => {
       tickers.push(`🏗️ Đầu tư công: ${response.data.tongDuAn} dự án — tổng mức ${response.data.tongMucDauTu} ${response.data.donViTinh}`)
     }
 
-    let thuNganSachData = {
-      tongSoThucHien: 22893,
-      tongSoKeHoach: 87500,
-      donViTinh: "triệu",
-      tyLe: 38.22,
-    };
+    let thuNganSachData = {};
+    const getThuNganSachData = async () => {
+      const response = await getDashboardTongQuanThuNganSach();
+      if (response.status === EResponseStatus.SUCCESS) {
+        thuNganSachData = {
+          tongSoThucHien: formatNumberVI(response.data.tongThu ?? 0),
+          tongSoKeHoach: formatNumberVI(response.data.chiTieu ?? 0),
+          donViTinh: response.data.donViTinh,
+          tyLe: response.data.tyLe,
+          tyLeText: roundNumber(response.data.tyLe, 2),
+        }
+        tickers.push(`🏦 Thu ngân sách: ${response.data.tongSoThucHien} ${response.data.donViTinh}`)
+      }
+    }
     
-    let chiNganSachData = {
-      tongSoThucHien: 44835,
-      tongSoKeHoach: 349842,
-      donViTinh: "triệu",
-      tyLe: 12.81,
-    };
+    let chiNganSachData = {};
+    const getChiNganSachData = async () => {
+      const response = await getDashboardTongQuanChiNganSach();
+      if (response.status === EResponseStatus.SUCCESS) {
+        chiNganSachData = {
+          tongSoThucHien: formatNumberVI(response.data.tongChi ?? 0),
+          tongSoKeHoach: formatNumberVI(response.data.chiTieu ?? 0),
+          donViTinh: response.data.donViTinh,
+          tyLe: response.data.tyLe,
+          tyLeText: roundNumber(response.data.tyLe, 2),
+        }
+        tickers.push(`🏦 Chi ngân sách: ${response.data.tongSoThucHien} ${response.data.donViTinh}`)
+      }
+    }
     
     (async () => {
       await Promise.all([
@@ -178,6 +184,8 @@ export const useTongQuanV2 = () => {
         getPhanAnhKienNghiData(),
         getAnNinhTratTuData(),
         getDauTuCongData(),
+        getThuNganSachData(),
+        getChiNganSachData(),
       ]);
 
       setData({

@@ -38,7 +38,6 @@ export default function AdminDanhMuc() {
           list={data}
           pagination={paginatedData}
           onPageChange={handlePageChange}
-          maxHeight="10rem"
           headerElement={
             <tr>
               <th className="px-4 py-3 text-center w-20">STT</th>

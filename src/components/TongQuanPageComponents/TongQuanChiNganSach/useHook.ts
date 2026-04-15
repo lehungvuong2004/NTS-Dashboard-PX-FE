@@ -1,19 +1,44 @@
 import { useEffect, useState } from "react";
-import { getRootFontSizePx } from "../../../utils";
+import { getRootFontSizePx, roundNumber } from "../../../utils";
+import { EResponseStatus } from "../../../enums";
+import { getDashboardTongQuanChiNganSach } from "../../../api/dashboardApi";
+import { BLUE_PURPLE_07 as COLORS } from "../../../constants";
+import { useNavigate } from "react-router-dom";
 
 export const useTongQuanChiNganSach = () => {
+  const navigate = useNavigate();
   const [data, setData] = useState<any>(null);
   const [chartOption, setChartOption] = useState<any>(null);
 
-  useEffect(() => { (async () => {
-    setData(null);
-    // TODO: Get data from API
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await getDashboardTongQuanChiNganSach();
+      if (response.status === EResponseStatus.SUCCESS) {
+        const chiTiet = response.data.chiTiet.filter((item: any) => item.soChi > 0).map((item: any, index: number) => ({
+          value: item.soChi,
+          name: item.danhMucChi,
+          color: COLORS[index % COLORS.length],
+        }));
+        setData({
+          tongSoChi: response.data.tongChi,
+          tongSoKeHoach: response.data.chiTieu,
+          donViTinh: response.data.donViTinh,
+          tyLe: response.data.tyLe,
+          tyLeText: roundNumber(response.data.tyLe, 2),
+          chiTiet: chiTiet.length > 3 ? chiTiet.slice(0, 3) : chiTiet,
+          chiTietCount: chiTiet.length,
+        });
+        setChartOption(createChartOption(chiTiet));
+      }
+    }
+    fetchData();
+  }, []);
 
-    setChartOption(createChartOption(chiNganSachMock));
-    setData(chiNganSachMock);
-  })() }, []);
+  const handleViewMore = () => {
+    navigate("/kinh-te-xa-hoi");
+  }
 
-  return { data, chartOption }
+  return { data, chartOption, handleViewMore }
 }
 
 const createChartOption = (value: any[]) => {
@@ -42,11 +67,3 @@ const createChartOption = (value: any[]) => {
     ],
   }
 }
-
-const chiNganSachMock = [
-  { value: 950, name: "Chi đầu tư phát triển", color: "#22d3ee" },
-  { value: 286.165, name: "Tổng chi cân đối NSĐP", color: "#3b82f6" },
-  { value: 187.590, name: "Chi các chương trình mục tiêu", color: "#22d3ee" },
-  { value: 256.624, name: "Chi bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
-  { value: 21.994, name: "Dự phòng", color: "#8b5cf6" },
-];

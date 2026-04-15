@@ -1,20 +1,44 @@
 import { useEffect, useState } from "react";
-import { getRootFontSizePx } from "../../../utils";
+import { getRootFontSizePx, roundNumber } from "../../../utils";
+import { EResponseStatus } from "../../../enums";
+import { getDashboardTongQuanThuNganSach } from "../../../api/dashboardApi";
+import { BLUE_PURPLE_06 as COLORS } from "../../../constants";
+import { useNavigate } from "react-router-dom";
 
 export const useTongQuanThuNganSach = () => {
+  const navigate = useNavigate();
   const [data, setData] = useState<any>(null);
   const [chartOption, setChartOption] = useState<any>(null);
 
-  useEffect(() => { (async () => {
-    setData(null);
-    // TODO: Get data from API
-    
-    // lấy dữ liệu thu ngần sách
-    setData(dataMock);
-    setChartOption(createChartOption(dataMock));
-  })() }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await getDashboardTongQuanThuNganSach();
+      if (response.status === EResponseStatus.SUCCESS) {
+        const chiTiet = response.data.chiTiet.filter((item: any) => item.soThu > 0).map((item: any, index: number) => ({
+          value: item.soThu,
+          name: item.danhMucThu,
+          color: COLORS[index % COLORS.length],
+        }));
+        setData({
+          tongSoThu: response.data.tongThu,
+          tongSoKeHoach: response.data.chiTieu,
+          donViTinh: response.data.donViTinh,
+          tyLe: response.data.tyLe,
+          tyLeText: roundNumber(response.data.tyLe, 2),
+          chiTiet: chiTiet.length > 3 ? chiTiet.slice(0, 3) : chiTiet,
+          chiTietCount: chiTiet.length,
+        });
+        setChartOption(createChartOption(chiTiet));
+      }
+    }
+    fetchData();
+  }, []);
 
-  return { data, chartOption }
+  const handleViewMore = () => {
+    navigate("/kinh-te-xa-hoi");
+  }
+
+  return { data, chartOption, handleViewMore }
 }
 
 const createChartOption = (value: any[]) => {
@@ -43,10 +67,3 @@ const createChartOption = (value: any[]) => {
     ],
   }
 }
-const dataMock = [
-  { value: 7.398, name: "Các khoản thu xã hưởng 100%", color: "#22d3ee" },
-  { value: 28.157, name: "Các khoản thu phân chia theo tỷ lệ", color: "#3b82f6" },
-  { value: 272.604, name: "Thu bổ sung cân đối", color: "#22d3ee" },
-  { value: 256.624, name: "Thu bổ sung từ ngân sách để cải cách tiền lương", color: "#7c3aed" },
-  { value: 188.540, name: "Thu bổ sung có mục tiêu", color: "#8b5cf6" },
-];

@@ -1,8 +1,8 @@
 import { EResponseStatus } from "../enums";
 import { useAuthStore } from "../features/auth/authStore";
+import { API_BASE_URL } from "../constants";
 
 const PREFIX_URL = "/api/v1";
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "https://api-dashboard.hcmict.com.vn";
 const DEFAULT_TIMEOUT = 15000
 
 interface RequestOptions extends RequestInit {
@@ -18,7 +18,7 @@ async function request<T>(url: string, options: RequestOptions = {}, isAuth: boo
 
   try {
     const token = getToken();
-    const response = await fetch(BASE_URL + PREFIX_URL + url, {
+    const response = await fetch(API_BASE_URL + PREFIX_URL + url, {
       ...fetchOptions,
       signal: controller.signal,
       headers: {
@@ -60,7 +60,7 @@ export const del = <T>(url: string): Promise<T> => request<T>(url, { method: "DE
 
 export const upload = async <T>(url: string, formData: FormData) => {
   const token = getToken();
-  const response = await fetch(BASE_URL + PREFIX_URL + url, {
+  const response = await fetch(API_BASE_URL + PREFIX_URL + url, {
     method: "POST",
     headers: {
       Authorization: token ? `Bearer ${token}` : ""
@@ -73,14 +73,12 @@ export const upload = async <T>(url: string, formData: FormData) => {
   return response.json() as Promise<T>;
 }
 
-export const download = async (url: string, filename: string, isAuth: boolean = false) => {
-  const token = getToken();
-  const response = await fetch(BASE_URL + PREFIX_URL + url, {
+export const download = async (url: string, filename: string, authorization: string = "") => {
+  const response = await fetch(url, {
     method: "GET",
-    headers: {
-      Authorization: isAuth ? (token ? `Bearer ${token}` : "") : "",
-      "Content-Type": "application/octet-stream",
-    },
+    headers: authorization
+    ? { Authorization: authorization, "Content-Type": "application/octet-stream" }
+    : { "Content-Type": "application/octet-stream" },
   });
   if (!response.ok) throw new Error("Download failed");
 
@@ -90,6 +88,11 @@ export const download = async (url: string, filename: string, isAuth: boolean = 
   link.href = window.URL.createObjectURL(blob);
   link.download = filename;
   link.click();
+}
+
+export const downloadWithAuth = async (url: string, filename: string) => {
+  const token = getToken();
+  await download( API_BASE_URL + PREFIX_URL + url, filename, `Bearer ${token}`);
 }
 
 export const getWithAuth = <T>(url: string): Promise<T> => request<T>(url, { method: "GET" }, true);

@@ -27,7 +27,6 @@ export default function Header() {
         const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) })).filter((item: any) => item.label !== undefined);
         setTabs(preTabs);
 
-        
         const currentPath = preTabs.find((tab) => tab.path === location.pathname);
         if (!currentPath) {
           navigate('/');

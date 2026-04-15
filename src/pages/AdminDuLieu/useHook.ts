@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 import type { Pagination } from "../../types/tableData";
-import { downloadExcelTemplate, uploadExcel } from "../../api/duLieu";
+import { downloadExcelTemplate, downloadUploadedFile, getLichSuUpload, uploadExcel } from "../../api/duLieu";
 import { EResponseStatus } from "../../enums";
 import { toast } from "sonner";
-import { waitFor } from "../../utils";
+import { waitFor, formatDateTime } from "../../utils";
 
 export default function useAdminDuLieu() {
-  const [historyData, setHistoryData] = useState<any>([]);
-  const [paginatedHistory, setPaginatedHistory] = useState<Pagination>({
+  const [rawData, setRawData] = useState<any>([]);
+  const [data, setData] = useState<any>([]);
+  const [pagination, setPagination] = useState<Pagination>({
     pageSize: DEFAULT_PAGE_SIZE,
     pageNumber: 1,
     countPages: 0,
@@ -16,24 +17,48 @@ export default function useAdminDuLieu() {
   });
 
   useEffect(() => {
-    setHistoryData(historyDataMock);
-    setPaginatedHistory({
-      pageSize: DEFAULT_PAGE_SIZE,
-      pageNumber: 1,
-      countPages: 2,
-      countItems: 28,
-    });
+    const fetchData = async () => {
+      const response = await getLichSuUpload();
+      if (response.status === EResponseStatus.SUCCESS) {
+        setRawData(response.data.map((item: any, index: number) => ({
+          ...item,
+          index: index + 1,
+          tenFile: item.duongDanFile.split("/").pop(),
+          thoiGian: formatDateTime(item.thoiGianCapNhat),
+        })));
+        setPagination({
+          pageSize: DEFAULT_PAGE_SIZE,
+          pageNumber: 1,
+          countPages: Math.ceil(response.data.countItems / DEFAULT_PAGE_SIZE),
+          countItems: response.data.countItems,
+        });
+      }
+    }
+    fetchData();
   }, []);
 
+  useEffect(() => {
+    if (rawData.length > 0) {
+      handlePageChange(1);
+    }
+  }, [rawData]);
+
   const handlePageChange = (page: number) => {
-    setPaginatedHistory({
-      ...paginatedHistory,
+    setData(rawData.slice((page - 1) * pagination.pageSize, page * pagination.pageSize));
+    setPagination({
+      ...pagination,
       pageNumber: page,
+      countItems: rawData.length,
+      countPages: Math.ceil(rawData.length / pagination.pageSize),
     });
   }
 
   const handleDownloadExcelTemplate = async () => {
     await downloadExcelTemplate();
+  }
+
+  const handleDownloadUploadedFile = async (url: string) => {
+    await downloadUploadedFile(url);
   }
 
   //#region file upload
@@ -89,7 +114,7 @@ export default function useAdminDuLieu() {
       setUploadStatus("success")
       await waitFor(3000)
       setFile(null)
-      inputRef.current = null;
+      inputRef.current!.value = "";
       setUploadStatus("notyet")
     } else {
       toast.error(response.message)
@@ -100,17 +125,18 @@ export default function useAdminDuLieu() {
   // hủy upload
   const handleCancel = () => {
     setFile(null);
-    inputRef.current = null;
+    inputRef.current!.value = "";
     setUploadStatus("notyet");
   }
   //#endregion
 
   return {
-    historyData,
-    paginatedHistory,
+    data,
+    pagination,
     handlePageChange,
     handleDownloadExcelTemplate,
-
+    handleDownloadUploadedFile,
+    
     file,
     inputRef,
     uploadStatus,
@@ -122,202 +148,3 @@ export default function useAdminDuLieu() {
     handleCancel,
   }
 }
-
-const historyDataMock = [
-  {
-    id: "1",
-    index: 1,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "2",
-    index: 2,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "3",
-    index: 3,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "4",
-    index: 4,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "5",
-    index: 5,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "6",
-    index: 6,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "7",
-    index: 7,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "8",
-    index: 8,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "9",
-    index: 9,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "10",
-    index: 10,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "11",
-    index: 11,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "12",
-    index: 12,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "13",
-    index: 13,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "14",
-    index: 14,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "15",
-    index: 15,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "16",
-    index: 16,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "17",
-    index: 17,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "18",
-    index: 18,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "19",
-    index: 19,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "20",
-    index: 20,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "21",
-    index: 21,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "22",
-    index: 22,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "23",
-    index: 23,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "24",
-    index: 24,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "25",
-    index: 25,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "26",
-    index: 26,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "27",
-    index: 27,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-  {
-    id: "28",
-    index: 28,
-    ten: "du_lieu_dashboard_20260319142346.xlsx",
-    thoiGian: "19/03/2026 14:23:46",
-    trangThai: "Hoàn tất",
-  },
-];
