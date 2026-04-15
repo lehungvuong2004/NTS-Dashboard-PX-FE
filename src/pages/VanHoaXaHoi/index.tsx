@@ -1,144 +1,176 @@
-import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
+import { Icon } from "@iconify/react";
 import { useVanHoaXaHoi } from "./useHook";
-export default function VanHoaXaHoi() {
-  const { vanHoaXaHoiData, moiTruongData, moiTruongOption, cchcChuyenDoiSoData } = useVanHoaXaHoi();
 
-  const renderVanHoaXaHoi = () => (
-    <div className="col-span-1 md:col-span-6 card p-4 space-y-2">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
-        <div className="text-lg font-bold text-gray-900">Văn hóa - Xã hội</div>
+const BAR_H = "2.5rem";
+export default function VanHoaXaHoi() {
+  const { danSoData, yTeData, giaoDucData } = useVanHoaXaHoi();
+
+  const renderDanSo = () => (
+    <div className="bg-white rounded-xl border border-gray-100 p-6 h-full shadow-sm">
+      <div className="flex items-center gap-3 mb-6">
+        <Icon icon="solar:users-group-rounded-bold" className="text-blue-600" width="2rem" height="2rem" />
+        <span className="font-bold text-xl text-slate-800">Dân số, lao động</span>
       </div>
-      {vanHoaXaHoiData && vanHoaXaHoiData.map((item: any) => (
-        <div key={item.id} className="flex items-center justify-between">
-          <div className="flex flex-col gap-2">
-            <span className="text-gray-600">
-              {item.nhiem_vu}{" "}
-              <b>
-                ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
-              </b>
-            </span>
+
+      <h3 className="text-lg font-bold text-slate-700 mb-4">Dân số</h3>
+
+      {/* Dòng: Dân số trên địa bàn */}
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48 leading-tight">Dân số trên địa bàn</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {danSoData?.danSoTrenDiaBan?.option && <ReactECharts option={danSoData.danSoTrenDiaBan.option} style={{ height: "100%" }} opts={{ renderer: "svg" }} />}
           </div>
-          {item.danh_gia === "Chưa đạt" && <div className="text-red-700 bg-red-50 rounded-full border border-red-700 px-4">{item.danh_gia}</div>}
-          {(item.danh_gia === "Đạt" || item.danh_gia === "Vượt") && <div className="text-green-700 bg-green-50 rounded-full border border-green-700 px-4">{item.danh_gia}</div>}
-          {item.danh_gia === "Chưa đánh giá" && <div className="text-yellow-700 bg-yellow-50 rounded-full border border-yellow-700 px-4">{item.danh_gia}</div>}
+          <div className=" flex text-sm font-bold text-slate-700 w-24 text-right">
+            {" "}
+            {danSoData?.danSoTrenDiaBan?.hienTai} / {danSoData?.danSoTrenDiaBan?.dinhMuc}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48 leading-tight">Tỷ lệ tăng dân số tự nhiên</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {danSoData?.tyLeTangDanSoTuNhien?.option && <ReactECharts option={danSoData.tyLeTangDanSoTuNhien.option} style={{ height: "100%" }} opts={{ renderer: "svg" }} />}
+          </div>
+          <div className="text-sm font-bold text-slate-700 w-24 text-right">
+            {danSoData?.tyLeTangDanSoTuNhien?.hienTai} / {danSoData?.tyLeTangDanSoTuNhien?.dinhMuc}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-dashed border-gray-300 my-6" />
+
+      <h3 className="text-xl font-bold text-slate-700 mb-4">Lao động</h3>
+
+      {[
+        { label: "Tỷ lệ lao động đã qua đào tạo", key: "tyLeLaoDongDaQuaDaoTao", val: "100/100" },
+        { label: "Tỷ lệ người lao động tham gia BHXH so với lực lượng lao động trong độ tuổi lao động  ", key: "tyLeThamGiaBHXH", val: "23,23/35,98" },
+        { label: "Tỷ lệ người lao động tham gia BHTN so với lực lượng lao động trong độ tuổi lao động", key: "tyLeThamGiaBHTN", val: "22,30/34,27" },
+      ].map((item) => (
+        <div key={item.key} className="flex items-center gap-4 mb-4 w-full">
+          <div className="text-base font-medium text-slate-500 w-32 md:w-48 leading-tight">{item.label}</div>
+          <div className="flex-1 flex items-center gap-3">
+            <div className="flex-1" style={{ height: BAR_H }}>
+              {danSoData?.[item.key]?.option && <ReactECharts option={danSoData[item.key].option} style={{ height: "100%" }} opts={{ renderer: "svg" }} />}
+            </div>
+            <div className="text-sm font-bold text-slate-700 w-24 text-right">{item.val}</div>
+          </div>
         </div>
       ))}
     </div>
   );
 
-  const renderMoiTruongOverview = () => (
-    <div className="col-span-2 flex flex-col gap-4">
-      <div className="flex-1 relative p-5 rounded-2xl bg-[#EBF0FE] border border-[#9CB4D3] flex flex-col justify-center gap-1">
-        <div className="text-gray-600 text-base">Hộ dân dùng nước sạch</div>
-        <div className="flex items-baseline">
-          <span className="text-5xl font-extrabold text-blue-700">{moiTruongData?.textHoDanDungNuocSach ?? "0/0"}</span>
-          <span className="text-base ml-1 text-blue-700"> hộ dân</span>
-        </div>
-        <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeHoDanDungNuocSach ?? 0}%</div>
-        <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB] w-10 h-10" />
+  const renderYte = () => (
+    <div className="bg-white rounded-xl  shadow-sm border border-gray-100 p-6  h-full ">
+      <div className="flex items-center gap-3 mb-6">
+        <Icon icon="solar:heart-pulse-bold" className="text-blue-600" width="2rem" height="2rem" />
+        <span className="font-bold text-xl text-slate-800">Y tế</span>
       </div>
-      <div className="flex-1 relative p-5 rounded-2xl bg-[#ECF5F4] border border-[#ADCBC8] flex flex-col justify-center gap-1">
-        <div className="text-gray-600 text-base">Cơ sở kiểm tra môi trường</div>
-        <div className="flex items-baseline">
-          <span className="text-5xl font-extrabold text-emerald-700">{moiTruongData?.textCoSoKiemTraMoiTruong ?? "0/0"}</span>
-          <span className="text-base ml-1 text-emerald-700"> cơ sở</span>
+      <h3 className="text-lg font-bold text-slate-700 mb-4">Tỷ lệ trẻ dưới 5 tuổi suy dinh dưỡng</h3>
+
+      {/* Cân nặng */}
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48">Cân nặng theo tuổi</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {yTeData?.canNangTheoTuoi?.option && <ReactECharts option={yTeData.canNangTheoTuoi.option} style={{ height: "100%" }} />}
+          </div>
+          <div className="text-sm font-bold w-24 text-right">
+            {yTeData?.canNangTheoTuoi?.hienTai}/{yTeData?.canNangTheoTuoi?.dinhMuc}
+          </div>
         </div>
-        <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeCoSoKiemTraMoiTruong ?? 0}%</div>
-        <Icon icon="tdesign:building-filled" className="absolute top-4 right-4 text-[#0D887A] w-10 h-10" />
       </div>
-      <div className="flex-1 relative p-5 rounded-2xl bg-[#F9F6D3] border border-[#EAD671] flex flex-col justify-center gap-1">
-        <div className="text-gray-600 text-base">Thu gom rác thải sinh hoạt</div>
-        <div className="flex items-baseline">
-          <span className="text-5xl font-extrabold text-amber-700">{moiTruongData?.textRacThaiThuGom ?? "0/0"}</span>
-          <span className="text-base ml-1 text-amber-700"> tấn</span>
+
+      {/* Chiều cao */}
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48">Chiều cao theo tuổi</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {yTeData?.chieuCaoTheoTuoi?.option && <ReactECharts option={yTeData.chieuCaoTheoTuoi.option} style={{ height: "100%" }} />}
+          </div>
+          <div className="text-sm font-bold w-24 text-right">
+            {yTeData?.chieuCaoTheoTuoi?.hienTai}/{yTeData?.chieuCaoTheoTuoi?.dinhMuc}
+          </div>
         </div>
-        <div className="bg-white self-start px-2 py-0.5 rounded-full text-sm font-bold text-green-600 border border-green-100">{moiTruongData?.tyLeRacThaiThuGom ?? 0}%</div>
-        <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E] w-10 h-10" />
+      </div>
+
+      <div className="border-t border-dashed border-gray-300 my-6" />
+
+      {/* Tiêu chí quốc gia */}
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48">Tỷ lệ xã đạt tiêu chí quốc gia về y tế</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {yTeData?.tietchiQuocGiaYTe?.option && <ReactECharts option={yTeData.tietchiQuocGiaYTe.option} style={{ height: "100%" }} />}
+          </div>
+          <div className="text-sm font-bold w-24 text-right">
+            {yTeData?.tietchiQuocGiaYTe?.hienTai}/{yTeData?.tietchiQuocGiaYTe?.dinhMuc}
+          </div>
+        </div>
+      </div>
+
+      {/* BHYT */}
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48">Tỷ lệ người dân tham gia BHYT</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {yTeData?.thamGiaBHYT?.option && <ReactECharts option={yTeData.thamGiaBHYT.option} style={{ height: "100%" }} />}
+          </div>
+          <div className="text-sm font-bold w-24 text-right">
+            {yTeData?.thamGiaBHYT?.hienTai}/{yTeData?.thamGiaBHYT?.dinhMuc}
+          </div>
+        </div>
+      </div>
+
+      {/* Hồ sơ sức khỏe */}
+      <div className="flex items-center gap-4 mb-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48">Tỷ lệ dân số được quản lý bằng hồ sơ sức khỏe điện tử</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {yTeData?.hoSoSucKhoe?.option && <ReactECharts option={yTeData.hoSoSucKhoe.option} style={{ height: "100%" }} />}
+          </div>
+          <div className="text-sm font-bold w-24 text-right">
+            {yTeData?.hoSoSucKhoe?.hienTai}/{yTeData?.hoSoSucKhoe?.dinhMuc}
+          </div>
+        </div>
+      </div>
+
+      {/* Hiến máu */}
+      <div className="flex items-center gap-4 w-full">
+        <div className="text-base font-medium text-slate-500 w-32 md:w-48">Huy động hiến máu nhân đạo</div>
+        <div className="flex-1 flex items-center gap-3">
+          <div className="flex-1" style={{ height: BAR_H }}>
+            {yTeData?.hienMau?.option && <ReactECharts option={yTeData.hienMau.option} style={{ height: "100%" }} />}
+          </div>
+          <div className="text-sm font-bold w-24 text-right">
+            {yTeData?.hienMau?.hienTai}/{yTeData?.hienMau?.dinhMuc}
+          </div>
+        </div>
       </div>
     </div>
   );
-
-  const renderMoiTruongChart = () => (
-    <div className="col-span-4 bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
-      <div className="flex items-center gap-2 mb-6">
-        <Icon icon="solar:leaf-bold" width="1.5rem" height="1.5rem" className="text-blue-600" />
-        <div className="text-lg font-bold text-gray-800">Chỉ tiêu môi trường</div>
+  const renderGiaoDuc = () => (
+    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="flex items-center gap-3 mb-4">
+        <Icon icon="solar:notebook-bold" className="text-blue-600" width="2rem" height="2rem" />
+        <span className="font-bold text-lg text-slate-800">Giáo dục đào tạo</span>
       </div>
-      <div className="h-100 w-full">
-        {moiTruongOption != null && <ReactECharts option={moiTruongOption} style={{ height: "100%", width: "100%" }} opts={{ renderer: "canvas" }} />}
-      </div>
-    </div>
-  );
-
-  const renderChuyenDoiSo = () => (
-    <div className="col-span-1 md:col-span-3 card p-4 h-78">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="solar:chart-2-bold" width="1.5rem" height="1.5rem" className="text-blue-800/85" />
-        <div className="text-lg font-bold text-gray-900">Chuyển đổi số</div>
-      </div>
-      {/* <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-xl bg-gray-50 border border-gray-200 mb-4">
-        <div className="flex items-center gap-3">
-          <Icon icon="solar:folder-with-files-outline" width="2rem" height="2rem" className="text-gray-500" />
-          <div>
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wide">TỔNG HỒ SƠ</div>
-            <div className="text-3xl font-bold text-gray-900">{cchcChuyenDoiSoData?.tongSoHoSo ?? '---'}</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-4 text-sm">
-          <span className="font-semibold text-emerald-600">{cchcChuyenDoiSoData?.tyLeDungHan ?? '---'}% Đúng hạn</span>
-          <span className="font-semibold text-red-600">{cchcChuyenDoiSoData?.tyLeQuaHan ?? '---'}% Quá hạn</span>
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <div className="flex flex-col gap-1 bg-blue-50 rounded-xl border border-blue-100 p-4">
-          <div className="flex items-center gap-2 text-xs font-medium text-blue-800 uppercase tracking-wide">
-            <Icon icon="mdi:earth" width="1rem" height="1rem" />
-            NỘP TRỰC TUYẾN
-          </div>
-          <div className="text-2xl font-bold text-blue-700">{cchcChuyenDoiSoData?.tongSoNopTrucTuyen ?? '---'}</div>
-        </div>
-        <div className="flex flex-col gap-1 bg-gray-50 rounded-xl border border-gray-200 p-4">
-          <div className="flex items-center gap-2 text-xs font-medium text-gray-600 uppercase tracking-wide">
-            <Icon icon="mdi:office-building-outline" width="1rem" height="1rem" />
-            NỘP TRỰC TIẾP
-          </div>
-          <div className="text-2xl font-bold text-gray-800">{cchcChuyenDoiSoData?.tongSoNopTrucTiep ?? '---'}</div>
-        </div>
-      </div>
-      <div className="text-base font-bold text-gray-900 mb-3">Chuyển đổi số</div> */}
-      <div className="space-y-2 mb-6">
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">VNEID kích hoạt</span>
-          <span className="font-semibold text-blue-600">{cchcChuyenDoiSoData?.vneidKichHoat ?? "---"}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Số hóa hồ sơ</span>
-          <span className="font-semibold text-blue-600">{cchcChuyenDoiSoData?.soHoaHoSo ?? "---"} trang</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Dịch vụ mức 4</span>
-          <span className="font-semibold text-blue-600">{cchcChuyenDoiSoData?.dichVuMuc4 ?? "---"} hồ sơ</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Tỷ lệ số hóa</span>
-          <span className="font-semibold text-emerald-600">{cchcChuyenDoiSoData?.tyLeSoHoa ?? "---"}%</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Phiên CDS cộng đồng</span>
-          <span className="font-semibold text-blue-600">{cchcChuyenDoiSoData?.phienCdsCongDong ?? "---"} phiên</span>
-        </div>
+      <div className="w-full aspect-[16/7] min-h-[25rem]">
+        {giaoDucData?.option && <ReactECharts option={giaoDucData.option} style={{ height: "100%", width: "100%" }} opts={{ renderer: "svg" }} notMerge={true} />}
       </div>
     </div>
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-16 md:mb-0">
-      {false && renderMoiTruongOverview()}
-      {false && renderMoiTruongChart()}
-      {false && renderChuyenDoiSo()}
-      {renderVanHoaXaHoi()}
+    <div className="gap-4 flex flex-col ">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div className="md:col-span-6">{renderDanSo()}</div>
+        <div className="md:col-span-6">{renderYte()}</div>
+      </div>
+      {renderGiaoDuc()}
     </div>
   );
 }
