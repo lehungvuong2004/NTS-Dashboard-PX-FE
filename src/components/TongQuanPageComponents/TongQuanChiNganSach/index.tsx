@@ -5,7 +5,7 @@ import { formatNumberVI } from "../../../utils";
 
 export default function TongQuanChiNganSach() {
   const { data, chartOption, handleViewMore } = useTongQuanChiNganSach();
-  if (data === undefined) console.error("TongQuanChiNganSach: data is not loaded");
+  if (!data) return <></>;
 
   return (
     <div className="flex flex-col gap-4 h-90 card p-4">

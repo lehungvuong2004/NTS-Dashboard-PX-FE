@@ -5,7 +5,7 @@ import { getCurrentInfo } from "../features/generral/generralHooks";
 
 export const getDanhMucDashboardList = async (): Promise<BaseResponse<any>> => {
     const maDonVi = getCurrentInfo().maDonVi;
-    const response = await get<BaseResponse<any>>(`/danh-muc?maDonVi=${maDonVi}`);
+    const response = await get<BaseResponse<any>>(`/danh-muc?ma_don_vi=${maDonVi}`);
     return response;
 }
 

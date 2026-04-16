@@ -5,6 +5,7 @@ import { formatNumberVI } from "../../../utils";
 
 export default function TongQuanThuNganSach() {
   const { data, chartOption, handleViewMore } = useTongQuanThuNganSach();
+  if (!data) return <></>;
 
   return (
     <div className="flex flex-col gap-4 h-90 card p-4">
