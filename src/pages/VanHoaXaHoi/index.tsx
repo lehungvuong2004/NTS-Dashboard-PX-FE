@@ -165,7 +165,12 @@ export default function VanHoaXaHoi() {
   );
 
   return (
+    
     <div className="gap-4 flex flex-col ">
+       <div>
+        <h1 className="text-3xl font-bold text-slate-800">Văn hóa -xã hội</h1>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">Thứ Hai, 23/03/2026</p>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div className="md:col-span-6">{renderDanSo()}</div>
         <div className="md:col-span-6">{renderYte()}</div>
