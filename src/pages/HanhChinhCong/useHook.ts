@@ -123,7 +123,7 @@ const createLineOption = (dates: any, seriesData: any, rem: any) => {
         name: s.name,
         type: "line",
         data: s.data,
-        smooth: true,
+        smooth: false,
 
         symbol: isMobile ? "none" : "circle",
         symbolSize: isMobile ? 0 : isTongHop ? 0.8 * rem : 0.6 * rem,

@@ -148,6 +148,10 @@ export default function HanhChinhCong() {
   return (
     <>
       <div className="md:grid-cols-12 grid-cols-1 gap-4 grid md:col-span-12">
+        <div className="md:col-span-12">
+          <h1 className="text-3xl font-bold text-slate-800">Hành Chính Công</h1>
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">Thứ Hai, 23/03/2026</p>
+        </div>
         <div className="md:col-span-6">{renderHanhChinh()}</div>
         <div className="md:col-span-6">{renderBaoCaoThuTuc()}</div>
         {renderDanhGiaOption()}
