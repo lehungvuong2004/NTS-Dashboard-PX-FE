@@ -120,7 +120,7 @@ const nongDanXaData: TNongDanXa = {
 };
 
 const hoiLienHiepPhuNuData: THoiLienHiep = {
-  tongChiHoi: 1917,
+  tongChiHoi: 19,
   tongHoiVien: 4.948,
   phatTrienHoiVien: 25,
   tongPhatTrienHoiVien: 60,
@@ -146,7 +146,7 @@ const doanThanhNienData: THoiLienHiep = {
   tongPhatTrienHoiVien: 200,
   giam: 2,
   toVayVon: 14,
-  tongSoHoVay: 641,
+  tongSoHoVay: 631,
   tongSoTien: 36.667,
 };
 const getBarOption = (current: number, total: number, color: string, bgColor = "#f0f0f0") => {

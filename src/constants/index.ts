@@ -1,6 +1,7 @@
-export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'UBND Phường ABC', isUsedIKnow: false, logoUrl: null, maTrangChu: null } as const;
+export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Ủy Ban Nhân Dân Phường ABC', isUsedIKnow: false, logoUrl: null, maTrangChu: null } as const;
 // export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội TP.HCM', isUsedIKnow: false, logoUrl: "dashboard-ktxh/xahoahoi/logo/logo-dang.png", maTrangChu: "tong_quan_v2" } as const;
-// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'UBND Phường Bình Hưng Hòa', isUsedIKnow: false, logoUrl: null, maTrangChu: null } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Ủy Ban Nhân Dân Phường Bình Hưng Hòa', isUsedIKnow: false, logoUrl: null, maTrangChu: null } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongcauonglanh', tenDonVi: 'Ủy Ban Nhân Dân Phường Cầu Ông Lãnh', isUsedIKnow: false, logoUrl: null, maTrangChu: null } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
 

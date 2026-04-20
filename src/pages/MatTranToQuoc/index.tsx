@@ -16,7 +16,7 @@ export default function MatTranToQuoc() {
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div className="bg-[#FCF1E5] p-4 rounded-xl border border-[#E6C29D]">
             <div className="flex justify-between items-center">
-              <p className="text-base text-gray-600 max-w-[50%]">Công tác an sinh xã hội đã tặng</p>
+              <p className="text-base text-gray-600 max-w-[50%]">Công tác an sinh xã hội</p>
 
               <div className="bg-orange-100 p-2 rounded-lg">
                 <Icon icon="solar:users-group-two-rounded-bold" width="2rem" height="2rem" className="text-orange-600" />
@@ -24,7 +24,7 @@ export default function MatTranToQuoc() {
             </div>
             <p className="text-4xl font-extrabold text-[#E78D29]">
               {uyBanMatTranToQuoc?.raw?.anSinhXaHoi}
-              <span className="text-base ml-1">quà</span>
+              <span className="text-base ml-1">suất quà đã tặng</span>
             </p>
             <div className="mt-2 inline-block bg-white px-3 py-1 rounded-full text-sm text-gray-500">Trị giá 1.041 triệu đồng</div>
           </div>
@@ -97,7 +97,7 @@ export default function MatTranToQuoc() {
 
         <div className="space-y-4 mb-6">
           <div className="flex items-center gap-3">
-            <span className="text-base text-gray-500 w-28 leading-tight">Chỉ tiêu phát triển</span>
+            <span className="text-base text-gray-500 w-28 leading-tight">Chỉ tiêu phát triển hội viên</span>
             <div className="flex-1 flex items-center">{hoiNongDanXa?.charts && <ReactECharts option={hoiNongDanXa.charts.phatTrien} style={{ height: "50%", width: "100%" }} />}</div>
 
             <span className="text-base font-bold text-gray-700 whitespace-nowrap ml-auto">
@@ -178,7 +178,7 @@ export default function MatTranToQuoc() {
         </div>
         <div className="space-y-4 mb-6">
           <div className="flex items-center gap-3">
-            <span className="text-base text-gray-500 w-28 leading-tight">Chỉ tiêu phát triển</span>
+            <span className="text-base text-gray-500 w-28 leading-tight">Chỉ tiêu phát triển hội viên</span>
             <div className="flex-1 flex items-center">{hoiPhuNu?.charts && <ReactECharts option={hoiPhuNu.charts.phatTrien} style={{ height: "50%", width: "100%" }} />}</div>
             <span className="text-base font-bold text-gray-700 whitespace-nowrap ml-auto">
               {hoiPhuNu?.raw?.phatTrienHoiVien}/<span>{hoiPhuNu?.raw?.tongPhatTrienHoiVien} hội viên</span>
@@ -237,7 +237,7 @@ export default function MatTranToQuoc() {
 
         <div className="space-y-4 mb-6">
           <div className="flex items-center gap-3">
-            <span className="text-base text-gray-500 w-28 leading-tight">Chỉ tiêu phát triển</span>
+            <span className="text-base text-gray-500 w-28 leading-tight">Chỉ tiêu phát triển hội viên</span>
             <div className="flex-1 flex items-center">{hoiCuuChienBinh?.charts && <ReactECharts option={hoiCuuChienBinh.charts.phatTrien} style={{ height: "50%", width: "100%" }} />}</div>
             <span className="text-base font-bold text-gray-700 whitespace-nowrap ml-auto">
               {hoiCuuChienBinh?.raw?.phatTrienHoiVien}/{hoiCuuChienBinh?.raw?.tongPhatTrienHoiVien} hội viên
@@ -332,19 +332,12 @@ export default function MatTranToQuoc() {
   };
 
   return (
-    <>
-      <div className="mb-4">
-        <h1 className="text-3xl font-bold text-slate-800">Mặt trận Tổ quốc</h1>
-        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">Thứ Hai, 23/03/2026</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-        {renderMatTranToQuoc()}
-        {renderHoiNongDan()}
-        {renderHoiPhuNuComp()}
-        {renderCuuChienBinhComp()}
-        {renderDoanThanhNienComp()}
-      </div>
-    </>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      {renderMatTranToQuoc()}
+      {renderHoiNongDan()}
+      {renderHoiPhuNuComp()}
+      {renderCuuChienBinhComp()}
+      {renderDoanThanhNienComp()}
+    </div>
   );
 }

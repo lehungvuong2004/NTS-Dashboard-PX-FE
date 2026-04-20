@@ -61,7 +61,7 @@ export const useTongQuanV2 = () => {
           tyLeDaKetNap: response.data.tyLe,
           tyLeDaKetNapText: roundNumber(response.data.tyLe, 2),
         };
-        tickers.push(`🏛️ Công tác Đảng: Tiến độ kết nạp đạt ${response.data.tyLe}% chỉ tiêu`);
+        tickers.push(`🏛️ Công tác Đảng: Tiến độ kết nạp đạt ${roundNumber(response.data.tyLe, 2)}% chỉ tiêu`);
       }
     }
 
@@ -144,21 +144,23 @@ export const useTongQuanV2 = () => {
           tongSoDuAn: response.data.tongDuAn,
         }
       }
-      tickers.push(`🏗️ Đầu tư công: ${response.data.tongDuAn} dự án — tổng mức ${response.data.tongMucDauTu} ${response.data.donViTinh}`)
+      tickers.push(`🏗️ Đầu tư công: ${response.data.tongDuAn} dự án — tổng mức ${formatNumberVI(response.data.tongMucDauTu)} ${response.data.donViTinh}`)
     }
 
     let thuNganSachData = {};
     const getThuNganSachData = async () => {
       const response = await getDashboardTongQuanThuNganSach();
       if (response.status === EResponseStatus.SUCCESS) {
+        const chiTieu = formatNumberVI(response.data.chiTieu ?? 0);
+        const tongThu = formatNumberVI(response.data.tongThu ?? 0);
         thuNganSachData = {
-          tongSoThucHien: formatNumberVI(response.data.tongThu ?? 0),
-          tongSoKeHoach: formatNumberVI(response.data.chiTieu ?? 0),
+          tongSoThucHien: tongThu,
+          tongSoKeHoach: chiTieu,
           donViTinh: response.data.donViTinh,
           tyLe: response.data.tyLe,
           tyLeText: roundNumber(response.data.tyLe, 2),
         }
-        tickers.push(`🏦 Thu ngân sách: ${response.data.tongSoThucHien} ${response.data.donViTinh}`)
+        tickers.push(`🏦 Thu ngân sách: ${tongThu} ${response.data.donViTinh}`)
       }
     }
     
@@ -166,14 +168,16 @@ export const useTongQuanV2 = () => {
     const getChiNganSachData = async () => {
       const response = await getDashboardTongQuanChiNganSach();
       if (response.status === EResponseStatus.SUCCESS) {
+        const chiTieu = formatNumberVI(response.data.chiTieu ?? 0);
+        const tongChi = formatNumberVI(response.data.tongChi ?? 0);
         chiNganSachData = {
-          tongSoThucHien: formatNumberVI(response.data.tongChi ?? 0),
-          tongSoKeHoach: formatNumberVI(response.data.chiTieu ?? 0),
+          tongSoThucHien: tongChi,
+          tongSoKeHoach: chiTieu,
           donViTinh: response.data.donViTinh,
           tyLe: response.data.tyLe,
           tyLeText: roundNumber(response.data.tyLe, 2),
         }
-        tickers.push(`🏦 Chi ngân sách: ${response.data.tongSoThucHien} ${response.data.donViTinh}`)
+        tickers.push(`🏦 Chi ngân sách: ${tongChi} ${response.data.donViTinh}`)
       }
     }
     
@@ -230,7 +234,7 @@ export const useTongQuanV2 = () => {
         ],
       })
 
-      setTickerData([ ...tickers, ...tickers, ...tickers, ...tickers, ...tickers ]);
+      setTickerData([ ...tickers, ...tickers, ...tickers, ...tickers, ...tickers, ...tickers, ...tickers, ...tickers, ...tickers, ...tickers ]);
     })()
     
  
