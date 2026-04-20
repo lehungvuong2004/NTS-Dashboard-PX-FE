@@ -18,9 +18,7 @@ export default function MainLayout() {
     <div className="min-h-screen flex flex-col overflow-hidden">
       <Header />
       <div className="h-[calc(100vh-5.3rem)] md:h-[calc(100vh-4.625rem-4rem-1px)] overflow-y-auto">
-        <main className="px-4 md:px-8 py-4 md:py-6 grow">
-          <Outlet />
-        </main>
+        <Outlet />
       </div>
       <Footer />
       {getCurrentInfo().isUsedIKnow && <IKnowPopup />}

@@ -152,21 +152,21 @@ export default function VanHoaXaHoi() {
       </div>
     </div>
   );
+
   const renderGiaoDuc = () => (
     <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
       <div className="flex items-center gap-3 mb-4">
         <Icon icon="solar:notebook-bold" className="text-blue-600" width="2rem" height="2rem" />
         <span className="font-bold text-lg text-slate-800">Giáo dục đào tạo</span>
       </div>
-      <div className="w-full aspect-[16/7] min-h-[25rem]">
+      <div className="w-full aspect-16/7 min-h-6">
         {giaoDucData?.option && <ReactECharts option={giaoDucData.option} style={{ height: "100%", width: "100%" }} opts={{ renderer: "svg" }} notMerge={true} />}
       </div>
     </div>
   );
 
   return (
-    
-    <div className="gap-4 flex flex-col ">
+    <div className="px-4 md:px-8 py-4 md:py-6 mb-16 md:mb-0 gap-4 flex flex-col">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div className="md:col-span-6">{renderDanSo()}</div>
         <div className="md:col-span-6">{renderYte()}</div>

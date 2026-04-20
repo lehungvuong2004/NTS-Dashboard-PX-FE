@@ -332,7 +332,7 @@ export default function MatTranToQuoc() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+    <div className="px-4 md:px-8 py-4 md:py-6 mb-16 md:mb-0 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
       {renderMatTranToQuoc()}
       {renderHoiNongDan()}
       {renderHoiPhuNuComp()}

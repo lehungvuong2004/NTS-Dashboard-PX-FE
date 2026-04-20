@@ -11,7 +11,7 @@ export const CATEGORIES: { id: string; path: string; icon: string }[] = [
   { id: "phan_anh_khieu_nai", path: "/phan-anh-khieu-nai", icon: "fluent:people-community-12-filled" },
   { id: "hoi_dong_nhan_dan", path: "/hoi-dong-nhan-dan", icon: "fluent:people-community-12-filled" },
   { id: "mat_tran_to_quoc", path: "/mat-tran-to-quoc", icon: "fluent:people-community-12-filled" },
-  { id: "doanh_nghiep", path: "/doanh-nghiep", icon: "fluent:people-community-12-filled" },
+  { id: "ban_do", path: "/ban-do", icon: "gis:map-route" },
 ];
 
 export const MENU_ITEMS: any[] = [

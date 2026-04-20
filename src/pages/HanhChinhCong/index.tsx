@@ -1,11 +1,10 @@
 import ReactECharts from "echarts-for-react";
 import { Icon } from "@iconify/react";
 import { useHanhChinhCong } from "./useHook";
-import { getRootFontSizePx } from "../../utils";
 
 export default function HanhChinhCong() {
   const { hanhChinhCongData, thuTucHanhChinhData, chartData } = useHanhChinhCong();
-  const rem = getRootFontSizePx();
+
   const renderHanhChinh = () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {/* Tổng số tiếp nhận */}
@@ -53,6 +52,7 @@ export default function HanhChinhCong() {
       </div>
     </div>
   );
+
   const renderBaoCaoThuTuc = () => (
     <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-full flex flex-col">
       <div className="flex items-center gap-2 mb-10">
@@ -104,7 +104,7 @@ export default function HanhChinhCong() {
             <h3 className="text-xl font-bold text-gray-900">Điểm đánh giá chất lượng phục vụ hành chính công</h3>
           </div>
 
-          <select className="border rounded-lg p-3 text-base">
+          <select className="border border-gray-300 rounded-lg p-2 text-base">
             {months.map((m) => (
               <option key={m} value={m}>
                 Tháng {m.toString().padStart(2, "0")}/2026
@@ -112,10 +112,11 @@ export default function HanhChinhCong() {
             ))}
           </select>
         </div>
-        <ReactECharts option={chartData.danhGiaOption} style={{ height: `${300 / rem}rem`, width: "100%" }} />
+        <ReactECharts option={chartData.danhGiaOption} style={{ height: "21.5rem", width: "100%" }} />
       </div>
     );
   };
+
   const renderChatLuongOption = () => {
     if (!chartData?.xepHangOption) return null;
 
@@ -131,7 +132,7 @@ export default function HanhChinhCong() {
 
           {/* Select tháng */}
           {/* <Icon icon="solar:alt-arrow-down-bold" width="24" height="24"  style={{color: #991313}} /> */}
-          <select className="border rounded-lg p-4 text-base">
+          <select className="border border-gray-300 rounded-lg p-2 text-base">
             {months.map((m) => (
               <option key={m} value={m}>
                 Tháng {m.toString().padStart(2, "0")}/2026
@@ -141,13 +142,14 @@ export default function HanhChinhCong() {
         </div>
 
         {/* Chart */}
-        <ReactECharts option={chartData.xepHangOption} style={{ height: `${300 / rem}rem`, width: "100%" }} />
+        <ReactECharts option={chartData.xepHangOption} style={{ height: "21.5rem", width: "100%" }} />
       </div>
     );
   };
+
   return (
     <>
-      <div className="md:grid-cols-12 grid-cols-1 gap-4 grid md:col-span-12">
+      <div className="px-4 md:px-8 py-4 md:py-6 mb-16 md:mb-0 md:grid-cols-12 grid-cols-1 gap-4 grid md:col-span-12">
         <div className="md:col-span-6">{renderHanhChinh()}</div>
         <div className="md:col-span-6">{renderBaoCaoThuTuc()}</div>
         {renderDanhGiaOption()}

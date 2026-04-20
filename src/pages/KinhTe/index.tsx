@@ -114,6 +114,7 @@ export default function KinhTe() {
       </div>
     );
   };
+
   const renderDauTuCong = () => {
     const getProgressColor = (value: number) => {
       if (value >= 80) return "#14B0A3";
@@ -173,7 +174,7 @@ export default function KinhTe() {
 
   return (
     <>
-      <div className="grid gap-4 mb-16 md:mb-0">
+      <div className="px-4 md:px-8 py-4 md:py-6 mb-16 md:mb-0 grid gap-4">
         {renderKinhTeOverview()}
         <div className="md:grid-cols-12 grid gap-4">
           <div className="md:col-span-8 grid">{renderThuNganSach()}</div>

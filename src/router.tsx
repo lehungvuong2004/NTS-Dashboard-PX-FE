@@ -19,6 +19,7 @@ import TongQuanV2 from "./pages/TongQuanV2";
 import TongQuanV1 from "./pages/TongQuanV1";
 import HoiDongNhanDan from "./pages/HoiDongNhanDan";
 import MatTranToQuoc from "./pages/MatTranToQuoc";
+import BanDo from "./pages/BanDo";
 
 export const router = createBrowserRouter([
   {
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
           { path: "/quoc-phong-an-ninh", element: <QuocPhongAnNinh /> },
           { path: "/hoi-dong-nhan-dan", element: <HoiDongNhanDan /> },
           { path: "/mat-tran-to-quoc", element: <MatTranToQuoc /> },
+          { path: "/ban-do", element: <BanDo /> },
         ],
       },
       {
