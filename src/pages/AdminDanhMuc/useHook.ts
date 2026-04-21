@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { getDanhMucList, updateDanhMuc } from "../../api/danhMucApi";
-import type { FilterOptions, Pagination } from "../../types/tableData";
+import type { FilterOptions, Pagination } from "../../types";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 import { toast } from "sonner";
 import { useLoadingActions } from "../../features/generral/generralHooks";

@@ -1,5 +1,5 @@
 import React from "react";
-import type { Pagination } from "../../types/tableData";
+import type { Pagination } from "../../types";
 import { Icon } from "@iconify/react";
 
 export default function AdminPaginatedTable({ list, pagination, onPageChange, maxHeight, headerElement: headerElement, bodyElement }: {

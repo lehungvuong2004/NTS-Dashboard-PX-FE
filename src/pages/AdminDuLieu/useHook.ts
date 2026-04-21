@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
-import type { Pagination } from "../../types/tableData";
+import type { Pagination } from "../../types";
 import { downloadExcelTemplate, downloadUploadedFile, getLichSuUpload, uploadExcel } from "../../api/duLieu";
 import { EResponseStatus } from "../../enums";
 import { toast } from "sonner";
