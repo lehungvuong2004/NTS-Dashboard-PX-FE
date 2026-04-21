@@ -1,20 +1,23 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { getCurrentInfo, useConfirmationActions } from "../../features/generral/generralHooks";
+import { getCurrentInfo, useCategoriesActions, useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
 import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
 import { EResponseStatus } from "../../enums";
 import { getLogoUrl } from "../../utils";
+import type { GenerralCategory } from "../../types";
 
 export default function Header() {
-  const [tabs, setTabs] = useState<any[]>([]);
   const navigate = useNavigate();
   const location = useLocation();
-  const { showConfirm } = useConfirmationActions();
-  const { logout } = useAuth();
   const isAuthenticated = useIsAuthenticatedSelector();
+  const { logout } = useAuth();
+  const { showConfirm } = useConfirmationActions();
+  const { setCategories } = useCategoriesActions();
+
+  const [tabs, setTabs] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<string>();
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
@@ -22,10 +25,11 @@ export default function Header() {
     (async () => {
       const response = await getDanhMucDashboardList();
       if (response.status === EResponseStatus.SUCCESS) {
-        const danhMucFilterList = response.data.filter((item: any) => item.isHienThi).map((item: any) => ({ id: item.ma, label: item.ten }));
+        const danhMucFilterList = response.data.filter((item: any) => item.isHienThi).map((item: any) => ({ id: item.ma, label: item.ten, template: item.cauHinh }));
         const danhMucMap = new Map(danhMucFilterList.map((item: any) => [item.id, item]));
-        const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) })).filter((item: any) => item.label !== undefined);
+        const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) }) as GenerralCategory).filter((item: any) => item.label !== undefined);
         setTabs(preTabs);
+        setCategories(preTabs);
 
         const currentPath = preTabs.find((tab) => tab.path === location.pathname);
         if (!currentPath) {

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { GenerralToast, GenerralConfirmation } from "../../types";
+import type { GenerralToast, GenerralConfirmation, GenerralCategory } from "../../types";
 import { EDashboardKyDuLieu } from "../../enums";
 
 interface GenerralState {
@@ -26,6 +26,9 @@ interface GenerralState {
   
   lastUpdateTime: Date | null;
   setLastUpdateTime: (time: Date | null) => void;
+
+  categories: GenerralCategory[] | null;
+  setCategories: (categories: GenerralCategory[] | null) => void;
 }
 
 export const useGenerralStore = create<GenerralState>((set) => ({
@@ -52,4 +55,7 @@ export const useGenerralStore = create<GenerralState>((set) => ({
   
   lastUpdateTime: null,
   setLastUpdateTime: (time: Date | null) => set({ lastUpdateTime: time }),
+
+  categories: null,
+  setCategories: (categories) => set({ categories })
 }));

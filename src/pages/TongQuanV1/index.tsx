@@ -1,14 +1,14 @@
 import { Icon } from '@iconify/react';
 import { useTongQuanV1 } from "./useHook";
 import { getCurrentInfo } from "../../features/generral/generralHooks";
-import TongQuanCongTacDang from "../../components/TongQuanPageComponents/TongQuanCongTacDang";
-import TongQuanDauTuCong from "../../components/TongQuanPageComponents/TongQuanDauTuCong";
-import TongQuanQuocPhongAnNinh from "../../components/TongQuanPageComponents/TongQuanQuocPhongAnNinh";
-import TongQuanThuNganSach from "../../components/TongQuanPageComponents/TongQuanThuNganSach";
-import TongQuanChiNganSach from "../../components/TongQuanPageComponents/TongQuanChiNganSach";
-import TongQuanHoSoHanhChinh from "../../components/TongQuanPageComponents/TongQuanHoSoHanhChinh";
-import TongQuanPhanAnhKienNghi from "../../components/TongQuanPageComponents/TongQuanPhanAnhKienNghi";
-import TongQuanDanhGiaChung from "../../components/TongQuanPageComponents/TongQuanDanhGiaChung";
+import TongQuanCongTacDang from "../../components/PageComponents/TongQuanCongTacDang";
+import TongQuanDauTuCong from "../../components/PageComponents/TongQuanDauTuCong";
+import TongQuanQuocPhongAnNinh from "../../components/PageComponents/TongQuanQuocPhongAnNinh";
+import TongQuanThuNganSach from "../../components/PageComponents/TongQuanThuNganSach";
+import TongQuanChiNganSach from "../../components/PageComponents/TongQuanChiNganSach";
+import TongQuanHoSoHanhChinh from "../../components/PageComponents/TongQuanHoSoHanhChinh";
+import TongQuanPhanAnhKienNghi from "../../components/PageComponents/TongQuanPhanAnhKienNghi";
+import TongQuanDanhGiaChung from "../../components/PageComponents/TongQuanDanhGiaChung";
 
 export default function TongQuanV1() {
   const { year, updatedTime } = useTongQuanV1();

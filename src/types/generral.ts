@@ -8,3 +8,11 @@ export interface GenerralConfirmation {
   description: string;
   onConfirm?: () => void;
 }
+
+export interface GenerralCategory {
+  id: string;
+  label: string;
+  path: string;
+  icon: string;
+  template: string;
+}

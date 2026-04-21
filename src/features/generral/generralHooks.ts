@@ -63,3 +63,10 @@ export const useLastUpdateTimeActions = () => {
   const setLastUpdateTime = useGenerralStore.getState().setLastUpdateTime;
   return { setLastUpdateTime };
 }
+
+export const getCurrentCategories = () => useGenerralStore.getState().categories;
+export const useCategoriesSelector = () => useGenerralStore((s) => s.categories);
+export const useCategoriesActions = () => {
+  const setCategories = useGenerralStore.getState().setCategories;
+  return { setCategories };
+};
