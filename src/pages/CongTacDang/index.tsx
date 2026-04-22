@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useCongTacDang } from "./useHook";
-import { getCurrentInfo } from "../../features/generral/generralHooks";
+// import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 export default function CongTacDang() {
   const { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption } = useCongTacDang();
@@ -99,7 +99,7 @@ export default function CongTacDang() {
         <div className="h-72">{nguonPhatTrienOption && <ReactECharts option={nguonPhatTrienOption} style={{ height: "100%" }} />}</div>
       </div>
 
-      <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-8">
+      {/* <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-8">
         <div className="flex items-center gap-2 font-bold text-slate-800 text-2xl">
           <Icon icon="solar:shield-star-bold" className="text-blue-700 w-8 h-8" /> Nội dung công tác Đảng
         </div>
@@ -118,7 +118,7 @@ Xác minh tài sản, thu nhập năm 2026 đối với 07 đồng chí là cán
 07. Đồng chí Hoàng Thị Hảo, Phó Bí thư Chi bộ trường Mầm non Hòa Hưng.
           </pre>
         </div>}
-      </div>
+      </div> */}
 
       <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-8 font-bold text-slate-800 text-2xl">
