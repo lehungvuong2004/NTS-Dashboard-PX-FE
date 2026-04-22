@@ -51,6 +51,7 @@ export default function Header() {
     const prelogo = getLogoUrl();
     console.log("🚀 ~ Header ~ prelogo:", prelogo)
     setLogo(prelogo);
+    console.log("🚀 ~ Header ~ logo:", logo)
   }, [info])
 
   const selectTab = (tabId: string) => {
