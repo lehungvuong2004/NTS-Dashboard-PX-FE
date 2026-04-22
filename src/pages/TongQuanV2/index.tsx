@@ -15,7 +15,7 @@ export default function TongQuanV2() {
           ))}
         </div>
       </div>
-      <div className="w-full max-w-[1480px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div className="w-full max-w-[1480px] px-4 md:px-8 mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
         <div className="col-span-1 md:col-span-6 flex flex-col justify-center pr-3 border-r border-white/50">
           <h2 className="text-5xl font-bold">Dữ liệu tổng hợp năm {year}</h2>
           {/* <span className="text-gray-700">Thời gian cập nhật dữ liệu: {updatedTime}</span> */}
