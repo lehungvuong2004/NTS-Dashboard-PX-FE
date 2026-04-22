@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { getCurrentInfo, useCategoriesActions, useConfirmationActions } from "../../features/generral/generralHooks";
+import { useInfoSelector, useCategoriesActions, useConfirmationActions } from "../../features/generral/generralHooks";
 import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
 import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
@@ -13,6 +13,7 @@ export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const isAuthenticated = useIsAuthenticatedSelector();
+  const info = useInfoSelector();
   const { logout } = useAuth();
   const { showConfirm } = useConfirmationActions();
   const { setCategories } = useCategoriesActions();
@@ -20,12 +21,10 @@ export default function Header() {
   const [tabs, setTabs] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<string>();
   const [logo, setLogo] = useState<string | null | undefined>(null)
+  const [isOpenMobileMenu, setIsOpenMobileMenu] = useState<boolean>(false);
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
-    const prelogo = getLogoUrl();
-    console.log("🚀 ~ Header ~ prelogo:", prelogo)
-    setLogo(prelogo);
     (async () => {
       const response = await getDanhMucDashboardList();
       if (response.status === EResponseStatus.SUCCESS) {
@@ -46,7 +45,14 @@ export default function Header() {
     })();
   }, []);
 
+  useEffect(() => {
+    const prelogo = getLogoUrl();
+    console.log("🚀 ~ Header ~ prelogo:", prelogo)
+    setLogo(prelogo);
+  }, [useInfoSelector])
+
   const selectTab = (tabId: string) => {
+    setIsOpenMobileMenu(false);
     setActiveTab(tabId);
     navigate(tabs.find((tab) => tab.id === tabId)?.path || '');
   };
@@ -76,7 +82,7 @@ export default function Header() {
           {logo && <img src={logo} alt="logo" className="w-full h-full object-cover rounded-full" />}
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-white uppercase">{getCurrentInfo().tenDonVi}</h1>
+          <h1 className="text-xl font-bold text-white uppercase">{info.tenDonVi}</h1>
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
@@ -121,7 +127,7 @@ export default function Header() {
           {logo && <img src={logo} alt="logo" className="w-full h-full object-cover" />}
         </div>
         <div className="flex flex-col">
-          <h1 className="text-xl font-bold text-blue-900 uppercase">{getCurrentInfo().tenDonVi}</h1>
+          <h1 className="text-xl font-bold text-blue-900 uppercase">{info.tenDonVi}</h1>
           <span className="text-base text-blue-900">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
@@ -137,8 +143,11 @@ export default function Header() {
       : <div className="rounded-lg p-2 border border-blue-900 cursor-pointer" onClick={handlePressLogin}>
           <Icon className="text-blue-900" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
       </div>} */}
-      <div className="absolute bottom-[calc(-100vh+6rem)] left-0 w-full z-10 px-4 overflow-x-auto scrollbar-hide">
-        <div className="flex items-center gap-2 bg-white border-t-2 border-gray-100 shadow-md rounded-xl p-2 min-w-max">
+      <div className="absolute flex items-align gap-4 top-25 left-0 w-full z-100 px-4 overflow-x-auto scrollbar-hide">
+        <div className="bg-white/70 border-2 border-gray-100 rounded-full p-2" onClick={() => setIsOpenMobileMenu(!isOpenMobileMenu)}>
+          <Icon icon={isOpenMobileMenu ? "material-symbols:close-small-rounded" : "majesticons:menu-line"} width="3rem" height="3rem" className="text-blue-900" />
+        </div>
+        {isOpenMobileMenu && <div className="flex items-center gap-2 bg-white/95 border-2 border-gray-100 shadow-lg rounded-xl p-2 min-w-max">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -148,7 +157,7 @@ export default function Header() {
               {tab.label}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
     </header>;
 

@@ -17,7 +17,7 @@ export default function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col overflow-hidden">
       <Header />
-      <div className="h-[calc(100vh-5.3rem)] md:h-[calc(100vh-4.625rem-4rem-1px)] overflow-y-auto">
+      <div className="h-screen md:h-[calc(100vh-4.625rem-4rem-1px)] overflow-y-auto pb-48 md:pb-0">
         <Outlet />
       </div>
       <Footer />

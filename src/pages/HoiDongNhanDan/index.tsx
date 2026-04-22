@@ -5,7 +5,7 @@ export default function HoiDongNhanDan() {
   const { data } = useHoiDongNhanDan();
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 mb-16 md:mb-0 grid grid-cols-12 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-12 gap-4">
       <div className="col-span-12">
         <h2 className="text-3xl font-bold text-slate-800">Hội đồng nhân dân</h2>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">

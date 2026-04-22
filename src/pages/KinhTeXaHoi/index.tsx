@@ -530,7 +530,7 @@ export default function KinhTeXaHoi() {
   };
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 mb-16 md:mb-0 grid grid-cols-1 md:grid-cols-6 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-6 gap-4">
       <div className="col-span-1 md:col-span-6">{renderKinhTeOverview()}</div>
       <div className="col-span-1 md:col-span-6">{renderThuNganSach()}</div>
       <div className="col-span-1 md:col-span-6">{renderDauTuCong()}</div>
