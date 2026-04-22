@@ -57,10 +57,10 @@ const createBarOption = (hienTai: number, tong: number, color: string, bgColor: 
 };
 
 const hanhChinhCongMock = {
-  tiepNhan: 3304,
-  daXuLy: 1222,
-  treHan: 235,
-  ton: 42,
+  tiepNhan: 36,
+  daXuLy: 28,
+  treHan: 0,
+  ton: 8,
 };
 const baoCaoHanhChinhCongMock = {
   soLuongHoSo: 28,

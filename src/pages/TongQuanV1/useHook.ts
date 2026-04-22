@@ -32,7 +32,7 @@ export const useTongQuanV1 = () => {
 
     showLoading();
     setTimeout(() => hideLoading(), 500)
-    setUpdatedTime('08/04/2026 10:07');
+    setUpdatedTime('22/04/2026 07:53');
   }, []);
 
   return { time, date, year, updatedTime }
