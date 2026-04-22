@@ -8,7 +8,7 @@ export default function CongTacDang() {
   if (!data) return null;
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-12 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-12 gap-4">
       <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
         <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>

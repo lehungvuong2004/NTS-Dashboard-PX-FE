@@ -46,10 +46,12 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    const logoUrl = info.logoUrl;
+    console.log("🚀 ~ Header ~ logoUrl:", logoUrl)
     const prelogo = getLogoUrl();
     console.log("🚀 ~ Header ~ prelogo:", prelogo)
     setLogo(prelogo);
-  }, [useInfoSelector])
+  }, [info])
 
   const selectTab = (tabId: string) => {
     setIsOpenMobileMenu(false);

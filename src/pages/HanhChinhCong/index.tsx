@@ -149,7 +149,7 @@ export default function HanhChinhCong() {
 
   return (
     <>
-      <div className="px-4 md:px-8 py-4 md:py-6 md:grid-cols-12 grid-cols-1 gap-4 grid md:col-span-12">
+      <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 md:grid-cols-12 grid-cols-1 gap-4 grid md:col-span-12">
         <div className="md:col-span-6">{renderHanhChinh()}</div>
         <div className="md:col-span-6">{renderBaoCaoThuTuc()}</div>
         {renderDanhGiaOption()}

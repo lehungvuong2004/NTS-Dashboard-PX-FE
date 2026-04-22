@@ -174,7 +174,7 @@ export default function KinhTe() {
 
   return (
     <>
-      <div className="px-4 md:px-8 py-4 md:py-6 grid gap-4">
+      <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid gap-4">
         {renderKinhTeOverview()}
         <div className="md:grid-cols-12 grid gap-4">
           <div className="md:col-span-8 grid">{renderThuNganSach()}</div>

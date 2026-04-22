@@ -109,7 +109,7 @@ export default function QuocPhongAnNinh() {
   );
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 lg:grid-cols-2 gap-6">
       {renderCongAn()}
       {renderQuanSu()}
     </div>
