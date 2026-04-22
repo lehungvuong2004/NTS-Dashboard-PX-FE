@@ -17,6 +17,8 @@ export const CATEGORIES: { id: string; path: string; icon: string }[] = [
 export const MENU_ITEMS: any[] = [
   { id: "0", name: "Quản lý danh mục", path: "/admin/danh-muc", icon: "mdi:file-document-outline" },
   { id: "1", name: "Quản lý dữ liệu", path: "/admin/du-lieu", icon: "mdi:file-document-outline" },
+  { id: "2", name: "Quản lý trang", path: "/admin/trang", icon: "mdi:file-document-outline" },
+  { id: "3", name: "Nút chức năng", path: "/admin/nut-chuc-nang", icon: "mdi:file-document-outline" },
 ];
 
 export const MENU_ITEMS_DRAFT = [
