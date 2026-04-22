@@ -112,7 +112,7 @@ export const roundNumber = (value: number, x: number = 1) => {
 
 export const genMinIOUrl = (path: string | null | undefined) => path ? `${MINIO_BASE_URL}/${path}` : "";
 
-export const getLogoUrl = () => getCurrentInfo()?.logoUrl ? genMinIOUrl(getCurrentInfo()?.logoUrl) : "/logo.png";
+export const getLogoUrl = () => getCurrentInfo()?.logoUrl ? genMinIOUrl(getCurrentInfo()?.logoUrl) : getCurrentInfo().maDonVi === "xahoahoi" ? "/logo-dang.png" : "/logo.png";
 
 export const formatDateTime = (value: string | number | Date) => {
   const date = new Date(value);

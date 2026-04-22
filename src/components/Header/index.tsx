@@ -6,7 +6,7 @@ import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHoo
 import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
 import { EResponseStatus } from "../../enums";
-import { genMinIOUrl, getLogoUrl } from "../../utils";
+import { getLogoUrl } from "../../utils";
 import type { GenerralCategory } from "../../types";
 
 export default function Header() {
@@ -20,7 +20,6 @@ export default function Header() {
 
   const [tabs, setTabs] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<string>();
-  const [logo, setLogo] = useState<string | null | undefined>(null)
   const [isOpenMobileMenu, setIsOpenMobileMenu] = useState<boolean>(false);
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
@@ -44,15 +43,6 @@ export default function Header() {
       }
     })();
   }, []);
-
-  useEffect(() => {
-    const logoUrl = info.logoUrl;
-    console.log("🚀 ~ Header ~ logoUrl:", logoUrl)
-    const prelogo = getLogoUrl();
-    console.log("🚀 ~ Header ~ prelogo:", prelogo)
-    setLogo(prelogo);
-    console.log("🚀 ~ Header ~ logo:", logo)
-  }, [info])
 
   const selectTab = (tabId: string) => {
     setIsOpenMobileMenu(false);
@@ -82,8 +72,7 @@ export default function Header() {
     <header className="hidden md:flex justify-between items-center gap-8 bg-blue-900 px-8">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
-          {/* {logo && <img src={logo} alt="logo" className="w-full h-full object-cover rounded-full" />} */}
-          <img src={info.maDonVi === "xahoahoi" ? genMinIOUrl("dashboard-ktxh/xahoahoi/logo/logo-dang.png") : getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
+          <img src={getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex flex-col">
           <h1 className="text-xl font-bold text-white uppercase">{info.tenDonVi}</h1>
@@ -128,8 +117,7 @@ export default function Header() {
     <header className="relative flex md:hidden justify-between items-center gap-4 px-8 py-4 shadow-md">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
-          {/* {logo && <img src={logo} alt="logo" className="w-full h-full object-cover" />} */}
-          <img src={info.maDonVi === "xahoahoi" ? genMinIOUrl("dashboard-ktxh/xahoahoi/logo/logo-dang.png") : getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
+          <img src={getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex flex-col">
           <h1 className="text-xl font-bold text-blue-900 uppercase">{info.tenDonVi}</h1>
