@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import ReactECharts from "echarts-for-react";
 import { useCongTacDang } from "./useHook";
+import { getCurrentInfo } from "../../features/generral/generralHooks";
 // import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 export default function CongTacDang() {
@@ -99,26 +100,26 @@ export default function CongTacDang() {
         <div className="h-72">{nguonPhatTrienOption && <ReactECharts option={nguonPhatTrienOption} style={{ height: "100%" }} />}</div>
       </div>
 
-      {/* <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-8">
+      {getCurrentInfo().maDonVi === "xahoahoi" && <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-8">
         <div className="flex items-center gap-2 font-bold text-slate-800 text-2xl">
           <Icon icon="solar:shield-star-bold" className="text-blue-700 w-8 h-8" /> Nội dung công tác Đảng
         </div>
-        {getCurrentInfo().maDonVi === "xahoahoi" && <div className="px-4 text-lg">
-          <pre>Giám sát đối với Chi bộ ấp 1 và đồng chí Võ Ngọc Bảo, ĐUV, Bí thư Chi bộ trong việc thực hiện Kết luận số 01-KL/TW, ngày 18/5/2021 của Bộ chính trị tiếp tục thực hiện Chỉ thị số 05-CT/TW về đẩy mạnh học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh gắn với Kết luận 21-KL/TW, ngày 25/10/2021 của Ban Chấp hành Trung ương Đảng (Khóa XIII) về đẩy mạnh xây dựng, chỉnh đốn Đảng và hệ thống chính trị; kiên quyết ngăn chặn, đẩy lùi, xử lý nghiêm cán bộ, đảng viên suy thoái về tư tưởng chính trị, đạo đức, lối sống, biểu hiện “tự diễn biến”, “tự chuyển hóa”.
-2. Giám sát chi bộ ấp 3
-Giám sát đối với Chi bộ ấp 3 và đồng chí Trần Huy Quyền, Bí thư Chi bộ trong việc thực hiện công tác lãnh đạo, chỉ đạo tạo nguồn, phát triển đảng viên và đánh giá chất lượng đảng viên hằng năm.
-3. Kê khai tài sản
-Xác minh tài sản, thu nhập năm 2026 đối với 07 đồng chí là cán bộ diện Ban Thường vụ Đảng ủy quản lý, cụ thể như sau:
-01. Đồng chí Vũ Quang Khải, ĐUV, Phó Bí thư Đảng ủy Công ty cổ phần Cao su Hòa Bình;
-02. Đồng chí Hoàng Đình Tỉnh, ĐUV, Phó Chỉ huy trưởng BCH Quân sự xã;
-03. Đồng chí Võ Ngọc Bảo, ĐUV, Bí thư Chi bộ ấp 1;
-04. Đồng chí Phan Thị Tố Nga, Phó Trưởng phòng Văn hóa-xã hội;
-05. Đồng chí Nguyễn Mạc Trí, Bí thư Chi bộ trường THCS Quang Trung;
-06. Đồng chí Đồng Thị Huế, Phó Bí thư Chi bộ trường Tiểu học Lương Thế Vinh;
-07. Đồng chí Hoàng Thị Hảo, Phó Bí thư Chi bộ trường Mầm non Hòa Hưng.
-          </pre>
-        </div>}
-      </div> */}
+        <div className="px-4 text-xl">
+          <p className="font-bold">1. Giám sát chi bộ ấp 1</p>
+          <p className="indent-4">Giám sát đối với Chi bộ ấp 1 và đồng chí Võ Ngọc Bảo, ĐUV, Bí thư Chi bộ trong việc thực hiện Kết luận số 01-KL/TW, ngày 18/5/2021 của Bộ chính trị tiếp tục thực hiện Chỉ thị số 05-CT/TW về đẩy mạnh học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh gắn với Kết luận 21-KL/TW, ngày 25/10/2021 của Ban Chấp hành Trung ương Đảng (Khóa XIII) về đẩy mạnh xây dựng, chỉnh đốn Đảng và hệ thống chính trị; kiên quyết ngăn chặn, đẩy lùi, xử lý nghiêm cán bộ, đảng viên suy thoái về tư tưởng chính trị, đạo đức, lối sống, biểu hiện “tự diễn biến”, “tự chuyển hóa”.</p>
+          <p className="font-bold">2. Giám sát chi bộ ấp 3</p>
+          <p className="indent-4">Giám sát đối với Chi bộ ấp 3 và đồng chí Trần Huy Quyền, Bí thư Chi bộ trong việc thực hiện công tác lãnh đạo, chỉ đạo tạo nguồn, phát triển đảng viên và đánh giá chất lượng đảng viên hằng năm.</p>
+          <p className="font-bold">3. Kê khai tài sản</p>
+          <p className="indent-4">Xác minh tài sản, thu nhập năm 2026 đối với 07 đồng chí là cán bộ diện Ban Thường vụ Đảng ủy quản lý, cụ thể như sau:</p>
+          <p className="indent-8">01. Đồng chí Vũ Quang Khải, ĐUV, Phó Bí thư Đảng ủy Công ty cổ phần Cao su Hòa Bình;</p>
+          <p className="indent-8">02. Đồng chí Hoàng Đình Tỉnh, ĐUV, Phó Chỉ huy trưởng BCH Quân sự xã;</p>
+          <p className="indent-8">03. Đồng chí Võ Ngọc Bảo, ĐUV, Bí thư Chi bộ ấp 1;</p>
+          <p className="indent-8">04. Đồng chí Phan Thị Tố Nga, Phó Trưởng phòng Văn hóa-xã hội;</p>
+          <p className="indent-8">05. Đồng chí Nguyễn Mạc Trí, Bí thư Chi bộ trường THCS Quang Trung;</p>
+          <p className="indent-8">06. Đồng chí Đồng Thị Huế, Phó Bí thư Chi bộ trường Tiểu học Lương Thế Vinh;</p>
+          <p className="indent-8">07. Đồng chí Hoàng Thị Hảo, Phó Bí thư Chi bộ trường Mầm non Hòa Hưng.</p>
+        </div>
+      </div>}
 
       <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-8 font-bold text-slate-800 text-2xl">
