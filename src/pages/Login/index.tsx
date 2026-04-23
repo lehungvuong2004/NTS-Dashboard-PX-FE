@@ -14,11 +14,8 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="relative min-h-screen w-full">
-      <div className="absolute inset-0 z-0 flex items-center justify-center opacity-[0.05]">
-        <img src="/logo-raw.png" alt="background" className="w-screen h-screen grayscale blur" />
-      </div>
-      <div className="absolute inset-0 z-10 flex items-center justify-center">
+    <div className="min-h-screen w-full flex justify-center items-center bg-[url(/background-login.png)] bg-contain">
+      <div className="flex items-center justify-center">
         <div className="w-full max-w-xl bg-white/95 rounded-3xl shadow-xl px-8 sm:px-10 py-10">
           <div className="flex flex-col items-center mb-8">
             <img src={getLogoUrl()} alt="logo" className="h-20 w-20 object-cover mb-4" />
