@@ -20,6 +20,8 @@ import TongQuanV1 from "./pages/TongQuanV1";
 import HoiDongNhanDan from "./pages/HoiDongNhanDan";
 import MatTranToQuoc from "./pages/MatTranToQuoc";
 import BanDo from "./pages/BanDo";
+import AdminQuanLyTrang from "./pages/AdminQuanLyTrang";
+import AdminNutChucNang from "./pages/AdminNutChutNang";
 
 export const router = createBrowserRouter([
   {
@@ -54,6 +56,8 @@ export const router = createBrowserRouter([
         children: [
           { path: "/admin/danh-muc", element: <AdminDanhMuc /> },
           { path: "/admin/du-lieu", element: <AdminDuLieu /> },
+          { path: "/admin/trang", element: <AdminQuanLyTrang /> },
+          { path: "/admin/nut-chuc-nang", element: <AdminNutChucNang /> },
         ],
       },
       { path: "*", element: <NotFound /> },
