@@ -18,8 +18,8 @@ interface GenerralState {
   isSidebarExpand: boolean;
   setIsSidebarExpand: (value: boolean) => void;
   
-  info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, maTrangChu: string | null };
-  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, maTrangChu: string | null }) => void;
+  info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null };
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null }) => void;
   
   dataPeriod: { type: number, time: string };
   setDataPeriod: (value: { type: number, time: string }) => void;
@@ -47,8 +47,8 @@ export const useGenerralStore = create<GenerralState>((set) => ({
   isSidebarExpand: true,
   setIsSidebarExpand: (value) => set({ isSidebarExpand: value }),
   
-  info: { maDonVi: "", tenDonVi: "", isUsedIKnow: false, logoUrl: null, maTrangChu: null },
-  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, maTrangChu: string | null }) => set({ info }),
+  info: { maDonVi: "", tenDonVi: "", isUsedIKnow: false, logoUrl: null, faviconUrl: null, maTrangChu: null },
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isUsedIKnow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null }) => set({ info }),
   
   dataPeriod: { type: EDashboardKyDuLieu.NAM, time: '2025' },
   setDataPeriod: (dataPeriod: { type: number, time: string }) => set({ dataPeriod }),

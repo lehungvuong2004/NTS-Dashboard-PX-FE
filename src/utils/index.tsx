@@ -113,14 +113,25 @@ export const roundNumber = (value: number, x: number = 1) => {
 export const genMinIOUrl = (path: string | null | undefined) => path ? `${MINIO_BASE_URL}/${path}` : "";
 
 export const getLogoUrl = () => {
-  if (getCurrentInfo()?.logoUrl) {
-    return genMinIOUrl(getCurrentInfo()?.logoUrl);
-  } else if (getCurrentInfo().maDonVi === "xahoahoi") {
+  const currentInfo = getCurrentInfo();
+  if (currentInfo?.logoUrl) {
+    return genMinIOUrl(currentInfo?.logoUrl);
+  } else if (currentInfo.maDonVi === "xahoahoi") {
     return "/logo-dang.png";
   }
   return "/logo.png";
 
   // return getCurrentInfo()?.logoUrl ? genMinIOUrl(getCurrentInfo()?.logoUrl) : getCurrentInfo().maDonVi === "xahoahoi" ? "/logo-dang.png" : "/logo.png";
+}
+
+export const getFaviconUrl = () => {
+  const currentInfo = getCurrentInfo();
+  if (currentInfo?.faviconUrl) {
+    return genMinIOUrl(currentInfo?.faviconUrl);
+  } else if (currentInfo.maDonVi === "xahoahoi") {
+    return "/favicon-dang.ico";
+  }
+  return "/favicon.ico";
 }
 
 export const formatDateTime = (value: string | number | Date) => {
