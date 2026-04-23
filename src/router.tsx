@@ -21,7 +21,7 @@ import HoiDongNhanDan from "./pages/HoiDongNhanDan";
 import MatTranToQuoc from "./pages/MatTranToQuoc";
 import BanDo from "./pages/BanDo";
 import AdminQuanLyTrang from "./pages/AdminQuanLyTrang";
-import AdminNutChucNang from "./pages/AdminNutChutNang";
+import AdminNutChucNang from "./pages/AdminNutChucNang";
 
 export const router = createBrowserRouter([
   {
