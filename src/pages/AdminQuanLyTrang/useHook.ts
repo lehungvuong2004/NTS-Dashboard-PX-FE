@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { DEFAULT_PAGE_SIZE } from "../../constants";
 import type { Pagination } from "../../types";
 
-// FIX: Bỏ Array.from length 25, dùng danh sách thực tế
 const MOCK_DATA = [
   { id: 1, tenTrang: "TRANG CHỦ HỆ THỐNG", duongDan: "dashboard", soThuTu: 1, menu: true, button: false, isParent: true },
   { id: 2, tenTrang: "Chi tiết bài viết", duongDan: "conduct-electronics", soThuTu: 2, menu: true, button: true, isParent: false },
@@ -43,9 +42,8 @@ export default function useAdminQuanLyTrang() {
     if (rawData.length > 0) {
       applyPageChange(1, rawData);
     } else {
-      // Xử lý khi rawData trống (vd: sau khi search không ra kết quả)
       setData([]);
-      setPagination(prev => ({ ...prev, countItems: 0, countPages: 0, pageNumber: 1 }));
+      setPagination((prev) => ({ ...prev, countItems: 0, countPages: 0, pageNumber: 1 }));
     }
   }, [rawData]);
 
@@ -64,9 +62,7 @@ export default function useAdminQuanLyTrang() {
 
   const handleSearch = () => {
     const filtered = MOCK_DATA.filter((item) => {
-      const matchText = !searchText || 
-        item.tenTrang.toLowerCase().includes(searchText.toLowerCase()) || 
-        item.duongDan.toLowerCase().includes(searchText.toLowerCase());
+      const matchText = !searchText || item.tenTrang.toLowerCase().includes(searchText.toLowerCase()) || item.duongDan.toLowerCase().includes(searchText.toLowerCase());
       const matchPath = !selectedPath || item.duongDan === selectedPath;
       return matchText && matchPath;
     });
@@ -88,9 +84,21 @@ export default function useAdminQuanLyTrang() {
   const handleDeleteSelected = async () => console.log("Xoá list:", selectedIds);
 
   return {
-    data, pagination, handlePageChange, selectedIds, handleSelectAll,
-    handleSelectOne, handleDeleteSelected, handleCreate, handleEdit,
-    handleDelete, searchText, setSearchText, selectedPath, setSelectedPath,
-    pathOptions, handleSearch,
+    data,
+    pagination,
+    handlePageChange,
+    selectedIds,
+    handleSelectAll,
+    handleSelectOne,
+    handleDeleteSelected,
+    handleCreate,
+    handleEdit,
+    handleDelete,
+    searchText,
+    setSearchText,
+    selectedPath,
+    setSelectedPath,
+    pathOptions,
+    handleSearch,
   };
 }

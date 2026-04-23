@@ -16,19 +16,7 @@ export default function AdminQuanLyTrang() {
   const hooks = useAdminQuanLyTrang();
   const { data, selectedIds } = hooks;
 
-  // Logic kiểm tra chọn tất cả
   const isAllSelected = data.length > 0 && data.every((item: any) => selectedIds.includes(item.id));
-
-  // --- 2. Hàm render Tiêu đề & Nút thêm mới ---
-  const renderHeader = () => (
-    <div className="flex items-center justify-between">
-      <h2 className="text-3xl font-bold text-gray-900">Quản lý trang</h2>
-      <button className="flex items-center gap-2 px-5 py-2 rounded-xl text-lg bg-[#1488DB] text-white hover:bg-blue-600 transition-colors shadow-md cursor-pointer" onClick={hooks.handleCreate}>
-        <Icon icon="material-symbols:add-rounded" width="1.5rem" height="1.5rem" />
-        Tạo mới
-      </button>
-    </div>
-  );
 
   // --- 3. Hàm render Bộ lọc (Finder) ---
   const renderFilter = () => (
@@ -44,7 +32,7 @@ export default function AdminQuanLyTrang() {
         <select
           value={hooks.selectedPath}
           onChange={(e) => hooks.setSelectedPath(e.target.value)}
-          className="appearance-none px-4 py-2 pr-10 text-lg border border-gray-200 rounded-xl outline-none focus:border-blue-400 bg-white cursor-pointer min-w-48"
+          className="appearance-none px-4 py-2 pr-10 text-base border border-gray-200 rounded-xl outline-none focus:border-blue-400 bg-white cursor-pointer min-w-48"
         >
           <option value="">Chọn đường dẫn</option>
           {hooks.pathOptions.map((p: string) => (
@@ -53,7 +41,7 @@ export default function AdminQuanLyTrang() {
             </option>
           ))}
         </select>
-        <Icon icon="solar:alt-arrow-down-bold" width="1.25rem" height="1.25rem" className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+        <Icon icon="solar:alt-arrow-down-bold" width="1.5rem" height="1.5rem" className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
       </div>
       <button className="flex items-center gap-2 px-5 py-2 rounded-xl text-lg bg-[#DEE8FB] font-bold text-[#032B91] hover:bg-blue-100 transition-colors cursor-pointer" onClick={hooks.handleSearch}>
         <Icon icon="solar:magnifer-line-duotone" width="1.5rem" height="1.5rem" />
@@ -75,9 +63,9 @@ export default function AdminQuanLyTrang() {
               className="w-5 h-5 cursor-pointer accent-blue-800"
             />
           </td>
-          <td colSpan={8} className="px-4 py-4 text-blue-800 uppercase tracking-wider text-xl">
+          <td colSpan={8} className="px-4 py-4 tracking-wider text-xl">
             <div className="flex items-center gap-2">
-              <Icon icon="mingcute:down-fill" width="1.4rem" height="1.4rem" />
+              <Icon icon="mingcute:down-fill" width="1.5rem" height="1.5rem" />
               Trang cha:
             </div>
           </td>
@@ -85,7 +73,6 @@ export default function AdminQuanLyTrang() {
       );
     }
 
-    // Trường hợp: Hàng dữ liệu bình thường
     return (
       <tr key={item.id} className="hover:bg-blue-50/20 text-xl border-b border-gray-100 transition-colors">
         <td className="px-4 py-3 text-center border-r border-gray-200">
@@ -93,11 +80,11 @@ export default function AdminQuanLyTrang() {
         </td>
         <td className="px-4 py-3 border-r border-gray-200">
           <div className="flex items-center justify-center gap-4">
-            <button className="text-blue-700 hover:scale-110 transition-transform cursor-pointer" onClick={() => hooks.handleEdit(item)}>
-              <Icon icon="material-symbols:pen-size-3" width="1.6rem" height="1.6rem" />
+            <button className="text-blue-700 cursor-pointer" onClick={() => hooks.handleEdit(item)}>
+              <Icon icon="material-symbols:pen-size-3" width="1.5rem" height="1.5rem" />
             </button>
-            <button className="text-red-600 hover:scale-110 transition-transform cursor-pointer" onClick={() => hooks.handleDelete(item.id)}>
-              <Icon icon="flowbite:trash-bin-outline" width="1.6rem" height="1.6rem" />
+            <button className="text-red-600  cursor-pointer" onClick={() => hooks.handleDelete(item.id)}>
+              <Icon icon="flowbite:trash-bin-outline" width="1.5rem" height="1.5rem" />
             </button>
           </div>
         </td>
@@ -119,18 +106,33 @@ export default function AdminQuanLyTrang() {
   // --- 5. Hàm render Bảng chính ---
   const renderTable = () => (
     <div className="flex flex-col bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-      {/* Nút xóa nhanh khi có chọn checkbox */}
-      {hooks.selectedIds.length > 0 && (
-        <div className="p-3 bg-red-50 border-b border-gray-200 flex w-full">
-          <button
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-lg bg-white text-red-700 border border-red-200 hover:bg-red-100 transition-colors cursor-pointer"
-            onClick={hooks.handleDeleteSelected}
-          >
-            <Icon icon="flowbite:trash-bin-outline" width="1.25rem" height="1.25rem" />
-            Xoá tất cả mục đã chọn ({hooks.selectedIds.length})
-          </button>
+      <div className="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center  min-h-20">
+        <div className="flex justify-between items-center w-full">
+          <div className="flex-1 flex justify-start">
+            {hooks.selectedIds.length > 0 ? (
+              <button
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-lg bg-white text-red-700 border border-red-200 hover:bg-red-100 transition-colors cursor-pointer animate-in fade-in slide-in-from-left-2 duration-300"
+                onClick={hooks.handleDeleteSelected}
+              >
+                <Icon icon="flowbite:trash-bin-outline" width="1.5rem" height="1.5rem" />
+                Xoá tất cả mục đã chọn ({hooks.selectedIds.length})
+              </button>
+            ) : (
+              <div className="h-10"></div>
+            )}
+          </div>
+
+          <div className="flex-1 flex justify-end">
+            <button
+              className="flex items-center gap-2 px-5 py-2 rounded-xl text-base bg-[#1488DB] text-white hover:bg-blue-600 transition-colors cursor-pointer font-medium shrink-0"
+              onClick={hooks.handleCreate}
+            >
+              <Icon icon="material-symbols:add-rounded" width="1.5rem" height="1.5rem" />
+              Tạo mới
+            </button>
+          </div>
         </div>
-      )}
+      </div>
 
       <AdminPaginatedTable
         list={hooks.data}
@@ -143,8 +145,8 @@ export default function AdminQuanLyTrang() {
               <input type="checkbox" checked={isAllSelected} onChange={(e) => hooks.handleSelectAll(e.target.checked)} className="w-5 h-5 cursor-pointer accent-blue-800" />
             </th>
             <th className="px-4 py-3 text-center w-36 border-r border-white/20">Chức năng</th>
-            <th className="px-4 py-3 text-left border-r border-white/20">Tên trang</th>
-            <th className="px-4 py-3 text-left border-r border-white/20">Đường dẫn</th>
+            <th className="px-4 py-3 text-center border-r border-white/20">Tên trang</th>
+            <th className="px-4 py-3 text-center border-r border-white/20">Đường dẫn</th>
             <th className="px-4 py-3 text-center w-32 border-r border-white/20">Thứ tự</th>
             <th className="px-4 py-3 text-center w-24 border-r border-white/20">Menu</th>
             <th className="px-4 py-3 text-center w-24 border-r border-white/20">Button</th>
@@ -157,10 +159,8 @@ export default function AdminQuanLyTrang() {
     </div>
   );
 
-  // --- 6. Return chính: Lắp ráp các mảnh lại ---
   return (
     <div className="flex flex-col gap-4 p-4">
-      {renderHeader()}
       {renderFilter()}
       {renderTable()}
     </div>
