@@ -13,6 +13,7 @@ export const CATEGORIES: { id: string; path: string; icon: string }[] = [
   { id: "mat_tran_to_quoc", path: "/mat-tran-to-quoc", icon: "fluent:people-community-12-filled" },
   { id: "ban_do", path: "/ban-do", icon: "gis:map-route" },
   { id: "hanh_chinh_cong_v2", path: "/hanh-chinh-cong-v2", icon: "gis:map-route" },//TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
+  { id: "kinh_te_ha_tang_do_thi", path: "/kinh-te-ha-tang-do-thi", icon: "gis:map-route" },//TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
 ];
 
 export const MENU_ITEMS: any[] = [
