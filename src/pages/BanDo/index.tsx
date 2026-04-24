@@ -1,5 +1,5 @@
 import { useBanDo } from "./useHook";
-import GoogleMap from "../../components/PageComponents/GoogleMap";
+import GoogleMap from "../../components/GoogleMap";
 
 export default function BanDo() {
   const { data } = useBanDo();
