@@ -26,7 +26,8 @@ export default function useAdminNutChucNang() {
   const [duongDanOptions, setDuongDanOptions] = useState<{ label: string; value: string }[]>([]);
   const [serviceNameOptions, setServiceNameOptions] = useState<{ label: string; value: string }[]>([]);
   const [methodRequestOptions, setMethodRequestOptions] = useState<{ label: string; value: string }[]>([]);
-// fetch dữ liệu và các options cho filter và form select
+
+  // fetch dữ liệu và các options cho filter và form select
   const fetchOptions = () => {
     const uniqueDuongDan = [...new Set(MOCK_DATA.map((item) => item.duongDan))];
     setDuongDanOptions(uniqueDuongDan.map((val) => ({ label: val, value: val })));
@@ -46,7 +47,7 @@ export default function useAdminNutChucNang() {
     setRawData(MOCK_DATA);
     fetchOptions();
   }, []);
-// Áp dụng phân trang khi rawData thay đổi
+  // Áp dụng phân trang khi rawData thay đổi
   const applyPageChange = (page: number, source: any[] = rawData) => {
     const pageSize = pagination.pageSize;
     const startIndex = (page - 1) * pageSize;
@@ -68,17 +69,17 @@ export default function useAdminNutChucNang() {
       applyPageChange(1, rawData);
     }
   }, [rawData]);
-// Xử lý thay đổi trang
+  // Xử lý thay đổi trang
   const handlePageChange = (page: number) => {
     applyPageChange(page);
   };
-// Xử lý tìm kiếm
+  // Xử lý tìm kiếm
   const handleSearch = () => {
     const filtered = MOCK_DATA.filter((item) => item.tenNut.toLowerCase().includes(searchText.toLowerCase()) || item.duongDan.toLowerCase().includes(searchText.toLowerCase()));
     setRawData(filtered);
     setSelectedIds([]);
   };
-// Xử lý chọn tất cả
+  // Xử lý chọn tất cả
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
       setSelectedIds(data.map((item) => item.id));
@@ -86,7 +87,7 @@ export default function useAdminNutChucNang() {
       setSelectedIds([]);
     }
   };
-// Xử lý chọn từng mục
+  // Xử lý chọn từng mục
   const handleSelectOne = (id: number, checked: boolean) => {
     if (checked) {
       setSelectedIds((prev) => [...prev, id]);
@@ -94,7 +95,7 @@ export default function useAdminNutChucNang() {
       setSelectedIds((prev) => prev.filter((x) => x !== id));
     }
   };
-// tạo mới
+  // tạo mới
   const handleCreate = () => {
     setModalMode("create");
     setFormData(DEFAULT_FORM);
@@ -116,13 +117,13 @@ export default function useAdminNutChucNang() {
     setEditingId(item.id);
     setIsModalOpen(true);
   };
-// Cập nhật giá trị form khi người dùng thay đổi input
+  // Cập nhật giá trị form khi người dùng thay đổi input
   const handleFormChange = (field: keyof NutChucNangForm, value: string) => {
     setFormData((prev) => {
       return { ...prev, [field]: value };
     });
   };
-// Lưu dữ liệu sau khi tạo mới hoặc chỉnh sửa
+  // Lưu dữ liệu sau khi tạo mới hoặc chỉnh sửa
   const handleModalSave = () => {
     if (modalMode === "create") {
       const newItem = { id: Date.now(), ...formData };
@@ -132,7 +133,7 @@ export default function useAdminNutChucNang() {
     }
     setIsModalOpen(false);
   };
-// Đóng modal và reset form
+  // Đóng modal và reset form
   const handleModalClose = () => {
     setIsModalOpen(false);
     setFormData(DEFAULT_FORM);
@@ -150,7 +151,7 @@ export default function useAdminNutChucNang() {
       },
     });
   };
-// dialog xác nhận xóa nhiều mục
+  // dialog xác nhận xóa nhiều mục
   const handleDeleteSelected = () => {
     showConfirm({
       title: "Xóa mục đã chọn?",

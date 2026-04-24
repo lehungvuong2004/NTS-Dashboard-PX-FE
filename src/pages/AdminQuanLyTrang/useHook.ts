@@ -3,8 +3,6 @@ import { DEFAULT_PAGE_SIZE } from "../../constants";
 import type { Pagination } from "../../types";
 import { useConfirmationActions } from "../../features/generral/generralHooks";
 
-
-
 export default function useAdminQuanLyTrang() {
   const { showConfirm } = useConfirmationActions();
   const [rawData, setRawData] = useState<any[]>([]);
@@ -86,25 +84,25 @@ export default function useAdminQuanLyTrang() {
   const handleSelectOne = (id: number, checked: boolean) => {
     setSelectedIds((prev) => (checked ? [...prev, id] : prev.filter((x) => x !== id)));
   };
-// tạo mới
+  // tạo mới
   const handleCreate = () => {
     setModalMode("create");
     setEditingId(null);
     setFormData(defaultForm);
     setIsModalOpen(true);
   };
-// chỉnh sửa
+  // chỉnh sửa
   const handleEdit = (item: any) => {
     setModalMode("edit");
     setEditingId(item.id);
     setFormData({ ...item, trangCha: item.trangCha ?? "", ungDung: item.ungDung ?? "", icon: item.icon ?? "" });
     setIsModalOpen(true);
   };
-// Cập nhật giá trị form khi người dùng thay đổi input
+  // Cập nhật giá trị form khi người dùng thay đổi input
   const handleFormChange = (field: string, value: any) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
-// Lưu dữ liệu sau khi tạo mới hoặc chỉnh sửa
+  // Lưu dữ liệu sau khi tạo mới hoặc chỉnh sửa
   const handleModalSave = () => {
     if (modalMode === "create") {
       setRawData((prev) => [{ id: Date.now(), ...formData }, ...prev]);
@@ -125,7 +123,7 @@ export default function useAdminQuanLyTrang() {
       },
     });
   };
-// dialog xác nhận xóa nhiều mục
+  // dialog xác nhận xóa nhiều mục
   const handleDeleteSelected = () => {
     showConfirm({
       title: "Xóa các mục đã chọn",
