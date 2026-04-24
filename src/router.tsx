@@ -50,7 +50,7 @@ export const router = createBrowserRouter([
           { path: "/hoi-dong-nhan-dan", element: <HoiDongNhanDan /> },
           { path: "/mat-tran-to-quoc", element: <MatTranToQuoc /> },
           { path: "/ban-do", element: <BanDo /> },
-          { path: "/hanh-chinh-cong-v2", element: <HanhChinhCongV2 /> }, // bản tạm thời cho Hành chính công v2 ( còn cập nhật)
+          { path: "/hanh-chinh-cong-v2", element: <HanhChinhCongV2 /> }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
         ],
       },
       {
