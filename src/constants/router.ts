@@ -12,6 +12,7 @@ export const CATEGORIES: { id: string; path: string; icon: string }[] = [
   { id: "hoi_dong_nhan_dan", path: "/hoi-dong-nhan-dan", icon: "fluent:people-community-12-filled" },
   { id: "mat_tran_to_quoc", path: "/mat-tran-to-quoc", icon: "fluent:people-community-12-filled" },
   { id: "ban_do", path: "/ban-do", icon: "gis:map-route" },
+  { id: "hanh_chinh_cong_v2", path: "/hanh-chinh-cong-v2", icon: "gis:map-route" },//TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
 ];
 
 export const MENU_ITEMS: any[] = [

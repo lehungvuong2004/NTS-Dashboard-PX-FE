@@ -22,6 +22,7 @@ import MatTranToQuoc from "./pages/MatTranToQuoc";
 import BanDo from "./pages/BanDo";
 import AdminQuanLyTrang from "./pages/AdminQuanLyTrang";
 import AdminNutChucNang from "./pages/AdminNutChucNang";
+import HanhChinhCongV2 from "./pages/HanhChinhCongV2";
 
 export const router = createBrowserRouter([
   {
@@ -49,6 +50,7 @@ export const router = createBrowserRouter([
           { path: "/hoi-dong-nhan-dan", element: <HoiDongNhanDan /> },
           { path: "/mat-tran-to-quoc", element: <MatTranToQuoc /> },
           { path: "/ban-do", element: <BanDo /> },
+          { path: "/hanh-chinh-cong-v2", element: <HanhChinhCongV2 /> }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
         ],
       },
       {
