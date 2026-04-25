@@ -15,7 +15,9 @@ export const CATEGORIES: { id: string; path: string; icon: string }[] = [
   { id: "hanh_chinh_cong_v2", path: "/hanh-chinh-cong-v2", icon: "gis:map-route" },//TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
   { id: "kinh_te_ha_tang_do_thi", path: "/kinh-te-ha-tang-do-thi", icon: "gis:map-route" },//TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
   { id: "van_hoa_xa_hoi_v2", path: "/van-hoa-xa-hoi-v2", icon: "gis:map-route" },//TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
-];
+  { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-kinh-te", icon: "gis:map-route" },// TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội ) 
+  { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-hang-nam/_chi_tieu_kinh_te", icon: "gis:map-route" },]// TODO: bản thạm thời chỉ tiêu kinh tế ( hằng năm )
+;
 
 export const MENU_ITEMS: any[] = [
   { id: "0", name: "Quản lý danh mục", path: "/admin/danh-muc", icon: "mdi:file-document-outline" },
