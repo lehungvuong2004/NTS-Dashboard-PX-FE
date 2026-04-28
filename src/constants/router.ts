@@ -24,17 +24,17 @@ export const CATEGORIES: { id: string; pid: string | null; path: string; icon: s
   // Others
   { id: "cong_tac_dang", pid: null, path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
   { id: "kinh_te_xa_hoi", pid: null, path: "/kinh-te-xa-hoi", icon: "fluent:people-community-12-filled" },
+  { id: "kinh_te_ha_tang_do_thi", pid: null, path: "/kinh-te-ha-tang-do-thi", icon: "gis:map-route" }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
   { id: "kinh_te", pid: null, path: "/kinh-te", icon: "fluent:people-community-12-filled" },
   { id: "van_hoa_xa_hoi", pid: null, path: "/van-hoa-xa-hoi", icon: "fluent:people-community-12-filled" },
+  { id: "van_hoa_xa_hoi_v2", pid: null, path: "/van-hoa-xa-hoi-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
   { id: "hanh_chinh_cong", pid: null, path: "/hanh-chinh-cong", icon: "fluent:people-community-12-filled" },
-  { id: "quoc_phong_an_ninh", pid: null, path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
-  { id: "phan_anh_khieu_nai", pid: null, path: "/phan-anh-khieu-nai", icon: "fluent:people-community-12-filled" },
+  { id: "hanh_chinh_cong_v2", pid: null, path: "/hanh-chinh-cong-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
   { id: "hoi_dong_nhan_dan", pid: null, path: "/hoi-dong-nhan-dan", icon: "fluent:people-community-12-filled" },
   { id: "mat_tran_to_quoc", pid: null, path: "/mat-tran-to-quoc", icon: "fluent:people-community-12-filled" },
+  { id: "phan_anh_khieu_nai", pid: null, path: "/phan-anh-khieu-nai", icon: "fluent:people-community-12-filled" },
+  { id: "quoc_phong_an_ninh", pid: null, path: "/quoc-phong-an-ninh", icon: "tabler:shield-filled" },
   { id: "ban_do", pid: null, path: "/ban-do", icon: "gis:map-route" },
-  { id: "hanh_chinh_cong_v2", pid: null, path: "/hanh-chinh-cong-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
-  { id: "kinh_te_ha_tang_do_thi", pid: null, path: "/kinh-te-ha-tang-do-thi", icon: "gis:map-route" }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
-  { id: "van_hoa_xa_hoi_v2", pid: null, path: "/van-hoa-xa-hoi-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
 ]; 
 
 export const MENU_ITEMS: any[] = [
