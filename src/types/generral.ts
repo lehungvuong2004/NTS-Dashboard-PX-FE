@@ -11,6 +11,7 @@ export interface GenerralConfirmation {
 
 export interface GenerralCategory {
   id: string;
+  pid: string | null;
   label: string;
   path: string;
   icon: string;

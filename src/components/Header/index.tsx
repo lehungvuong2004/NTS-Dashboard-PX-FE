@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
 import { useInfoSelector, useCategoriesActions, useConfirmationActions } from "../../features/generral/generralHooks";
@@ -21,13 +21,25 @@ export default function Header() {
   const [tabs, setTabs] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<string>();
   const [isOpenMobileMenu, setIsOpenMobileMenu] = useState<boolean>(false);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
+  const [desktopDropdownLeft, setDesktopDropdownLeft] = useState<number>(0);
+  const desktopTabsScrollRef = useRef<HTMLDivElement | null>(null);
+  const desktopHeaderRef = useRef<HTMLElement | null>(null);
+  const desktopMenuAreaRef = useRef<HTMLDivElement | null>(null);
+  const desktopDropdownRef = useRef<HTMLDivElement | null>(null);
   // const [tickerData, setTickerData] = useState<string[]>([]);
 
   useEffect(() => {
     (async () => {
       const response = await getDanhMucDashboardList();
       if (response.status === EResponseStatus.SUCCESS) {
-        const danhMucFilterList = response.data.filter((item: any) => item.isHienThi).map((item: any) => ({ id: item.ma, label: item.ten, template: item.cauHinh }));
+        const danhMucFilterList = response.data
+          .filter((item: any) => item.isHienThi)
+          .map((item: any) => ({
+            id: item.ma,
+            label: item.ten,
+            template: item.cauHinh,
+          }));
         const danhMucMap = new Map(danhMucFilterList.map((item: any) => [item.id, item]));
         const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) }) as GenerralCategory).filter((item: any) => item.label !== undefined);
         setTabs(preTabs);
@@ -38,16 +50,52 @@ export default function Header() {
           navigate('/');
           setActiveTab('tong_quan');
         } else {
-          setActiveTab(currentPath.id);
+          setActiveTab(currentPath.pid || currentPath.id);
         }
       }
     })();
   }, []);
 
+  useEffect(() => {
+    if (!tabs.length) return;
+    const currentPath = tabs.find((tab) => tab.path === location.pathname);
+    if (currentPath) {
+      setActiveTab(currentPath.pid || currentPath.id);
+    }
+  }, [location.pathname, tabs]);
+
+  useEffect(() => {
+    if (!openDropdownId) return;
+
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      // Only apply outside-click closing for desktop.
+      if (window.innerWidth < 768) return;
+
+      const targetNode = event.target as Node;
+      if (desktopDropdownRef.current?.contains(targetNode)) return;
+      if (desktopMenuAreaRef.current?.contains(targetNode)) return;
+      setOpenDropdownId(null);
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, [openDropdownId]);
+
+  const getChildTabs = (parentId: string) => tabs.filter((tab) => tab.pid === parentId);
+  const parentTabs = tabs.filter((tab) => !tab.pid);
+
   const selectTab = (tabId: string) => {
     setIsOpenMobileMenu(false);
-    setActiveTab(tabId);
-    navigate(tabs.find((tab) => tab.id === tabId)?.path || '');
+    setOpenDropdownId(null);
+    const selectedTab = tabs.find((tab) => tab.id === tabId);
+    if (!selectedTab) return;
+    setActiveTab(selectedTab.pid || selectedTab.id);
+    navigate(selectedTab.path || '');
   };
 
   const handlePressLogin = () => {
@@ -68,8 +116,37 @@ export default function Header() {
     navigate('/admin/danh-muc');
   }
 
+  const handleDesktopTabsWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    const container = desktopTabsScrollRef.current;
+    if (!container) return;
+    const canScrollHorizontally = container.scrollWidth > container.clientWidth;
+    if (!canScrollHorizontally) return;
+
+    // Desktop UX: normal wheel scroll moves the menu horizontally (no Shift needed)
+    event.preventDefault();
+    const delta = Math.abs(event.deltaY) > 0 ? event.deltaY : event.deltaX;
+    container.scrollLeft += delta;
+  };
+
+  const toggleDesktopDropdown = (tabId: string, buttonElement: HTMLButtonElement) => {
+    if (openDropdownId === tabId) {
+      setOpenDropdownId(null);
+      return;
+    }
+
+    const headerRect = desktopHeaderRef.current?.getBoundingClientRect();
+    const buttonRect = buttonElement.getBoundingClientRect();
+
+    if (headerRect) {
+      const nextLeft = buttonRect.left - headerRect.left;
+      setDesktopDropdownLeft(nextLeft);
+    }
+
+    setOpenDropdownId(tabId);
+  };
+
   const renderDesktop = () => 
-    <header className="hidden md:flex justify-between items-center gap-8 bg-blue-900 px-8">
+    <header ref={desktopHeaderRef} className="hidden md:flex justify-between items-center gap-8 bg-blue-900 px-8 relative z-20">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
           <img src={getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
@@ -79,19 +156,53 @@ export default function Header() {
           <span className="text-base text-gray-200">BẢNG THÔNG TIN TỔNG HỢP</span>
         </div>
       </div>
-      <div className="flex-1 min-w-0 overflow-x-auto scrollbar-hide">
-        <div className="flex justify-center flex-nowrap gap-8 w-max mx-auto">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => selectTab(tab.id)}
-            className={`py-5 my-1 shrink-0 flex items-center justify-center text-base transition-colors border-b-2 text-white
-              ${ activeTab === tab.id ? 'font-bold' : 'border-transparent font-normal' } uppercase`}>
-            {tab.label}
-          </button>
-        ))}
+      <div ref={desktopMenuAreaRef} className="flex-1 min-w-0 overflow-visible">
+        <div
+          ref={desktopTabsScrollRef}
+          onWheel={handleDesktopTabsWheel}
+          className="overflow-x-auto overflow-y-visible scrollbar-hide"
+        >
+          <div className="flex justify-center flex-nowrap gap-8 w-max mx-auto">
+            {parentTabs.map((tab) => {
+              const childTabs = getChildTabs(tab.id);
+              const hasChildren = childTabs.length > 0;
+
+              return (
+                <div key={tab.id}>
+                  <button
+                    type="button"
+                    onClick={(event) => (hasChildren ? toggleDesktopDropdown(tab.id, event.currentTarget) : selectTab(tab.id))}
+                    className={`py-5 my-1 shrink-0 flex items-center justify-center text-base transition-colors border-b-2 text-white ${ activeTab === tab.id ? 'font-bold' : 'border-transparent font-normal' } uppercase`}>
+                    {tab.label}
+                    {hasChildren && <Icon icon="mdi:chevron-down" width="1.1rem" height="1.1rem" className="ml-1" />}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
+        {openDropdownId && getChildTabs(openDropdownId).length > 0 && (
+          <div
+            ref={desktopDropdownRef}
+            className="absolute top-full mt-1 inline-flex w-max flex-col bg-white shadow-lg rounded-md border border-gray-200 z-50 overflow-hidden"
+            style={{ left: `${desktopDropdownLeft}px` }}
+          >
+            {getChildTabs(openDropdownId).map((childTab) => (
+              <button
+                key={childTab.id}
+                type="button"
+                onClick={() => selectTab(childTab.id)}
+                className={`text-left px-4 py-3 text-base whitespace-nowrap uppercase ${
+                  location.pathname === childTab.path
+                    ? "text-blue-900 bg-blue-100"
+                    : "text-gray-800 hover:bg-gray-100"
+                }`}
+              >
+                {childTab.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       {isAuthenticated
       ? <div className="flex items-center gap-4">
@@ -105,16 +216,10 @@ export default function Header() {
       : <div className="bg-white/20 rounded-lg p-2 border border-white/50 cursor-pointer" onClick={handlePressLogin}>
         <Icon className="text-red-50" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
       </div>}
-
-      {/* <div className="overflow-hidden bg-amber-50 py-1">
-        <div className="ticker flex whitespace-nowrap text-gray-700">
-          {tickerData.map((item, index) => <span key={index} className="mx-8">{item}</span>)}
-        </div>
-      </div> */}
     </header>;
 
   const renderMobile = () => 
-    <header className="relative flex md:hidden justify-between items-center gap-4 px-8 py-4 shadow-md">
+    <header className="relative z-40 flex md:hidden justify-between items-center gap-4 px-8 py-4 shadow-md">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full">
           <img src={getLogoUrl()} alt="logo" className="w-full h-full object-cover rounded-full" />
@@ -136,22 +241,47 @@ export default function Header() {
       : <div className="rounded-lg p-2 border border-blue-900 cursor-pointer" onClick={handlePressLogin}>
           <Icon className="text-blue-900" icon="material-symbols:login" width="1.5rem" height="1.5rem" />
       </div>} */}
-      <div className="absolute flex items-align gap-4 top-25 left-0 w-full z-100 px-4 overflow-x-auto scrollbar-hide">
+      <div className="absolute flex items-align gap-4 top-25 left-0 w-full z-40 px-4 overflow-x-auto scrollbar-hide">
         <div className="bg-white/70 border-2 border-gray-100 rounded-full p-2" onClick={() => setIsOpenMobileMenu(!isOpenMobileMenu)}>
           <Icon icon={isOpenMobileMenu ? "material-symbols:close-small-rounded" : "majesticons:menu-line"} width="3rem" height="3rem" className="text-blue-900" />
         </div>
-        {isOpenMobileMenu && <div className="flex items-center gap-2 bg-white/95 border-2 border-gray-100 shadow-lg rounded-xl p-2 min-w-max">
-          {tabs.map((tab) => (
+        {isOpenMobileMenu && (
+          <div className="flex items-center gap-2 bg-white/95 border-2 border-gray-100 shadow-lg rounded-xl p-2 min-w-max">
+            {parentTabs.map((tab) => {
+              const childTabs = getChildTabs(tab.id);
+              const hasChildren = childTabs.length > 0;
+
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => (hasChildren ? setOpenDropdownId(openDropdownId === tab.id ? null : tab.id) : selectTab(tab.id))}
+                  className={`flex items-center justify-center flex-1 gap-2 text-blue-900 rounded-xl min-w-fit px-4 py-2 ${ activeTab === tab.id ? 'text-white bg-blue-900' : '' }`}>
+                  <Icon className={`${ activeTab === tab.id ? 'text-white' : 'text-blue-900' }`} icon={tab.icon} width="2rem" height="2rem" />
+                  {tab.label}
+                  {hasChildren && <Icon icon={openDropdownId === tab.id ? "mdi:chevron-up" : "mdi:chevron-down"} width="1.2rem" height="1.2rem" />}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      {isOpenMobileMenu && openDropdownId && getChildTabs(openDropdownId).length > 0 && (
+        <div className="absolute top-40 left-20 z-50 inline-flex w-max flex-col gap-1 bg-white border border-gray-200 rounded-lg p-1 shadow-md pointer-events-auto">
+          {getChildTabs(openDropdownId).map((childTab) => (
             <button
-              key={tab.id}
-              onClick={() => selectTab(tab.id)}
-              className={`flex items-center justify-center flex-1 gap-2 text-blue-900 rounded-xl min-w-fit px-4 py-2 ${ activeTab === tab.id ? 'text-white bg-blue-900' : '' }`}>
-              <Icon className={`${ activeTab === tab.id ? 'text-white' : 'text-blue-900' }`} icon={tab.icon} width="2rem" height="2rem" />
-              {tab.label}
+              key={childTab.id}
+              onClick={() => selectTab(childTab.id)}
+              className={`text-left text-sm rounded-lg px-3 py-2 whitespace-nowrap ${
+                location.pathname === childTab.path
+                  ? "text-blue-900 bg-blue-100"
+                  : "text-gray-800"
+              }`}
+            >
+              {childTab.label}
             </button>
           ))}
-        </div>}
-      </div>
+        </div>
+      )}
     </header>;
 
   return (
