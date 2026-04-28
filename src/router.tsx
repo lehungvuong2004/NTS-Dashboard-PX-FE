@@ -25,8 +25,18 @@ import AdminNutChucNang from "./pages/AdminNutChucNang";
 import HanhChinhCongV2 from "./pages/HanhChinhCongV2";
 import KinhTeHaTangDoThi from "./pages/KinhTeHaTangDoThi";
 import VanHoaXaHoiV2 from "./pages/VanHoaXaHoiV2";
-import ChiTieuNghiQuyetDaiHoiKinhTeHaTangDoThi from "./pages/ChiTieuNghiQuyetDaiHoiKinhTeHaTangDoThi";
-import ChiTieuNghiQuyetHangNamKinhTeHaTangDoThi from "./pages/ChiTieuNghiQuyetHangNamKinhTeHaTangDoThi";
+import ChiTieuNghiQuyetDaiHoiChiTieuMoiTruongDoThi from "./pages/ChiTieuNghiQuyetDaiHoiChiTieuMoiTruongDoThi";
+import ChiTieuNghiQuyetDaiHoiChiTieuChuyenDoiSoCaiCachHanhChinh from "./pages/ChiTieuNghiQuyetDaiHoiChiTieuChuyenDoiSoCaiCachHanhChinh";
+import ChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh from "./pages/ChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh";
+import ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc from "./pages/ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc";
+import ChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi from "./pages/ChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi";
+import ChiTieuNghiQuyetDaiHoiKinhTe from "./pages/ChiTieuNghiQuyetDaiHoiChiTieuKinhTe";
+
+import ChiTieuNghiQuyetHangNamKinhTe from "./pages/ChiTieuNghiQuyetHangNamChiTieuKinhTe";
+import ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi from "./pages/ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi";
+import ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi from "./pages/ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi";
+import ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh from "./pages/ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh";
+import ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh from "./pages/ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh";
 
 export const router = createBrowserRouter([
   {
@@ -55,24 +65,108 @@ export const router = createBrowserRouter([
           { path: "/hanh-chinh-cong-v2", element: <HanhChinhCongV2 /> }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
           { path: "/kinh-te-ha-tang-do-thi", element: <KinhTeHaTangDoThi /> }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
           { path: "/van-hoa-xa-hoi-v2", element: <VanHoaXaHoiV2 /> }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
+          // TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội )
           {
             path: "chi-tieu-nghi-quyet-dai-hoi",
             children: [
               {
                 path: "chi-tieu-kinh-te",
-                element: <ChiTieuNghiQuyetDaiHoiKinhTeHaTangDoThi />,
+                element: <ChiTieuNghiQuyetDaiHoiKinhTe />,
               },
             ],
-          }, // TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội ) 
+          },
+          {
+            path: "chi-tieu-nghi-quyet-dai-hoi",
+            children: [
+              {
+                path: "chi-tieu-van-hoa-xa-hoi",
+                element: <ChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-dai-hoi",
+            children: [
+              {
+                path: "chi-tieu-moi-truong-do-thi",
+                element: <ChiTieuNghiQuyetDaiHoiChiTieuMoiTruongDoThi />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-dai-hoi",
+            children: [
+              {
+                path: "chi-tieu-chuyen-doi-so-cai-cach-hanh-chinh",
+                element: <ChiTieuNghiQuyetDaiHoiChiTieuChuyenDoiSoCaiCachHanhChinh />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-dai-hoi",
+            children: [
+              {
+                path: "chi-tieu-quoc-phong-an-ninh",
+                element: <ChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-dai-hoi",
+            children: [
+              {
+                path: "chi-tieu-xay-dung-dang-mat-tran-to-quoc",
+                element: <ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc />,
+              },
+            ],
+          },
+
+          // TODO: bản thạm thời chỉ tiêu kinh tế ( hằng năm )
           {
             path: "chi-tieu-nghi-quyet-hang-nam",
             children: [
               {
-                path: "_chi_tieu_kinh_te",
-                element: <ChiTieuNghiQuyetHangNamKinhTeHaTangDoThi />,
+                path: "chi-tieu-kinh-te",
+                element: <ChiTieuNghiQuyetHangNamKinhTe />,
               },
             ],
-          },  // TODO: bản thạm thời chỉ tiêu kinh tế ( hằng năm )
+          },
+          {
+            path: "chi-tieu-nghi-quyet-hang-nam",
+            children: [
+              {
+                path: "chi-tieu-van-hoa-xa-hoi",
+                element: <ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-hang-nam",
+            children: [
+              {
+                path: "chi-tieu-moi-truong-do-thi",
+                element: <ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-hang-nam",
+            children: [
+              {
+                path: "chi-tieu-cai-cach-hanh-chinh",
+                element: <ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh />,
+              },
+            ],
+          },
+          {
+            path: "chi-tieu-nghi-quyet-hang-nam",
+            children: [
+              {
+                path: "chi-tieu-quoc-phong-an-ninh",
+                element: <ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh />,
+              },
+            ],
+          },
         ],
       },
       {
