@@ -25,6 +25,8 @@ import AdminNutChucNang from "./pages/AdminNutChucNang";
 import HanhChinhCongV2 from "./pages/HanhChinhCongV2";
 import KinhTeHaTangDoThi from "./pages/KinhTeHaTangDoThi";
 import VanHoaXaHoiV2 from "./pages/VanHoaXaHoiV2";
+import ChiTieuNghiQuyetDaiHoiKinhTeHaTangDoThi from "./pages/ChiTieuNghiQuyetDaiHoiKinhTeHaTangDoThi";
+import ChiTieuNghiQuyetHangNamKinhTeHaTangDoThi from "./pages/ChiTieuNghiQuyetHangNamKinhTeHaTangDoThi";
 
 export const router = createBrowserRouter([
   {
@@ -32,9 +34,7 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <AuthLayout />,
-        children: [
-          { path: "/login", element: <Login /> },
-        ],
+        children: [{ path: "/login", element: <Login /> }],
       },
       {
         element: <MainLayout />,
@@ -55,6 +55,24 @@ export const router = createBrowserRouter([
           { path: "/hanh-chinh-cong-v2", element: <HanhChinhCongV2 /> }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
           { path: "/kinh-te-ha-tang-do-thi", element: <KinhTeHaTangDoThi /> }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
           { path: "/van-hoa-xa-hoi-v2", element: <VanHoaXaHoiV2 /> }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
+          {
+            path: "chi-tieu-nghi-quyet-dai-hoi",
+            children: [
+              {
+                path: "chi-tieu-kinh-te",
+                element: <ChiTieuNghiQuyetDaiHoiKinhTeHaTangDoThi />,
+              },
+            ],
+          }, // TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội ) 
+          {
+            path: "chi-tieu-nghi-quyet-hang-nam",
+            children: [
+              {
+                path: "_chi_tieu_kinh_te",
+                element: <ChiTieuNghiQuyetHangNamKinhTeHaTangDoThi />,
+              },
+            ],
+          },  // TODO: bản thạm thời chỉ tiêu kinh tế ( hằng năm )
         ],
       },
       {
