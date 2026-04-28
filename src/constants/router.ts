@@ -15,23 +15,20 @@ export const CATEGORIES: { id: string; path: string; icon: string }[] = [
   { id: "hanh_chinh_cong_v2", path: "/hanh-chinh-cong-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
   { id: "kinh_te_ha_tang_do_thi", path: "/kinh-te-ha-tang-do-thi", icon: "gis:map-route" }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
   { id: "van_hoa_xa_hoi_v2", path: "/van-hoa-xa-hoi-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
-  // đây là đại hội
-  { id: "chi_tieu_nghi_quyet_dai_hoi", path: "/chi-tieu-nghi-quyet-dai-hoi", icon: "gis:map-route" }, // TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội )
-  { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-kinh-te", icon: "gis:map-route" }, // TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội )
+  // đây là đại hội // TODO: bản thạm thời về đại hội
+  { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-kinh-te", icon: "gis:map-route" }, 
   { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_van_hoa_xa_hoi", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-van-hoa-xa-hoi", icon: "gis:map-route" }, 
   { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_moi_truong_do_thi", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-moi-truong-do-thi", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_chuyen_doi_so_cai_cach_hanh_chinh", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-chuyen-doi-so-cai-cach-hanh-chinh", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_quoc_phong_an_ninh", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-quoc-phong-an-ninh", icon: "gis:map-route" },
-  { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_xay_dung_dang_mat_tran_to_quoc", path: "/chi-tieu-nghi-quyet-dai-hoi/xay_dung_dang_mat_tran_to_quoc", icon: "gis:map-route" },
-  // đây là hằng năm
-  { id: "chi_tieu_nghi_quyet_hang_nam", path: "/chi-tieu-nghi-quyet-hang-nam", icon: "gis:map-route" },
-  { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-hang-nam/_chi_tieu_kinh_te", icon: "gis:map-route" },
+  { id: "chi_tieu_nghi_quyet_dai_hoi_chi_tieu_xay_dung_dang_mat_tran_to_quoc", path: "/chi-tieu-nghi-quyet-dai-hoi/chi-tieu-xay-dung-dang-mat-tran-to-quoc", icon: "gis:map-route" },
+  // đây là hằng năm // TODO: bản thạm thời về hằng năm
+  { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-hang-nam/chi-tieu-kinh-te", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_van_hoa_xa_hoi", path: "/chi-tieu-nghi-quyet-hang-nam/chi-tieu-van-hoa-xa-hoi", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_moi_truong_do_thi", path: "/chi-tieu-nghi-quyet-hang-nam/chi-tieu-moi-truong-do-thi", icon: "gis:map-route" },
-  { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_cai_cach_hanh_chinh", path: "/chi-tieu-nghi-quyet-hang-nam/chi-tieu-chuyen-doi-so-cai-cach-hanh-chinh", icon: "gis:map-route" },
+  { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_cai_cach_hanh_chinh", path: "/chi-tieu-nghi-quyet-hang-nam/chi-tieu-cai-cach-hanh-chinh", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_quoc_phong_an_ninh", path: "/chi-tieu-nghi-quyet-hang-nam/chi-tieu-quoc-phong-an-ninh", icon: "gis:map-route" },
-  // { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_kinh_te", path: "/chi-tieu-nghi-quyet-hang-nam/_chi_tieu_kinh_te", icon: "gis:map-route" },
-]; // TODO: bản thạm thời chỉ tiêu kinh tế ( hằng năm )
+]; 
 
 export const MENU_ITEMS: any[] = [
   { id: "0", name: "Quản lý danh mục", path: "/admin/danh-muc", icon: "mdi:file-document-outline" },
