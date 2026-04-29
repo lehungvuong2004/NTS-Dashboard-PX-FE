@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLoadingActions } from "../../features/generral/generralHooks";
+import { getCurrentInfo, useLoadingActions } from "../../features/generral/generralHooks";
 
 export const useTongQuanV1 = () => {
   const { showLoading, hideLoading } = useLoadingActions();
@@ -32,7 +32,7 @@ export const useTongQuanV1 = () => {
 
     showLoading();
     setTimeout(() => hideLoading(), 500)
-    setUpdatedTime('22/04/2026 07:53');
+    setUpdatedTime(getCurrentInfo().thoiGianCapNhatMoiNhat);
   }, []);
 
   return { time, date, year, updatedTime }
