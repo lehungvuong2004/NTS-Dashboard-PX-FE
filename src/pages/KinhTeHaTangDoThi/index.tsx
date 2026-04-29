@@ -5,15 +5,7 @@ import ReactECharts from "echarts-for-react";
 import { useState, useEffect } from "react";
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 export default function KinhTeHaTangDoThi() {
-  const {
-    kinhTeOverviewData,
-    thuNganSachData,
-    dauTuCongData,
-    moiTruongOverviewData,
-    donThukhieuNaiData,
-    phanAnhKienNghiData,
-    moiTruongChartData,
-  } = useKinhTeHaTangDoThi();
+  const { kinhTeOverviewData, thuNganSachData, dauTuCongData, moiTruongOverviewData, donThukhieuNaiData, phanAnhKienNghiData, moiTruongChartData } = useKinhTeHaTangDoThi();
 
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
   const [dauTuCongViewList, setDauTuCongViewList] = useState<any>([]);
@@ -296,12 +288,12 @@ export default function KinhTeHaTangDoThi() {
     return (
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
         {/* Header */}
-        <div className="flex items-center gap-3 mb-8">
+        {/* <div className="flex items-center gap-3 mb-8">
           <div className="flex items-center justify-center w-8 h-8">
             <Icon className="text-blue-800/85" icon="streamline:star-badge-solid" width="2rem" height="2rem" />
           </div>
           <h2 className="text-xl font-bold text-gray-800">Đánh giá chung</h2>
-        </div>
+        </div> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
           <div className="flex gap-4 items-start">

@@ -3,7 +3,93 @@ import { useHanhChinhCongV2 } from "./useHook";
 import ReactECharts from "echarts-for-react";
 
 const HanhChinhCongV2 = () => {
-  const { tthccData, hoSoHanhChinhData, phanAnhKienNghiData, donThukhieuNaiData } = useHanhChinhCongV2();
+  const { tthccData, hoSoHanhChinhData, phanAnhKienNghiData, donThukhieuNaiData, dataTable } = useHanhChinhCongV2();
+  const arrayTable = [
+    { id: 1, name: "STT" },
+    { id: 2, name: "Tiến độ giải quyết" },
+    { id: 3, name: "Dịch vụ trực tuyến" },
+    { id: 4, name: "Mức độ hài lòng" },
+    { id: 5, name: "Số hóa hồ sơ" },
+    { id: 6, name: "Tổng điểm" },
+  ];
+  const renderFiltersTable = () => {
+    const getScoreColor = (score: number) => {
+      if (score >= 80) return "bg-green-600";
+      if (score >= 50) return "bg-yellow-400";
+      if (score >= 30) return "bg-orange-400";
+      return "bg-red-500";
+    };
+
+    if (!dataTable) return null;
+
+    return (
+      <>
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 overflow-hidden">
+          <div className="flex flex-wrap gap-6 mb-4 md:right-0">
+            <div className="flex flex-col gap-2">
+              <label className="text-base font-medium text-gray-600">Nhóm chỉ tiêu</label>
+              <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-45 outline-none">
+                <option>Tổng hợp</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-base font-medium text-gray-600">Loại thời gian</label>
+              <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-45 outline-none">
+                <option>Năm</option>
+                <option>Quý</option>
+                <option>Tháng</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-base font-medium text-gray-600">Năm</label>
+              <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-35 outline-none">
+                <option>2026</option>
+                <option>2025</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-base font-medium text-gray-600">Tỉnh/thành phố</label>
+              <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-45 outline-none">
+                <option>Cả nước</option>
+                <option>Vĩnh Long</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="text-base text-gray-500 mb-4 px-1">Kết quả đánh giá Bộ chỉ số phục vụ người dân, doanh nghiệp</div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-collapse">
+              <thead className="bg-gray-50">
+                <tr>
+                  {arrayTable.map((col) => (
+                    <th key={col.id} className="px-4 py-3 text-center font-bold text-base border border-gray-200 text-gray-700">
+                      {col.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="hover:bg-gray-100 transition-colors">
+                  <td className="px-4 py-3 text-center text-base border border-gray-200">1</td>
+                  <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.tienDoGiaiQuyet}</td>
+                  <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.dichVuTrucTuyen}</td>
+                  <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.mucDoHaiLong}</td>
+                  <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.soHoSoHoa}</td>
+                  <td className="px-4 py-3 text-center text-base border border-gray-200">
+                    <span className={`text-white px-3 py-1 rounded font-bold ${getScoreColor(dataTable.tongDiem)}`}>{dataTable.tongDiem}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </>
+    );
+  };
+
   const renderTTHCC = () => (
     <div className="flex flex-1 flex-col gap-4 bg-white rounded-xl border border-gray-200 shadow-sm p-4">
       <div className="flex items-center gap-2 mb-4">
@@ -175,6 +261,7 @@ const HanhChinhCongV2 = () => {
   };
   return (
     <div className="grid md:grid-cols-2 gap-4 grid-cols-1 px-4 md:px-8 md:pb-0 pb-48 py-4 md:py-6 ">
+      <div className="md:col-span-2">{renderFiltersTable()}</div>
       {renderTTHCC()}
       {renderHoSoHanhChinh()}
       {renderPhanAnhKienNghi()}
@@ -182,5 +269,4 @@ const HanhChinhCongV2 = () => {
     </div>
   );
 };
-
 export default HanhChinhCongV2;

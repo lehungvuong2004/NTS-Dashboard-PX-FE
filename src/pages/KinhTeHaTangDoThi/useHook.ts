@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { formatNumberVI, getRootFontSizePx, roundNumber } from "../../utils";
 import { useLoadingActions } from "../../features/generral/generralHooks";
 import { BLUE_PURPLE_01 as PhanAnhKienNghiColors } from "../../constants";
-import { getDashboardKinhTe, getDashboardPhanAnhKhieuNai} from "../../api/dashboardApi";
+import { getDashboardKinhTe, getDashboardPhanAnhKhieuNai } from "../../api/dashboardApi";
 import { EResponseStatus } from "../../enums";
 export const useKinhTeHaTangDoThi = () => {
   const { showLoading, hideLoading } = useLoadingActions();
