@@ -137,40 +137,40 @@ export default function ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc() 
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-8 gap-x-12">
           <div className="flex  gap-4 items-center">
-            <div className="p-3 bg-green-200 rounded-full shrink-0">
-              <Icon icon="solar:checklist-minimalistic-bold" className="text-green-400 w-8 h-8" />
+            <div className="p-3  rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
               <h4 className="text-lg text-slate-500 font-medium">100% các tổ chức cơ sở Đảng trực thuộc xây dựng và hoàn thành chương trình kiểm tra, giám sát năm 2026.</h4>
             </div>
           </div>
           <div className="flex gap-4 items-center">
-            <div className="p-3 bg-yellow-200 rounded-full shrink-0">
-              <Icon icon="solar:users-group-rounded-bold" className="text-yellow-400 w-8 h-8" />
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
               <h4 className="text-lg text-slate-500 font-medium">Thực hiện mô hình "Dân vận khéo": "Tuyến hẻm Cầu Ông Lãnh kiểu mẫu".</h4>
             </div>
           </div>
           <div className="flex gap-4 items-center">
-            <div className="p-3 bg-red-200 rounded-full shrink-0">
-              <Icon icon="solar:medal-star-circle-bold" className="text-red-400 w-8 h-8" />
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
               <h4 className="text-lg text-slate-500 font-medium">Phấn đấu 100% các cơ quan, đơn vị trong các cụm thi đua của Thành phố được đánh giá, xếp loại "Hoàn thành tốt nhiệm vụ" trở lên.</h4>
             </div>
           </div>
           <div className="flex gap-4 items-center">
-            <div className="p-3 bg-blue-200 rounded-full shrink-0">
-              <Icon icon="solar:hand-heart-bold" className="text-blue-400 w-8 h-8" />
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
               <h4 className="text-lg text-slate-500 font-medium">Hoàn thành chỉ tiêu vận động quỹ "Vì người nghèo" và quỹ "Vì biển đảo quê hương - Vì tuyến đầu Tổ quốc" do Thành phố giao.</h4>
             </div>
           </div>
           <div className="flex gap-4 items-center">
-            <div className="p-3 bg-fuchsia-200 rounded-full shrink-0">
-              <Icon icon="solar:leaf-bold" className="text-fuchsia-400 w-8 h-8" />
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
               <h4 className="text-lg text-slate-500 font-medium">

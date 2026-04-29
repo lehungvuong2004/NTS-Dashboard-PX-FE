@@ -20,7 +20,6 @@ export const useHanhChinhCongV2 = () => {
   useEffect(() => {
     const fetchDataTable = async () => {
       setDataTable({
-        id: 1,
         tienDoGiaiQuyet: 19.8,
         dichVuTrucTuyen: 20,
         mucDoHaiLong: 18,

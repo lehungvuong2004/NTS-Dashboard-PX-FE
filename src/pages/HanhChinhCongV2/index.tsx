@@ -5,7 +5,6 @@ import ReactECharts from "echarts-for-react";
 const HanhChinhCongV2 = () => {
   const { tthccData, hoSoHanhChinhData, phanAnhKienNghiData, donThukhieuNaiData, dataTable } = useHanhChinhCongV2();
   const arrayTable = [
-    { id: 1, name: "STT" },
     { id: 2, name: "Tiến độ giải quyết" },
     { id: 3, name: "Dịch vụ trực tuyến" },
     { id: 4, name: "Mức độ hài lòng" },
@@ -25,14 +24,8 @@ const HanhChinhCongV2 = () => {
     return (
       <>
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 overflow-hidden">
-          <div className="flex flex-wrap gap-6 mb-4 md:right-0">
-            <div className="flex flex-col gap-2">
-              <label className="text-base font-medium text-gray-600">Nhóm chỉ tiêu</label>
-              <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-45 outline-none">
-                <option>Tổng hợp</option>
-              </select>
-            </div>
-
+          {/* <div className="flex flex-wrap gap-6 mb-4 md:right-0">
+         
             <div className="flex flex-col gap-2">
               <label className="text-base font-medium text-gray-600">Loại thời gian</label>
               <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-45 outline-none">
@@ -50,14 +43,8 @@ const HanhChinhCongV2 = () => {
               </select>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-base font-medium text-gray-600">Tỉnh/thành phố</label>
-              <select className="border border-gray-300 rounded-lg px-3 py-2 bg-white min-w-45 outline-none">
-                <option>Cả nước</option>
-                <option>Vĩnh Long</option>
-              </select>
-            </div>
-          </div>
+           
+          </div> */}
 
           <div className="text-base text-gray-500 mb-4 px-1">Kết quả đánh giá Bộ chỉ số phục vụ người dân, doanh nghiệp</div>
           <div className="overflow-x-auto">
@@ -73,7 +60,6 @@ const HanhChinhCongV2 = () => {
               </thead>
               <tbody>
                 <tr className="hover:bg-gray-100 transition-colors">
-                  <td className="px-4 py-3 text-center text-base border border-gray-200">1</td>
                   <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.tienDoGiaiQuyet}</td>
                   <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.dichVuTrucTuyen}</td>
                   <td className="px-4 py-3 text-center text-base border border-gray-200">{dataTable.mucDoHaiLong}</td>
