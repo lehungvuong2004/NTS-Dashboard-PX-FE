@@ -5,15 +5,7 @@ import ReactECharts from "echarts-for-react";
 import { useState, useEffect } from "react";
 import ProgressBarPercent from "../../components/ProgressBarPercent";
 export default function KinhTeHaTangDoThi() {
-  const {
-    kinhTeOverviewData,
-    thuNganSachData,
-    dauTuCongData,
-    moiTruongOverviewData,
-    donThukhieuNaiData,
-    phanAnhKienNghiData,
-    moiTruongChartData,
-  } = useKinhTeHaTangDoThi();
+  const { kinhTeOverviewData, thuNganSachData, dauTuCongData, moiTruongOverviewData, donThukhieuNaiData, phanAnhKienNghiData, moiTruongChartData } = useKinhTeHaTangDoThi();
 
   const [isShowMoreDauTuCong, setIsShowMoreDauTuCong] = useState(true);
   const [dauTuCongViewList, setDauTuCongViewList] = useState<any>([]);
@@ -292,69 +284,6 @@ export default function KinhTeHaTangDoThi() {
     );
   };
 
-  const renderDanhGiaChung = () => {
-    return (
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-8">
-          <div className="flex items-center justify-center w-8 h-8">
-            <Icon className="text-blue-800/85" icon="streamline:star-badge-solid" width="2rem" height="2rem" />
-          </div>
-          <h2 className="text-xl font-bold text-gray-800">Đánh giá chung</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-          <div className="flex gap-4 items-start">
-            <div className="shrink-0">
-              <Icon icon="solar:chat-square-arrow-bold" width="3rem" height="3rem" className="text-[#179341] bg-[#DDFEE9] rounded-full p-2.5" />
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[#1a2b4b] text-base font-bold">Hiệu quả xử lý phản ánh</span>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Đạt <span className="font-bold  text-green-600">96,5%</span>, vượt mức chỉ tiêu 0,61% so với cùng kỳ năm 2025.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-4 items-start">
-            <div className="shrink-0">
-              <Icon icon="solar:chart-bold" width="3rem" height="3rem" className="text-[#EB6219] bg-[#FFF8ED] rounded-full p-2.5" />
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[#1a2b4b] text-base font-bold">Thách thức kinh tế</span>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Thu ngân sách hiện đạt <span className="font-bold text-orange-600">15,2%</span>. Cần tập trung giải pháp tăng thu trong quý 2.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-4 items-start">
-            <div className="shrink-0">
-              <Icon icon="solar:clipboard-check-bold" width="3rem" height="3rem" className="text-[#9333EA] bg-[#F3E8FF] rounded-full p-2.5" />
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[#1a2b4b] text-base font-bold">Cải cách hành chính</span>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Tỷ lệ hồ sơ đúng hạn duy trì ở mức cao <span className="font-bold text-green-600">99,3%</span>, hồ sơ trực tuyến tăng mạnh.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-4 items-start">
-            <div className="shrink-0">
-              <Icon icon="solar:buildings-bold" width="3rem" height="3rem" className="text-[#1677FF] bg-[#EEF6FF] rounded-full p-2.5" />
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[#1a2b4b] text-base font-bold">Hạ tầng đô thị</span>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                <span className="font-bold text-blue-600">10 dự án</span> trọng điểm đang trong giai đoạn đấu thầu và chuẩn bị khởi công.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -365,7 +294,6 @@ export default function KinhTeHaTangDoThi() {
       <div className="md:col-span-6">{renderDonThuKhieuNai()}</div>
       <div className="md:col-span-4">{renderMoiTruongOverview()}</div>
       <div className="md:col-span-8">{renderMoiTruongChart()}</div>
-      <div className="md:col-span-12">{renderDanhGiaChung()}</div>
     </div>
   );
 }

@@ -133,40 +133,49 @@ export default function ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc() 
 
       <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-8 font-bold text-slate-800 text-2xl">
-          <Icon icon="solar:shield-star-bold" className="text-blue-700 w-8 h-8" /> Đánh giá chung
+          <Icon icon="solar:shield-star-bold" className="text-blue-700 w-8 h-8" /> Mặt trận tổ quốc
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-8 gap-x-12">
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-green-100 rounded-full shrink-0">
-              <Icon icon="solar:chat-round-dots-bold" className="text-green-600 w-8 h-8" />
+          <div className="flex  gap-4 items-center">
+            <div className="p-3  rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
-              <h4 className="font-bold text-slate-800 text-lg">Hiệu quả xử lý phản ánh</h4>
-              <p className="text-base text-slate-500 mt-1">
-                Đạt <span className="text-green-600 font-bold">{data?.danhGia?.hieuQua || "96,5%"}</span>, vượt mức chỉ tiêu 0,61% so với cùng kỳ năm 2025.
-              </p>
+              <h4 className="text-lg text-slate-500 font-medium">100% các tổ chức cơ sở Đảng trực thuộc xây dựng và hoàn thành chương trình kiểm tra, giám sát năm 2026.</h4>
             </div>
           </div>
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-yellow-100 rounded-full shrink-0">
-              <Icon icon="solar:flag-bold" className="text-yellow-600 w-8 h-8" />
+          <div className="flex gap-4 items-center">
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
-              <h4 className="font-bold text-slate-800 text-lg">Xây dựng Đảng</h4>
-              <p className="text-base text-slate-500 mt-1">
-                Công tác phát triển Đảng viên mới đạt được <span className="text-blue-700 font-bold">{data?.danhGia?.xayDung || "35,35%"}</span>, đúng lộ trình đã đề ra.
-              </p>
+              <h4 className="text-lg text-slate-500 font-medium">Thực hiện mô hình "Dân vận khéo": "Tuyến hẻm Cầu Ông Lãnh kiểu mẫu".</h4>
             </div>
           </div>
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-purple-100 rounded-full shrink-0">
-              <Icon icon="solar:clipboard-list-bold" className="text-purple-600 w-8 h-8" />
+          <div className="flex gap-4 items-center">
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
             </div>
             <div>
-              <h4 className="font-bold text-slate-800 text-lg">Cải cách hành chính</h4>
-              <p className="text-base text-slate-500 mt-1">
-                Tỷ lệ hồ sơ đúng hạn duy trì ở mức cao <span className="text-green-600 font-bold">{data?.danhGia?.caiCach || "99,3%"}</span>, hồ sơ trực tuyến tăng mạnh.
-              </p>
+              <h4 className="text-lg text-slate-500 font-medium">Phấn đấu 100% các cơ quan, đơn vị trong các cụm thi đua của Thành phố được đánh giá, xếp loại "Hoàn thành tốt nhiệm vụ" trở lên.</h4>
+            </div>
+          </div>
+          <div className="flex gap-4 items-center">
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
+            </div>
+            <div>
+              <h4 className="text-lg text-slate-500 font-medium">Hoàn thành chỉ tiêu vận động quỹ "Vì người nghèo" và quỹ "Vì biển đảo quê hương - Vì tuyến đầu Tổ quốc" do Thành phố giao.</h4>
+            </div>
+          </div>
+          <div className="flex gap-4 items-center">
+            <div className="p-3 rounded-full shrink-0">
+              <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
+            </div>
+            <div>
+              <h4 className="text-lg text-slate-500 font-medium">
+                Thực hiện 03 công trình "Thành phố muôn sắc hoa" do Ủy ban Mặt trận Tổ quốc Việt Nam Thành phố phát động, hướng đến Hẻm xanh, Trường học xanh và Công sở xanh.
+              </h4>
             </div>
           </div>
         </div>

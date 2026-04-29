@@ -3,8 +3,6 @@ import { useChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh } from "./useHook";
 import ReactECharts from "echarts-for-react";
 export default function ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh() {
   const {
-    // dauTuCongData,
-    chuyenDoiSoData,
     tthccData,
     hoSoHanhChinhData,
   } = useChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh();
@@ -77,42 +75,12 @@ export default function ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh() {
     );
   };
 
-  const renderChuyenDoiSo = () => (
-    <div className=" bg-white rounded-xl border border-gray-200 shadow-sm p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <Icon icon="solar:server-square-update-bold" width="2rem" height="2rem" className="text-blue-800/85" />
-        <div className="text-xl font-bold text-gray-900">Chuyển đổi số</div>
-      </div>
-      <div className="space-y-2 mb-6 text-base">
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700 text-base">VNEID kích hoạt</span>
-          <span className="font-semibold text-blue-600 text-base">{chuyenDoiSoData?.vneidKichHoat ?? "---"}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Số hóa hồ sơ</span>
-          <span className="font-semibold text-blue-600 text-base">{chuyenDoiSoData?.soHoaHoSo ?? "---"} trang</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Dịch vụ mức 4</span>
-          <span className="font-semibold text-blue-600 text-base">{chuyenDoiSoData?.dichVuMuc4 ?? "---"} hồ sơ</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Tỷ lệ số hóa</span>
-          <span className="font-semibold text-emerald-600 text-base">{chuyenDoiSoData?.tyLeSoHoa ?? "---"}%</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-gray-700">Phiên CDS cộng đồng</span>
-          <span className="font-semibold text-blue-600 text-base">{chuyenDoiSoData?.phienCdsCongDong ?? "---"} phiên</span>
-        </div>
-      </div>
-    </div>
-  );
+  
 
   return (
     <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 md:grid-cols-6 gap-4">
       <div className="md:col-span-3">{renderTTHCC()}</div>
       <div className="md:col-span-3">{renderHoSoHanhChinh()}</div>
-      <div className="md:col-span-3">{renderChuyenDoiSo()}</div>
     </div>
   );
 }
