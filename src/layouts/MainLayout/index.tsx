@@ -21,7 +21,7 @@ export default function MainLayout() {
         <Outlet />
       </div>
       <Footer />
-      {getCurrentInfo().isUsedIKnow && <IKnowPopup />}
+      {getCurrentInfo().isIknow && <IKnowPopup />}
       
     </div>
   );
