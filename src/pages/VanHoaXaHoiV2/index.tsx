@@ -1,3 +1,4 @@
+import { EDashboardDonViTinh, EDashboardDonViTinhLabel } from "../../enums/EDashboard";
 import useVanHoaXaHoiV2 from "./useHook";
 import { Icon } from "@iconify/react";
 const VanHoaXaHoiV2 = () => {
@@ -42,8 +43,13 @@ const VanHoaXaHoiV2 = () => {
                       <div className="col-span-8 text-gray-700 text-base  leading-snug">{item.nhiem_vu}</div>
                       <div className="flex items-center justify-between min-[769px]:contents">
                         <div className="col-span-2 min-[769px]:text-right">
-                          <span className="text-base whitespace-nowrap  text-gray-600 font-semibold">
-                            ({item.noi_dung_thuc_hien} / {item.chi_tieu_thuc_hien})
+                          <span className="text-base text-gray-600 font-semibold">
+                            {(() => {
+                              if (item.noi_dung_thuc_hien && !item.chi_tieu_thuc_hien) return item.noi_dung_thuc_hien;
+                              if (!item.noi_dung_thuc_hien && item.chi_tieu_thuc_hien) return item.chi_tieu_thuc_hien;
+                              if (item.noi_dung_thuc_hien && item.chi_tieu_thuc_hien) return `(${item.noi_dung_thuc_hien} / ${item.chi_tieu_thuc_hien})`;
+                              return "";
+                            })()} {EDashboardDonViTinhLabel[item.don_vi_tinh as EDashboardDonViTinh]}
                           </span>
                         </div>
                         <div className="col-span-2 flex justify-end">

@@ -34,7 +34,7 @@ export const useKinhTeHaTangDoThi = () => {
         keHoachTyLe: 0,
       });
 
-      const chiTietThuItems = data.thu_ngan_sach.map((item: any) => ({
+      const chiTietThuItems = data.thu_ngan_sach.filter((item: any) => (item.du_toan_thu > 0 || item.thuc_hien_thu > 0)).map((item: any) => ({
         label: item.loai_danh_muc,
         thucHien: item.thuc_hien_thu,
         keHoach: item.du_toan_thu,

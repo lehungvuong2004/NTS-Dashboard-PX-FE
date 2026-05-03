@@ -1,15 +1,21 @@
+import type { CSSProperties } from 'react';
 import { Icon } from '@iconify/react';
 import { useTongQuanV2 } from "./useHook";
 import { ceilDiv, formatNumberVI } from '../../utils';
+import { getCurrentInfo } from '../../features/generral/generralHooks';
+import { DEFAULT_TICKER_DURATION } from '../../constants';
 
 export default function TongQuanV2() {
   const { data, tickerData, time, date, year } = useTongQuanV2();
+  const tickerStyle = {
+    '--ticker-duration': `${getCurrentInfo().tocDoTicker ?? DEFAULT_TICKER_DURATION}s`,
+  } as CSSProperties;
   if (data === undefined) console.error("Home: data is not loaded");
 
   return (
     <div className="pb-48 md:pb-0 relative pt-20">
       <div className="absolute items-center bg-orange-200 h-14 top-0 left-0 right-0 z-10 overflow-x-hidden">
-        <div className="ticker h-full flex items-center whitespace-nowrap text-gray-700">
+        <div className="ticker h-full flex items-center whitespace-nowrap text-gray-700" style={tickerStyle}>
           {tickerData.map((item: string, index: number) => (
             <span key={index} className="mx-8 text-xl">{item}</span>
           ))}

@@ -18,8 +18,8 @@ interface GenerralState {
   isSidebarExpand: boolean;
   setIsSidebarExpand: (value: boolean) => void;
   
-  info: { maDonVi: string, tenDonVi: string, isIknow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null, thoiGianCapNhatMoiNhat: string };
-  setInfo: (info: { maDonVi: string, tenDonVi: string, isIknow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null, thoiGianCapNhatMoiNhat: string }) => void;
+  info: { maDonVi: string, tenDonVi: string, isIknow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null, thoiGianCapNhatMoiNhat: string; tocDoTicker: number };
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isIknow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null, thoiGianCapNhatMoiNhat: string; tocDoTicker: number }) => void;
   
   dataPeriod: { type: number, time: string };
   setDataPeriod: (value: { type: number, time: string }) => void;
@@ -47,8 +47,8 @@ export const useGenerralStore = create<GenerralState>((set) => ({
   isSidebarExpand: true,
   setIsSidebarExpand: (value) => set({ isSidebarExpand: value }),
   
-  info: { maDonVi: "", tenDonVi: "", isIknow: false, logoUrl: null, faviconUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "" },
-  setInfo: (info: { maDonVi: string, tenDonVi: string, isIknow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null, thoiGianCapNhatMoiNhat: string }) => set({ info }),
+  info: { maDonVi: "", tenDonVi: "", isIknow: false, logoUrl: null, faviconUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "", tocDoTicker: 0 },
+  setInfo: (info: { maDonVi: string, tenDonVi: string, isIknow: boolean, logoUrl: string | null, faviconUrl: string | null, maTrangChu: string | null, thoiGianCapNhatMoiNhat: string; tocDoTicker: number }) => set({ info }),
   
   dataPeriod: { type: EDashboardKyDuLieu.NAM, time: '2025' },
   setDataPeriod: (dataPeriod: { type: number, time: string }) => set({ dataPeriod }),
