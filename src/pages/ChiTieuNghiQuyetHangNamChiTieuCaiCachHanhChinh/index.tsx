@@ -78,7 +78,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh() {
   
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 md:grid-cols-6 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-6 gap-4">
       <div className="md:col-span-3">{renderTTHCC()}</div>
       <div className="md:col-span-3">{renderHoSoHanhChinh()}</div>
     </div>

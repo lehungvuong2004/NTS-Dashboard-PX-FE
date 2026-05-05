@@ -5,11 +5,11 @@ import { getCurrentInfo } from "../../features/generral/generralHooks";
 // import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 export default function ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc() {
-  const { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption } = useChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc();
+  const { data, donutOption, bienDongOption, coCauTuoiOption, nguonPhatTrienOption, noiDungCongTacDang } = useChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc();
   if (!data) return null;
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-12 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-12 gap-4">
       <div className="col-span-12 lg:col-span-6 grid grid-cols-2 gap-4">
         <div className="bg-[#FCF1E5] border border-[#E6C29D] p-5 rounded-2xl flex justify-between items-center shadow-sm">
           <div>
@@ -100,36 +100,14 @@ export default function ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc() 
         <div className="h-72">{nguonPhatTrienOption && <ReactECharts option={nguonPhatTrienOption} style={{ height: "100%" }} />}</div>
       </div>
 
-      {getCurrentInfo().maDonVi === "xahoahoi" && (
-        <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-8">
-          <div className="flex items-center gap-2 font-bold text-slate-800 text-2xl">
-            <Icon icon="solar:shield-star-bold" className="text-blue-700 w-8 h-8" /> Nội dung công tác Đảng
+      {getCurrentInfo().maDonVi === "xahoahoi" && noiDungCongTacDang.map((item: { title: string; value: string; color: string }) => (
+        <div key={item.title} className="col-span-12 lg:col-span-4 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div className="px-8 py-4 text-white font-bold text-2xl" style={{ backgroundColor: item.color }}>
+            {item.title}
           </div>
-          <div className="px-4 text-xl">
-            <p className="font-bold">1. Giám sát chi bộ ấp 1</p>
-            <p className="indent-4">
-              Giám sát đối với Chi bộ ấp 1 và đồng chí Võ Ngọc Bảo, ĐUV, Bí thư Chi bộ trong việc thực hiện Kết luận số 01-KL/TW, ngày 18/5/2021 của Bộ chính trị tiếp tục thực hiện Chỉ thị số 05-CT/TW
-              về đẩy mạnh học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh gắn với Kết luận 21-KL/TW, ngày 25/10/2021 của Ban Chấp hành Trung ương Đảng (Khóa XIII) về đẩy mạnh xây dựng,
-              chỉnh đốn Đảng và hệ thống chính trị; kiên quyết ngăn chặn, đẩy lùi, xử lý nghiêm cán bộ, đảng viên suy thoái về tư tưởng chính trị, đạo đức, lối sống, biểu hiện “tự diễn biến”, “tự
-              chuyển hóa”.
-            </p>
-            <p className="font-bold">2. Giám sát chi bộ ấp 3</p>
-            <p className="indent-4">
-              Giám sát đối với Chi bộ ấp 3 và đồng chí Trần Huy Quyền, Bí thư Chi bộ trong việc thực hiện công tác lãnh đạo, chỉ đạo tạo nguồn, phát triển đảng viên và đánh giá chất lượng đảng viên
-              hằng năm.
-            </p>
-            <p className="font-bold">3. Kê khai tài sản</p>
-            <p className="indent-4">Xác minh tài sản, thu nhập năm 2026 đối với 07 đồng chí là cán bộ diện Ban Thường vụ Đảng ủy quản lý, cụ thể như sau:</p>
-            <p className="indent-8">01. Đồng chí Vũ Quang Khải, ĐUV, Phó Bí thư Đảng ủy Công ty cổ phần Cao su Hòa Bình;</p>
-            <p className="indent-8">02. Đồng chí Hoàng Đình Tỉnh, ĐUV, Phó Chỉ huy trưởng BCH Quân sự xã;</p>
-            <p className="indent-8">03. Đồng chí Võ Ngọc Bảo, ĐUV, Bí thư Chi bộ ấp 1;</p>
-            <p className="indent-8">04. Đồng chí Phan Thị Tố Nga, Phó Trưởng phòng Văn hóa-xã hội;</p>
-            <p className="indent-8">05. Đồng chí Nguyễn Mạc Trí, Bí thư Chi bộ trường THCS Quang Trung;</p>
-            <p className="indent-8">06. Đồng chí Đồng Thị Huế, Phó Bí thư Chi bộ trường Tiểu học Lương Thế Vinh;</p>
-            <p className="indent-8">07. Đồng chí Hoàng Thị Hảo, Phó Bí thư Chi bộ trường Mầm non Hòa Hưng.</p>
-          </div>
+          <div className="px-8 py-4" dangerouslySetInnerHTML={{ __html: item.value }}></div>
         </div>
-      )}
+      ))}
 
       <div className="col-span-12 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-2 mb-8 font-bold text-slate-800 text-2xl">

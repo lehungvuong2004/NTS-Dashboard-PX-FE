@@ -147,3 +147,20 @@ export const formatDateTime = (value: string | number | Date) => {
 
   return `${dd}/${mm}/${yyyy} ${hh}:${min}:${ss}`;
 };
+
+export const encodeHtml = (str: string): string => {
+  if (!str) return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/°/g, '&deg;')
+    .replace(/²/g, '&sup2;')
+    .replace(/³/g, '&sup3;')
+    .replace(/µ/g, '&micro;')
+    .replace(/Ω/g, '&Omega;')
+    .replace(/\n/g, '<br>')
+    .replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
+}

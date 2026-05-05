@@ -286,7 +286,7 @@ export default function KinhTeHaTangDoThi() {
 
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
       <div className="md:col-span-12">{renderKinhTeOverview()}</div>
       <div className="md:col-span-12">{renderThuNganSach()}</div>
       <div className="md:col-span-12">{renderDauTuCong()}</div>

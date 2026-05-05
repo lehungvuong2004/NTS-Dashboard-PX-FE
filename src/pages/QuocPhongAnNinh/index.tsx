@@ -31,7 +31,7 @@ export default function QuocPhongAnNinh() {
         />}
       </div>
       {/* Đánh giá chung */}
-      <div className="border-t border-dashed border-t-gray-300 pt-6">
+      {/* <div className="border-t border-dashed border-t-gray-300 pt-6">
         <h4 className="font-bold text-slate-800 mb-4 text-xl">Đánh giá chung</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {(congAnData?.danhGiaChung ?? []).map((item: any, index: number) => (
@@ -50,7 +50,7 @@ export default function QuocPhongAnNinh() {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 
@@ -69,7 +69,7 @@ export default function QuocPhongAnNinh() {
           />
         )}
       </div>
-      <div className="border-t border-dashed pt-6 border-gray-300 -mt-14">
+      {/* <div className="border-t border-dashed pt-6 border-gray-300 -mt-14">
         <h4 className="font-bold text-slate-800 mb-4 text-xl">
           Đánh giá chung
         </h4>
@@ -104,12 +104,12 @@ export default function QuocPhongAnNinh() {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
       {renderCongAn()}
       {renderQuanSu()}
     </div>

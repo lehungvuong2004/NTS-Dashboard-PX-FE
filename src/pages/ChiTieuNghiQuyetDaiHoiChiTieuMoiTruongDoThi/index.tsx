@@ -77,7 +77,7 @@ export default function ChiTieuNghiQuyetDaiHoiChiTieuMoiTruongDoThi() {
     </div>
   );
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 pb-48 md:pb-0 grid grid-cols-1 md:grid-cols-6 gap-4">
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-6 gap-4">
       <div className="col-span-1 md:col-span-2">{renderMoiTruongOverview()}</div>
       <div className="col-span-1 md:col-span-4">{renderMoiTruongChart()}</div>
     </div>
