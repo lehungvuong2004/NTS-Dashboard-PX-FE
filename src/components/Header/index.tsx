@@ -35,17 +35,21 @@ export default function Header() {
       if (response.status === EResponseStatus.SUCCESS) {
         const danhMucFilterList = response.data
           .filter((item: any) => item.isHienThi)
+          .sort((a: any, b: any) => a.stt - b.stt)
           .map((item: any) => ({
             id: item.ma,
+            pid: item.maCha,
             label: item.ten,
             template: item.cauHinh,
           }));
-        const danhMucMap = new Map(danhMucFilterList.map((item: any) => [item.id, item]));
-        const preTabs = CATEGORIES.map(item => ({ ...item, ...(danhMucMap.get(item.id) || {}) }) as GenerralCategory).filter((item: any) => item.label !== undefined);
+        const categoryConfigMap = new Map(CATEGORIES.map((item) => [item.id, item]));
+        const preTabs = danhMucFilterList
+          .map((item: any) => ({ ...(categoryConfigMap.get(item.id) || {}), ...item }) as GenerralCategory)
+          .filter((item: any) => item.label !== undefined);
         setTabs(preTabs);
         setCategories(preTabs);
 
-        const currentPath = preTabs.find((tab) => tab.path === location.pathname);
+        const currentPath = preTabs.find((tab: GenerralCategory) => tab.path === location.pathname);
         if (!currentPath) {
           navigate('/');
           setActiveTab('tong_quan');

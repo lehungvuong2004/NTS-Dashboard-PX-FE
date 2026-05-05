@@ -94,6 +94,9 @@ export default function TongQuanV1() {
       <div className="col-span-1 md:col-span-3">
         <TongQuanPhanAnhKienNghi />
       </div>
+      <div className="col-span-1 md:col-span-3">
+        <TongQuanBanDo />
+      </div>
     </div>
   )
 

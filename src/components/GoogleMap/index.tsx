@@ -1,6 +1,6 @@
-export default function GoogleMap({ mid }: { mid: string }) {
+export default function GoogleMap({ src }: { src: string }) {
   return <iframe
-    src={`https://www.google.com/maps/d/embed?mid=${mid}`}
+    src={src}
     className="block w-full h-full border-0"
     allowFullScreen
     loading="lazy"
