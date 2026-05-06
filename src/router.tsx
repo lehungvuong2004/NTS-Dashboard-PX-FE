@@ -65,108 +65,21 @@ export const router = createBrowserRouter([
           { path: "/hanh-chinh-cong-v2", element: <HanhChinhCongV2 /> }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)
           { path: "/kinh-te-ha-tang-do-thi", element: <KinhTeHaTangDoThi /> }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
           { path: "/van-hoa-xa-hoi-v2", element: <VanHoaXaHoiV2 /> }, //TODO: bản tạm thời cho Kinh tế hạ tầng đô thị( còn cập nhật)
+          
           // TODO: bản thạm thời chỉ tiêu kinh tế ( đại hội )
-          {
-            path: "chi-tieu-nghi-quyet-dai-hoi",
-            children: [
-              {
-                path: "chi-tieu-kinh-te",
-                element: <ChiTieuNghiQuyetDaiHoiKinhTe />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-dai-hoi",
-            children: [
-              {
-                path: "chi-tieu-van-hoa-xa-hoi",
-                element: <ChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-dai-hoi",
-            children: [
-              {
-                path: "chi-tieu-moi-truong-do-thi",
-                element: <ChiTieuNghiQuyetDaiHoiChiTieuMoiTruongDoThi />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-dai-hoi",
-            children: [
-              {
-                path: "chi-tieu-chuyen-doi-so-cai-cach-hanh-chinh",
-                element: <ChiTieuNghiQuyetDaiHoiChiTieuChuyenDoiSoCaiCachHanhChinh />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-dai-hoi",
-            children: [
-              {
-                path: "chi-tieu-quoc-phong-an-ninh",
-                element: <ChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-dai-hoi",
-            children: [
-              {
-                path: "chi-tieu-xay-dung-dang-mat-tran-to-quoc",
-                element: <ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc />,
-              },
-            ],
-          },
+          { path: "chi-tieu-nghi-quyet-dai-hoi-chi-tieu-kinh-te", element: <ChiTieuNghiQuyetDaiHoiKinhTe /> },
+          { path: "chi-tieu-nghi-quyet-dai-hoi-chi-tieu-van-hoa-xa-hoi", element: <ChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi /> },
+          { path: "chi-tieu-nghi-quyet-dai-hoi-chi-tieu-moi-truong-do-thi", element: <ChiTieuNghiQuyetDaiHoiChiTieuMoiTruongDoThi /> },
+          { path: "chi-tieu-nghi-quyet-dai-hoi-chi-tieu-chuyen-doi-so-cai-cach-hanh-chinh", element: <ChiTieuNghiQuyetDaiHoiChiTieuChuyenDoiSoCaiCachHanhChinh /> },
+          { path: "chi-tieu-nghi-quyet-dai-hoi-chi-tieu-quoc-phong-an-ninh", element: <ChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh /> },
+          { path: "chi-tieu-nghi-quyet-dai-hoi-chi-tieu-xay-dung-dang-mat-tran-to-quoc", element: <ChiTieuNghiQuyetDaiHoiChiTieuXayDungDangMatTranToQuoc /> },
 
           // TODO: bản thạm thời chỉ tiêu kinh tế ( hằng năm )
-          {
-            path: "chi-tieu-nghi-quyet-hang-nam",
-            children: [
-              {
-                path: "chi-tieu-kinh-te",
-                element: <ChiTieuNghiQuyetHangNamKinhTe />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-hang-nam",
-            children: [
-              {
-                path: "chi-tieu-van-hoa-xa-hoi",
-                element: <ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-hang-nam",
-            children: [
-              {
-                path: "chi-tieu-moi-truong-do-thi",
-                element: <ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-hang-nam",
-            children: [
-              {
-                path: "chi-tieu-cai-cach-hanh-chinh",
-                element: <ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh />,
-              },
-            ],
-          },
-          {
-            path: "chi-tieu-nghi-quyet-hang-nam",
-            children: [
-              {
-                path: "chi-tieu-quoc-phong-an-ninh",
-                element: <ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh />,
-              },
-            ],
-          },
+          { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-kinh-te", element: <ChiTieuNghiQuyetHangNamKinhTe /> },
+          { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-van-hoa-xa-hoi", element: <ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi /> },
+          { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-moi-truong-do-thi", element: <ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi /> },
+          { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-cai-cach-hanh-chinh", element: <ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh /> },
+          { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-quoc-phong-an-ninh", element: <ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh /> },
         ],
       },
       {
