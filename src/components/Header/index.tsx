@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from '@iconify/react';
-import { useInfoSelector, useCategoriesActions, useConfirmationActions } from "../../features/generral/generralHooks";
+import { useInfoSelector, useCategoriesActions, useConfirmationActions, getCurrentInfo } from "../../features/generral/generralHooks";
 import { useAuth, useIsAuthenticatedSelector } from "../../features/auth/authHook";
 import { CATEGORIES } from "../../constants";
 import { getDanhMucDashboardList } from "../../api/danhMucApi";
@@ -41,6 +41,7 @@ export default function Header() {
             pid: item.maCha,
             label: item.ten,
             template: item.cauHinh,
+            stt: item.stt ?? 0,
           }));
         const categoryConfigMap = new Map(CATEGORIES.map((item) => [item.id, item]));
         const preTabs = danhMucFilterList
@@ -67,6 +68,38 @@ export default function Header() {
       setActiveTab(currentPath.pid || currentPath.id);
     }
   }, [location.pathname, tabs]);
+
+  useEffect(() => {
+    if (!tabs.length) return;
+    if ((getCurrentInfo()?.tocDoChuyenTrang ?? 0) === 0) return;
+
+    const sortByStt = (a: any, b: any) => (a.stt ?? 0) - (b.stt ?? 0);
+    const parentTabsByStt = tabs
+      .filter((tab) => !tab.pid)
+      .sort(sortByStt);
+    const groupedTabs = parentTabsByStt.flatMap((parentTab) => {
+      const childTabs = tabs
+        .filter((tab) => tab.pid === parentTab.id)
+        .sort(sortByStt);
+      return [parentTab, ...childTabs];
+    });
+    const navigableTabs = groupedTabs.filter((tab) => !!tab.path);
+    if (!navigableTabs.length) return;
+
+    const intervalId = window.setInterval(() => {
+      const currentIndex = navigableTabs.findIndex((tab) => tab.path === location.pathname);
+      const nextTab = currentIndex >= 0
+        ? navigableTabs[(currentIndex + 1) % navigableTabs.length]
+        : navigableTabs[0];
+
+      if (!nextTab?.path) return;
+      navigate(nextTab.path);
+    }, getCurrentInfo().tocDoChuyenTrang * 1000);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [tabs, location.pathname, navigate]);
 
   useEffect(() => {
     if (!openDropdownId) return;
