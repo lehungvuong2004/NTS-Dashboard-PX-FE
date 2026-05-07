@@ -148,9 +148,9 @@ const createQuanSuBarOption = (data: any) => {
 
   return {
     grid: {
-      left: 10 * rem,
       right: "15%",
-      top: 0.03125 * rem,
+      top: 2 * rem,     
+      bottom: 2 * rem, 
       containLabel: false,
     },
     xAxis: { type: "value", max: 100, show: false },
@@ -165,7 +165,7 @@ const createQuanSuBarOption = (data: any) => {
         color: "#6B7280",
         align: "left",
         fontFamily: "Arial",
-        margin: 10 * rem,
+        margin: 11.25 * rem,
         lineHeight: 1.125 * rem,
       },
     },
@@ -174,16 +174,17 @@ const createQuanSuBarOption = (data: any) => {
         type: "bar",
         data: [100, 100],
         barWidth: 2.625 * rem,
+        barCategoryGap: "60%",
         z: 0,
         itemStyle: {
           borderRadius: [0, 0.75 * rem, 0.75 * rem, 0],
-          color: (p: any) =>
-            p.dataIndex === 0 ? "#C0D9F3" : "#BFECE3",
+          color: (p: any) => (p.dataIndex === 0 ? "#C0D9F3" : "#BFECE3"),
         },
         label: {
           show: true,
           position: "right",
-          formatter: (p: any) => `{val|${thucHien[p.dataIndex]}/${chiTieu[p.dataIndex]}}`,
+          formatter: (p: any) =>
+            `{val|${thucHien[p.dataIndex]}/${chiTieu[p.dataIndex]}}`,
           rich: {
             val: {
               color: "#111827",

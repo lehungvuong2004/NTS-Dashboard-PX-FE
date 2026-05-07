@@ -7,34 +7,35 @@ export const useChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi = () => {
   const [giaoDucData, setGiaoDucData] = useState<any>(null);
 
   useEffect(() => {
-    const rem = getRootFontSizePx();
+    // const rem = getRootFontSizePx();
 
     const dso = danSoLaoDongMock;
     setDanSoData({
-      danSoTrenDiaBan: { ...dso.danSoTrenDiaBan, option: createBarOption(dso.danSoTrenDiaBan.hienTai, dso.danSoTrenDiaBan.dinhMuc, "#FFC146", "#F7EFDE", rem) },
-      tyLeTangDanSoTuNhien: { ...dso.tyLeTangDanSoTuNhien, option: createBarOption(dso.tyLeTangDanSoTuNhien.hienTai, dso.tyLeTangDanSoTuNhien.dinhMuc, "#FFC146", "#F7EFDE", rem) },
-      tyLeLaoDongDaQuaDaoTao: { ...dso.tyLeLaoDongDaQuaDaoTao, option: createBarOption(dso.tyLeLaoDongDaQuaDaoTao.hienTai, dso.tyLeLaoDongDaQuaDaoTao.dinhMuc, "#1FAF86", "#C6E5DC", rem) },
-      tyLeThamGiaBHXH: { ...dso.tyLeThamGiaBHXH, option: createBarOption(dso.tyLeThamGiaBHXH.hienTai, dso.tyLeThamGiaBHXH.dinhMuc, "#1FAF86", "#C6E5DC", rem) },
-      tyLeThamGiaBHTN: { ...dso.tyLeThamGiaBHTN, option: createBarOption(dso.tyLeThamGiaBHTN.hienTai, dso.tyLeThamGiaBHTN.dinhMuc, "#1FAF86", "#C6E5DC", rem) },
+      danSoTrenDiaBan: { ...dso.danSoTrenDiaBan, option: createBarOption(dso.danSoTrenDiaBan.hienTai, dso.danSoTrenDiaBan.dinhMuc, "#FFC146", "#F7EFDE") },
+      tyLeTangDanSoTuNhien: { ...dso.tyLeTangDanSoTuNhien, option: createBarOption(dso.tyLeTangDanSoTuNhien.hienTai, dso.tyLeTangDanSoTuNhien.dinhMuc, "#FFC146", "#F7EFDE") },
+      tyLeLaoDongDaQuaDaoTao: { ...dso.tyLeLaoDongDaQuaDaoTao, option: createBarOption(dso.tyLeLaoDongDaQuaDaoTao.hienTai, dso.tyLeLaoDongDaQuaDaoTao.dinhMuc, "#1FAF86", "#C6E5DC") },
+      tyLeThamGiaBHXH: { ...dso.tyLeThamGiaBHXH, option: createBarOption(dso.tyLeThamGiaBHXH.hienTai, dso.tyLeThamGiaBHXH.dinhMuc, "#1FAF86", "#C6E5DC") },
+      tyLeThamGiaBHTN: { ...dso.tyLeThamGiaBHTN, option: createBarOption(dso.tyLeThamGiaBHTN.hienTai, dso.tyLeThamGiaBHTN.dinhMuc, "#1FAF86", "#C6E5DC") },
     });
 
     const yte = yTeMock;
     setYTeData({
-      canNangTheoTuoi: { ...yte.canNangTheoTuoi, option: createBarOption(yte.canNangTheoTuoi.hienTai, yte.canNangTheoTuoi.dinhMuc, "#1677FF", "#E6F4FF", rem) },
-      chieuCaoTheoTuoi: { ...yte.chieuCaoTheoTuoi, option: createBarOption(yte.chieuCaoTheoTuoi.hienTai, yte.chieuCaoTheoTuoi.dinhMuc, "#1677FF", "#E6F4FF", rem) },
-      tietchiQuocGiaYTe: { ...yte.tietchiQuocGiaYTe, option: createBarOption(yte.tietchiQuocGiaYTe.hienTai, yte.tietchiQuocGiaYTe.dinhMuc, "#205AB7", "#E6F4FF", rem) },
-      thamGiaBHYT: { ...yte.thamGiaBHYT, option: createBarOption(yte.thamGiaBHYT.hienTai, yte.thamGiaBHYT.dinhMuc, "#56AAE5", "#E6F4FF", rem) },
-      hoSoSucKhoe: { ...yte.hoSoSucKhoe, option: createBarOption(yte.hoSoSucKhoe.hienTai, yte.hoSoSucKhoe.dinhMuc, "#FFC146", "#F7EFDE", rem) },
-      hienMau: { ...yte.hienMau, option: createBarOption(yte.hienMau.hienTai, yte.hienMau.dinhMuc, "#EC6F49", "#FDEEE9", rem) },
+      canNangTheoTuoi: { ...yte.canNangTheoTuoi, option: createBarOption(yte.canNangTheoTuoi.hienTai, yte.canNangTheoTuoi.dinhMuc, "#1677FF", "#E6F4FF") },
+      chieuCaoTheoTuoi: { ...yte.chieuCaoTheoTuoi, option: createBarOption(yte.chieuCaoTheoTuoi.hienTai, yte.chieuCaoTheoTuoi.dinhMuc, "#1677FF", "#E6F4FF") },
+      tietchiQuocGiaYTe: { ...yte.tietchiQuocGiaYTe, option: createBarOption(yte.tietchiQuocGiaYTe.hienTai, yte.tietchiQuocGiaYTe.dinhMuc, "#205AB7", "#E6F4FF") },
+      thamGiaBHYT: { ...yte.thamGiaBHYT, option: createBarOption(yte.thamGiaBHYT.hienTai, yte.thamGiaBHYT.dinhMuc, "#56AAE5", "#E6F4FF") },
+      hoSoSucKhoe: { ...yte.hoSoSucKhoe, option: createBarOption(yte.hoSoSucKhoe.hienTai, yte.hoSoSucKhoe.dinhMuc, "#FFC146", "#F7EFDE") },
+      hienMau: { ...yte.hienMau, option: createBarOption(yte.hienMau.hienTai, yte.hienMau.dinhMuc, "#EC6F49", "#FDEEE9") },
     });
 
-    setGiaoDucData({ option: createGiaoDucOption(giaoDucMock, rem) });
+    setGiaoDucData({ option: createGiaoDucOption(giaoDucMock) });
   }, []);
 
   return { danSoData, yTeData, giaoDucData };
 };
 
-const createBarOption = (hienTai: number, dinhMuc: number, color: string, bgColor: string, rem: number) => {
+const createBarOption = (hienTai: number, dinhMuc: number, color: string, bgColor: string) => {
+  const rem = getRootFontSizePx();
   const percent = Math.min((hienTai / dinhMuc) * 100, 100);
   const radius = 0.5 * rem;
   return {
@@ -62,7 +63,8 @@ const createBarOption = (hienTai: number, dinhMuc: number, color: string, bgColo
   };
 };
 
-const createGiaoDucOption = (data: any, rem: number) => {
+const createGiaoDucOption = (data: any) => {
+  const rem = getRootFontSizePx();
   const colors = ["#1677FF", "#1FAF86", "#FFC146", "#EC6F49"];
   return {
     color: colors,

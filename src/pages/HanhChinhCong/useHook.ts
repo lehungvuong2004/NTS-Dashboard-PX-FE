@@ -6,16 +6,15 @@ export const useHanhChinhCong = () => {
   const [thuTucHanhChinhData, setThuTucHanhChinhData] = useState<any>(null);
   const [chartData, setChartData] = useState<any>(null);
   useEffect(() => {
-    const rem = getRootFontSizePx();
     setHanhChinhCongData(hanhChinhCongMock);
     const tt = baoCaoHanhChinhCongMock;
     setThuTucHanhChinhData({
       ...tt,
-      soHoaOption: createBarOption(tt.soLuongHoSo, tt.tyLeHoSo, "#1FAF86", "#C6E5DC", rem),
-      thanhToanOption: createBarOption(tt.tyLeThanhToan, tt.soLuongThanhToan, "#205AB7", "#D6E1F3", rem),
+      soHoaOption: createBarOption(tt.soLuongHoSo, tt.tyLeHoSo, "#1FAF86", "#C6E5DC"),
+      thanhToanOption: createBarOption(tt.tyLeThanhToan, tt.soLuongThanhToan, "#205AB7", "#D6E1F3"),
     });
-    const danhGiaOption = createLineOption(dates, danhGiaSeries, rem);
-    const xepHangOption = createLineOption(dates, xepHangSeries, rem);
+    const danhGiaOption = createLineOption(dates, danhGiaSeries);
+    const xepHangOption = createLineOption(dates, xepHangSeries);
     setChartData({
       danhGiaOption,
       xepHangOption,
@@ -25,7 +24,8 @@ export const useHanhChinhCong = () => {
   return { hanhChinhCongData, thuTucHanhChinhData, chartData };
 };
 
-const createBarOption = (hienTai: number, tong: number, color: string, bgColor: string, rem: number) => {
+const createBarOption = (hienTai: number, tong: number, color: string, bgColor: string) => {
+  const rem = getRootFontSizePx();
   const percent = Math.min((hienTai / tong) * 100, 100);
   const radius = 0.5 * rem;
   return {
@@ -68,7 +68,8 @@ const baoCaoHanhChinhCongMock = {
   soLuongThanhToan: 36,
   tyLeThanhToan: 30,
 };
-const createLineOption = (dates: any, seriesData: any, rem: any) => {
+const createLineOption = (dates: any, seriesData: any) => {
+  const rem = getRootFontSizePx();
   const isMobile = window.innerWidth < 768;
 
   return {

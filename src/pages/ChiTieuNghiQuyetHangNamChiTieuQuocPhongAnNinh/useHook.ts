@@ -141,15 +141,18 @@ const createBarChartOption = (data: any[]) => {
 
 const createQuanSuBarOption = (data: any) => {
   const rem = getRootFontSizePx();
-  const categories = ["Số lượng đăng ký\nkhám sức khoẻ NVQS", "Chi tiêu xây dựng\ndân quân"];
+  const categories = [
+    "Số lượng đăng ký\nkhám sức khoẻ NVQS",
+    "Chi tiêu xây dựng\ndân quân",
+  ];
   const thucHien = [data.dangKyKhamNVQSThucHien, data.xayDungDanQuanThucHien];
   const chiTieu = [data.dangKyKhamNVQSChiTieu, data.xayDungDanQuanChiTieu];
 
   return {
     grid: {
-      left: 10 * rem,
       right: "15%",
-      top: 0.03125 * rem,
+      top: 2 * rem,    
+      bottom: 2 * rem,  
       containLabel: false,
     },
     xAxis: { type: "value", max: 100, show: false },
@@ -164,7 +167,7 @@ const createQuanSuBarOption = (data: any) => {
         color: "#6B7280",
         align: "left",
         fontFamily: "Arial",
-        margin: 10 * rem,
+        margin: 11.25 * rem,
         lineHeight: 1.125 * rem,
       },
     },
@@ -173,6 +176,7 @@ const createQuanSuBarOption = (data: any) => {
         type: "bar",
         data: [100, 100],
         barWidth: 2.625 * rem,
+        barCategoryGap: "60%", 
         z: 0,
         itemStyle: {
           borderRadius: [0, 0.75 * rem, 0.75 * rem, 0],
@@ -181,7 +185,8 @@ const createQuanSuBarOption = (data: any) => {
         label: {
           show: true,
           position: "right",
-          formatter: (p: any) => `{val|${thucHien[p.dataIndex]}/${chiTieu[p.dataIndex]}}`,
+          formatter: (p: any) =>
+            `{val|${thucHien[p.dataIndex]}/${chiTieu[p.dataIndex]}}`,
           rich: {
             val: {
               color: "#111827",
