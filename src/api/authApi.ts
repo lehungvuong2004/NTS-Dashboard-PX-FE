@@ -11,9 +11,9 @@ export const login = async (username: string, password: string, remember: boolea
 
 export const getCurrentInfo = async (): Promise<any> => {
   const hostname = window.location.hostname;
-  // const maDonVi = hostname.split('-')[0];
+  const maDonVi = hostname.split('-')[0];
   // const maDonVi = "phuongbinhhunghoa";
-  const maDonVi = "xahoahoi";
+  // const maDonVi = "xahoahoi";
   const response = await get<BaseResponse<any>>(`/donvi/info/${maDonVi}`);
   if (response.status === 200 && response.data) return {
     maDonVi: response.data.ma,
