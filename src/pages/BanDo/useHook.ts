@@ -13,7 +13,7 @@ export const useBanDo = () => {
         setData({ src: "https://www.google.com/maps/d/embed?mid=1DP5Zc8ANlCvswpabullSrWeA-s_EZFI" });
         break;
       case "phuongbinhhunghoa":
-        setData({ src: "https://www.google.com/maps/d/embed?mid=1dK-T-2tADfZyhZ-vH9kb8VvzC31hS0o&ehbc=2E312F" });
+        setData({ src: "https://www.google.com/maps/d/embed?mid=1mMRpw5gEmnyti8KW9JciJGadJENq2OA&ehbc=2E312F" });
         break;
       default:
         setData({ src: null });
