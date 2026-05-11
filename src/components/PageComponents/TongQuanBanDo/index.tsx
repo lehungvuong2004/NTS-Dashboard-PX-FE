@@ -10,26 +10,26 @@ export default function TongQuanBanDo() {
         <div className="h-10 w-1.5 rounded-full bg-blue-900"></div>
         <div className="text-3xl font-bold text-blue-900">Giới thiệu</div>
       </div>
-      {introduction?.gioiThieu && <div className="leading-relaxed text-slate-700 mb-6">{introduction?.gioiThieu ?? ""}</div>}
-      {introduction?.lichSu && <div className="rounded-2xl border border-slate-300 bg-slate-100 p-6 mb-6">
+      {introduction?.gioi_thieu && <div className="leading-relaxed text-slate-700 mb-6">{introduction?.gioi_thieu ?? ""}</div>}
+      {introduction?.lich_su_hinh_thanh && <div className="rounded-2xl border border-slate-300 bg-slate-100 p-6 mb-6">
         <div className="text-lg tracking-[0.18em] font-semibold uppercase text-blue-900 mb-2">Lịch sử & hình thành</div>
-        <div className="leading-relaxed text-slate-700">{introduction?.lichSu ?? ""}</div>
+        <div className="leading-relaxed text-slate-700">{introduction?.lich_su_hinh_thanh ?? ""}</div>
       </div>}
-      {introduction?.viTri && <div className="rounded-2xl bg-[#002244] p-6 mb-6 text-white">
+      {introduction?.vi_tri_dia_ly && <div className="rounded-2xl bg-[#002244] p-6 mb-6 text-white">
         <div className="text-2xl font-bold mb-4">Vị trí địa lý</div>
         <div className="space-y-2 leading-relaxed">
-          {introduction?.viTri?.split("\n").map((item: string, index: number) => (
+          {introduction?.vi_tri_dia_ly?.split("\n").map((item: string, index: number) => (
             <div key={index}>{item}</div>
           ))}
         </div>
       </div>}
       <div className="grid grid-cols-2 gap-4">
-        {introduction?.dienTich && <div className="rounded-2xl border border-slate-300 bg-slate-100 p-6">
-          <div className="text-4xl font-bold text-slate-800 leading-none mb-2">{introduction?.dienTich ?? ""}</div>
+        {introduction?.dien_tich && <div className="rounded-2xl border border-slate-300 bg-slate-100 p-6">
+          <div className="text-4xl font-bold text-slate-800 leading-none mb-2">{introduction?.dien_tich ?? ""} km²</div>
           <div className="text-lg text-slate-700">Diện tích tự nhiên</div>
         </div>}
-        {introduction?.danSo && <div className="rounded-2xl border border-slate-300 bg-slate-100 p-6">
-          <div className="text-4xl font-bold text-slate-800 leading-none mb-2">{introduction?.danSo ?? ""}</div>
+        {introduction?.dan_so && <div className="rounded-2xl border border-slate-300 bg-slate-100 p-6">
+          <div className="text-4xl font-bold text-slate-800 leading-none mb-2">{introduction?.dan_so ?? ""}</div>
           <div className="text-lg text-slate-700">Tổng dân số</div>
         </div>}
       </div>
