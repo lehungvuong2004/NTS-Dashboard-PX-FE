@@ -13,6 +13,12 @@ export const CATEGORIES: { id: string; path: string | null; icon: string }[] = [
   { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_moi_truong_do_thi", path: "/chi-tieu-nghi-quyet-hang-nam-chi-tieu-moi-truong-do-thi", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_cai_cach_hanh_chinh", path: "/chi-tieu-nghi-quyet-hang-nam-chi-tieu-cai-cach-hanh-chinh", icon: "gis:map-route" },
   { id: "chi_tieu_nghi_quyet_hang_nam_chi_tieu_quoc_phong_an_ninh", path: "/chi-tieu-nghi-quyet-hang-nam-chi-tieu-quoc-phong-an-ninh", icon: "gis:map-route" },
+  // Nghị định 333
+  { id: "chi_tieu_nghi_dinh_333_chi_tieu_kinh_te", path: "/chi-tieu-nghi-dinh-333-chi-tieu-kinh-te", icon: "gis:map-route" },
+  { id: "chi_tieu_nghi_dinh_333_chi_tieu_van_hoa_xa_hoi", path: "/chi-tieu-nghi-dinh-333-chi-tieu-van-hoa-xa-hoi", icon: "gis:map-route" },
+  { id: "chi_tieu_nghi_dinh_333_chi_tieu_moi_truong_do_thi", path: "/chi-tieu-nghi-dinh-333-chi-tieu-moi-truong-do-thi", icon: "gis:map-route" },
+  { id: "chi_tieu_nghi_dinh_333_chi_tieu_cai_cach_hanh_chinh", path: "/chi-tieu-nghi-dinh-333-chi-tieu-cai-cach-hanh-chinh", icon: "gis:map-route" },
+  { id: "chi_tieu_nghi_dinh_333_chi_tieu_quoc_phong_an_ninh", path: "/chi-tieu-nghi-dinh-333-chi-tieu-quoc-phong-an-ninh", icon: "gis:map-route" },
   { id: "cong_tac_dang", path: "/cong-tac-dang", icon: "fluent:people-community-12-filled" },
   { id: "hanh_chinh_cong", path: "/hanh-chinh-cong", icon: "fluent:people-community-12-filled" },
   { id: "hanh_chinh_cong_v2", path: "/hanh-chinh-cong-v2", icon: "gis:map-route" }, //TODO: bản tạm thời cho Hành chính công v2 ( còn cập nhật)

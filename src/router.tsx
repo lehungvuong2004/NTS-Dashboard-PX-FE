@@ -37,6 +37,11 @@ import ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi from "./pages/ChiTieuNghiQuy
 import ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi from "./pages/ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi";
 import ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh from "./pages/ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh";
 import ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh from "./pages/ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh";
+import ChiTieuNghiDinh333ChiTieuVanHoaXaHoi from "./pages/ChiTieuNghiDinh333ChiTieuVanHoaXaHoi";
+import ChiTieuNghiDinh333ChiTieuKinhTe from "./pages/ChiTieuNghiDinh333ChiTieuKinhTe";
+import ChiTieuNghiDinh333ChiTieuMoiTruongDoThi from "./pages/ChiTieuNghiDinh333ChiTieuMoiTruongDoThi";
+import ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh from "./pages/ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh";
+import ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh from "./pages/ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh";
 
 export const router = createBrowserRouter([
   {
@@ -80,6 +85,13 @@ export const router = createBrowserRouter([
           { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-moi-truong-do-thi", element: <ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi /> },
           { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-cai-cach-hanh-chinh", element: <ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh /> },
           { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-quoc-phong-an-ninh", element: <ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh /> },
+          { path: "chi-tieu-nghi-quyet-hang-nam-chi-tieu-kinh-te", element: <ChiTieuNghiQuyetHangNamKinhTe /> },
+          // nghị định
+          { path: "chi-tieu-nghi-dinh-333-chi-tieu-kinh-te", element: <ChiTieuNghiDinh333ChiTieuKinhTe /> },
+          { path: "chi-tieu-nghi-dinh-333-chi-tieu-van-hoa-xa-hoi", element: <ChiTieuNghiDinh333ChiTieuVanHoaXaHoi /> },
+          { path: "chi-tieu-nghi-dinh-333-chi-tieu-moi-truong-do-thi", element: <ChiTieuNghiDinh333ChiTieuMoiTruongDoThi /> },
+          { path: "chi-tieu-nghi-dinh-333-chi-tieu-cai-cach-hanh-chinh", element: <ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh /> },
+          { path: "chi-tieu-nghi-dinh-333-chi-tieu-quoc-phong-an-ninh", element: <ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh /> },
         ],
       },
       {
