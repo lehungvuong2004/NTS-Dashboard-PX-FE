@@ -22,11 +22,11 @@ export const useChiTieuNghiDinh333ChiTieuMoiTruongDoThi = () => {
       // hoc tap dat
       setMoiTruongOverviewData({
         textHoDanDungNuocSach: "1354/1736",
-        tyLeHoDanDungNuocSach: 78,
+        tyLeHoDanDungNuocSach: 100,
         textCoSoKiemTraMoiTruong: "48/48",
         tyLeCoSoKiemTraMoiTruong: 100,
         textRacThaiThuGom: "375/546",
-        tyLeRacThaiThuGom: 68.7,
+        tyLeRacThaiThuGom: 100,
       });
       setMoiTruongChartData(createMoiTruongOption(moiTruongItems));
     };

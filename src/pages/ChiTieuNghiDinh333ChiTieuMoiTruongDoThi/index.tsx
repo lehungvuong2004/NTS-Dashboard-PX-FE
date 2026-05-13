@@ -41,7 +41,7 @@ export default function ChiTieuNghiDinh333ChiTieuMoiTruongDoThi() {
             <span className="text-5xl font-extrabold text-blue-700">{moiTruongOverviewData?.textHoDanDungNuocSach ?? "0/0"}</span>
             <span className="text-base ml-1 text-blue-700"> hộ dân</span>
           </div>
-          {renderBadge(78)}
+          {renderBadge(100)}
           <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB]" width="2.5rem" height="2.5rem" />
         </div>
         <div className="flex-1 relative p-5 rounded-2xl bg-[#ECF5F4] border border-[#ADCBC8] flex flex-col justify-center gap-1">
@@ -59,7 +59,7 @@ export default function ChiTieuNghiDinh333ChiTieuMoiTruongDoThi() {
             <span className="text-5xl font-extrabold text-amber-700">{moiTruongOverviewData?.textRacThaiThuGom ?? "0/0"}</span>
             <span className="text-base ml-1 text-amber-700"> tấn</span>
           </div>
-          {renderBadge(25)}
+          {renderBadge(100)}
           <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E]" width="2.5rem" height="2.5rem" />
         </div>
       </div>
