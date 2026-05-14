@@ -2,10 +2,7 @@ import { Icon } from "@iconify/react";
 import { useChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi } from "./useHook";
 import ReactECharts from "echarts-for-react";
 export default function ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi() {
-  const {
-    moiTruongOverviewData,
-    moiTruongChartData,
-  } = useChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi();
+  const { moiTruongOverviewData, moiTruongChartData } = useChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi();
 
   const renderMoiTruongOverview = () => {
     const getStatusConfig = (percent: number) => {
@@ -41,7 +38,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi() {
             <span className="text-5xl font-extrabold text-blue-700">{moiTruongOverviewData?.textHoDanDungNuocSach ?? "0/0"}</span>
             <span className="text-base ml-1 text-blue-700"> hộ dân</span>
           </div>
-          {renderBadge(78)}
+          {renderBadge(100)}
           <Icon icon="mdi:water" className="absolute top-4 right-4 text-[#2663EB]" width="2.5rem" height="2.5rem" />
         </div>
         <div className="flex-1 relative p-5 rounded-2xl bg-[#ECF5F4] border border-[#ADCBC8] flex flex-col justify-center gap-1">
@@ -59,7 +56,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi() {
             <span className="text-5xl font-extrabold text-amber-700">{moiTruongOverviewData?.textRacThaiThuGom ?? "0/0"}</span>
             <span className="text-base ml-1 text-amber-700"> tấn</span>
           </div>
-          {renderBadge(25)}
+          {renderBadge(100)}
           <Icon icon="maki:waste-basket" className="absolute top-4 right-4 text-[#DE971E]" width="2.5rem" height="2.5rem" />
         </div>
       </div>
@@ -75,10 +72,54 @@ export default function ChiTieuNghiQuyetHangNamChiTieuMoiTruongDoThi() {
       <div className="h-100 w-full">{moiTruongChartData != null && <ReactECharts option={moiTruongChartData} style={{ height: "100%", width: "100%" }} opts={{ renderer: "canvas" }} />}</div>
     </div>
   );
+  // const renderChiTieuMoiTruongDoThi = () => (
+  //   <div className=" bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+  //     <div className="flex items-center gap-2 mb-8 font-bold text-slate-800 text-2xl">
+  //       <Icon icon="solar:streets-navigation-bold" className="text-blue-700 w-8 h-8" />
+  //       Chỉ tiêu Môi trường và Đô thị
+  //     </div>
+  //     <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
+  //       <div className="flex gap-4 items-center">
+  //         <div className="p-3 rounded-full shrink-0">
+  //           <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
+  //         </div>
+  //         <div>
+  //           <h4 className="text-lg text-slate-500 font-medium">100% hộ dân được sử dụng nước sạch.</h4>
+  //         </div>
+  //       </div>
+  //       <div className="flex gap-4 items-center">
+  //         <div className="p-3 rounded-full shrink-0">
+  //           <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
+  //         </div>
+  //         <div>
+  //           <h4 className="text-lg text-slate-500 font-medium">100% rác thải sinh hoạt, chất thải y tế và nước thải công nghiệp được thu gom và xử lý đúng quy định.</h4>
+  //         </div>
+  //       </div>
+  //       <div className="flex gap-4 items-center">
+  //         <div className="p-3 rounded-full shrink-0">
+  //           <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
+  //         </div>
+  //         <div>
+  //           <h4 className="text-lg text-slate-500 font-medium">Tỷ lệ thu gom chất thải rắn sinh hoạt, phương tiện đạt chuẩn và đảm bảo vệ sinh môi trường đạt 100%.</h4>
+  //         </div>
+  //       </div>
+  //       <div className="flex gap-4 items-center">
+  //         <div className="p-3 rounded-full shrink-0">
+  //           <Icon icon="eva:done-all-fill" className="text-green-700 w-8 h-8" />
+  //         </div>
+  //         <div>
+  //           <h4 className="text-lg text-slate-500 font-medium">Thống kê, rà soát các điểm phức tạp về trật tự lòng lề đường và kéo giảm 30% điểm phức tạp trong năm 2026.</h4>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   </div>
+  // );
+
   return (
-    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-6 gap-4">
-      <div className="col-span-1 md:col-span-2">{renderMoiTruongOverview()}</div>
-      <div className="col-span-1 md:col-span-4">{renderMoiTruongChart()}</div>
+    <div className="px-4 md:px-8 py-4 md:py-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div className="md:col-span-4">{renderMoiTruongOverview()}</div>
+      <div className="md:col-span-8">{renderMoiTruongChart()}</div>
+      {/* <div className="md:col-span-12">{renderChiTieuMoiTruongDoThi()}</div> */}
     </div>
   );
 }

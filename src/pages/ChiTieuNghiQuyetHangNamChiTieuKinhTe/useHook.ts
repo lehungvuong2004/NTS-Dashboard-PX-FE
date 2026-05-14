@@ -22,7 +22,7 @@ export const useChiTieuNghiQuyetHangNamKinhTe = () => {
         thucHienDonViTinh: data.tong_quan.don_vi_tinh,
         tyLe: data.tong_quan.phan_tram,
         keHoachTyLe: 0,
-        tongGiaTri: 10,
+        tongGiaTri: 10.5,
       });
 
       const chiTietThuItems = data.thu_ngan_sach.filter((item: any) => (item.du_toan_thu > 0 || item.thuc_hien_thu > 0)).map((item: any) => ({
