@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { EResponseStatus } from "../../enums";
+import { getCurrentInfo } from "../../features/generral/generralHooks";
 
 export const useHoiDongNhanDan = () => {
   const [data, setData] = useState<any[]>([]);
@@ -7,7 +8,12 @@ export const useHoiDongNhanDan = () => {
   useEffect(() => {
     const fetchData = async () => {
       // const response = await getDashboardHoiDongNhanDan();
-      const response = mockData;
+      let response: any = {
+        status: EResponseStatus.SUCCESS,
+        data: [],
+      };
+      if (getCurrentInfo().maDonVi === "xahoahoi") response = mockDataXaHoaHoi;
+      else if (getCurrentInfo().maDonVi === "phuongbinhhunghoa") response = mockDataPhuongBinhHungHoa;
       if (response.status === EResponseStatus.SUCCESS) {
         setData(response.data.map((item: any, index: number) => ({
           name: item.tenKyHop,
@@ -41,7 +47,7 @@ export const useHoiDongNhanDan = () => {
 
 const COLORS = [ "#165CCE", "#168E76", "#FF9800", "#F44336" ]
 
-const mockData = {
+const mockDataXaHoaHoi = {
   status: EResponseStatus.SUCCESS,
   data: [
     {
@@ -59,6 +65,29 @@ const mockData = {
       tenKyHop: "Kỳ họp thứ Hai",
       dsCongViec: [
         "Phê chuẩn quyết toán thu ngân sách nhà nước trên địa bàn và quyết toán thu, chi ngân sách xã Hòa Hội năm 2025",
+      ]
+    },
+  ],
+}
+
+const mockDataPhuongBinhHungHoa = {
+  status: EResponseStatus.SUCCESS,
+  data: [
+    {
+      tenKyHop: "Kỳ họp thứ Nhất",
+      dsCongViec: [
+        "Thông qua kết quả bầu cử đại biểu HĐND phường khóa XIII, nhiệm kỳ 2026 - 2031; Báo cáo kết quả xác nhận tư cách đại biểu HĐND phường khóa XIII, nhiệm kỳ 2026-2031",
+        "Thông qua các Thông báo, Tờ trình về công tác nhân sự",
+        "Tiến hành bầu các chức danh thuộc thẩm quyền của Hội đồng nhân dân phường",
+        "Xem xét, thảo luận Báo cáo tổng hợp những ý kiến, kiến nghị của cử tri tại các cuộc tiếp xúc cử tri với những người ứng cử đại biểu Hội đồng nhân dân phường khóa XIII, nhiệm kỳ 2026-2031 của Ủy ban Mặt trận Tổ quốc Việt Nam phường",
+        "Thông qua Nghị quyết về việc tổ chức các kỳ họp thường lệ năm 2026 và kế hoạch tổ chức kỳ họp thường lệ năm 2026",
+        "Thảo luận và thông qua các dự thảo Nghị quyết",
+      ]
+    },
+    {
+      tenKyHop: "Kỳ họp thứ Hai",
+      dsCongViec: [
+        "Phê chuẩn quyết toán thu ngân sách nhà nước trên địa bàn và quyết toán thu, chi ngân sách phường Bình Hưng Hòa năm 2025",
       ]
     },
   ],
