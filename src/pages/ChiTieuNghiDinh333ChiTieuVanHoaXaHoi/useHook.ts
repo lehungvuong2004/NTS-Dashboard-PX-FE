@@ -1,217 +1,146 @@
 import { useEffect, useState } from "react";
-import { getRootFontSizePx } from "../../utils";
 
 export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
-  const [danSoData, setDanSoData] = useState<any>(null);
-  const [yTeData, setYTeData] = useState<any>(null);
-  const [giaoDucData, setGiaoDucData] = useState<any>(null);
 
+  const [data, setData] = useState<any>(null);
   useEffect(() => {
-
-    const dso = danSoLaoDongMock;
-    setDanSoData({
-      danSoTrenDiaBan: { ...dso.danSoTrenDiaBan, option: createBarOption(dso.danSoTrenDiaBan.hienTai, dso.danSoTrenDiaBan.dinhMuc, "#FFC146", "#F7EFDE") },
-      tyLeTangDanSoTuNhien: { ...dso.tyLeTangDanSoTuNhien, option: createBarOption(dso.tyLeTangDanSoTuNhien.hienTai, dso.tyLeTangDanSoTuNhien.dinhMuc, "#FFC146", "#F7EFDE") },
-      tyLeLaoDongDaQuaDaoTao: { ...dso.tyLeLaoDongDaQuaDaoTao, option: createBarOption(dso.tyLeLaoDongDaQuaDaoTao.hienTai, dso.tyLeLaoDongDaQuaDaoTao.dinhMuc, "#1FAF86", "#C6E5DC") },
-      tyLeThamGiaBHXH: { ...dso.tyLeThamGiaBHXH, option: createBarOption(dso.tyLeThamGiaBHXH.hienTai, dso.tyLeThamGiaBHXH.dinhMuc, "#1FAF86", "#C6E5DC") },
-      tyLeThamGiaBHTN: { ...dso.tyLeThamGiaBHTN, option: createBarOption(dso.tyLeThamGiaBHTN.hienTai, dso.tyLeThamGiaBHTN.dinhMuc, "#1FAF86", "#C6E5DC") },
-    });
-
-    const yte = yTeMock;
-    setYTeData({
-      canNangTheoTuoi: { ...yte.canNangTheoTuoi, option: createBarOption(yte.canNangTheoTuoi.hienTai, yte.canNangTheoTuoi.dinhMuc, "#1677FF", "#E6F4FF") },
-      chieuCaoTheoTuoi: { ...yte.chieuCaoTheoTuoi, option: createBarOption(yte.chieuCaoTheoTuoi.hienTai, yte.chieuCaoTheoTuoi.dinhMuc, "#1677FF", "#E6F4FF") },
-      tietchiQuocGiaYTe: { ...yte.tietchiQuocGiaYTe, option: createBarOption(yte.tietchiQuocGiaYTe.hienTai, yte.tietchiQuocGiaYTe.dinhMuc, "#205AB7", "#E6F4FF") },
-      thamGiaBHYT: { ...yte.thamGiaBHYT, option: createBarOption(yte.thamGiaBHYT.hienTai, yte.thamGiaBHYT.dinhMuc, "#56AAE5", "#E6F4FF") },
-      hoSoSucKhoe: { ...yte.hoSoSucKhoe, option: createBarOption(yte.hoSoSucKhoe.hienTai, yte.hoSoSucKhoe.dinhMuc, "#FFC146", "#F7EFDE") },
-      hienMau: { ...yte.hienMau, option: createBarOption(yte.hienMau.hienTai, yte.hienMau.dinhMuc, "#EC6F49", "#FDEEE9") },
-    });
-
-    setGiaoDucData({ option: createGiaoDucOption(giaoDucMock) });
+    setData(DATA);
   }, []);
+  const DATA = [
+    {
+      id: 4,
+      title: "Tỷ lệ dân số tham gia bảo hiểm y tế",
+      description: "Kế hoạch năm 2026 đạt từ 95% trở lên.",
+      value: 95,
+      remain: 5,
+      totalText: "95%",
+      color: "#2563eb",
+      textColor: "text-blue-600",
+    },
+    {
+      id: 5,
+      title: "Tỷ lệ lực lượng lao động trong độ tuổi tham gia bảo hiểm xã hội",
+      description: "Kế hoạch đạt mức 59,5%.",
+      value: 59.5,
+      remain: 40.5,
+      totalText: "59,5%",
+      color: "#0d9488",
+      textColor: "text-teal-600",
+    },
+    {
+      id: 6,
+      title: "Tỷ lệ trường Mầm non đạt chuẩn Quốc gia",
+      description: "Phấn đấu đạt chỉ tiêu 50%.",
+      value: 50,
+      remain: 50,
+      totalText: "50%",
+      color: "#16a34a",
+      textColor: "text-green-600",
+    },
+    {
+      id: 7,
+      title: "Tỷ lệ trường Tiểu học đạt chuẩn Quốc gia",
+      description: "Phấn đấu đạt chỉ tiêu 25%.",
+      value: 25,
+      remain: 75,
+      totalText: "25%",
+      color: "#ea580c",
+      textColor: "text-orange-500",
+    },
+    {
+      id: 8,
+      title: "Tỷ lệ trường Trung học cơ sở đạt chuẩn Quốc gia",
+      description: "Chỉ tiêu kế hoạch đề ra là 0%**.",
+      value: 0,
+      remain: 100,
+      totalText: "0%",
+      color: "#94a3b8",
+      textColor: "text-slate-400",
+    },
+    {
+      id: 9,
+      title: "Bảo đảm số phòng học/10.000 dân trong độ tuổi đi học (từ 3 đến 18 tuổi)",
+      description: "Tối thiểu đạt 259 phòng học.",
+      value: 100, 
+      remain: 0,
+      totalText: "259",
+      color: "#8b5cf6",
+      textColor: "text-violet-600",
+    },
+    {
+      id: 10,
+      title: "Tỷ lệ hoàn thành cấp Trung học cơ sở",
+      description: "Kế hoạch đạt tỷ lệ hoàn thành 99%.",
+      value: 99,
+      remain: 1,
+      totalText: "99%",
+      color: "#0284c7",
+      textColor: "text-sky-600",
+    },
+    {
+      id: 11,
+      title: "Giảm tỷ lệ hộ nghèo theo chuẩn nghèo đa chiều",
+      description: "Thực hiện rà soát theo kế hoạch năm (không ghi số liệu cụ thể).",
+      value: 0,
+      remain: 100,
+      totalText: "%",
+      color: "#cbd5e1",
+      textColor: "text-gray-400",
+    },
+    {
+      id: 12,
+      title: "Tỷ lệ khu phố văn hóa",
+      description: "Kế hoạch đạt mục tiêu 95%.",
+      value: 95,
+      remain: 5,
+      totalText: "95%",
+      color: "#db2777",
+      textColor: "text-pink-600",
+    },
+    {
+      id: 13,
+      title: "Tỷ lệ gia đình văn hóa",
+      description: "Kế hoạch đạt mục tiêu 93%.",
+      value: 93,
+      remain: 7,
+      totalText: "93%",
+      color: "#e11d48",
+      textColor: "text-rose-600",
+    },
+    {
+      id: 14,
+      title: "Tỷ lệ trẻ em dưới 01 tuổi được tiêm chủng đầy đủ các loại vắc xin",
+      description: "Bảo đảm đạt tỷ lệ từ 95% trở lên.",
+      value: 95,
+      remain: 5,
+      totalText: "95%",
+      color: "#4f46e5",
+      textColor: "text-indigo-600",
+    },
+    {
+      id: 15,
+      title: "Số lao động trên địa bàn được giới thiệu việc làm",
+      description: "Chỉ tiêu kế hoạch giới thiệu cho 500 lao động.",
+      value: 100, 
+      remain: 0,
+      totalText: "500",
+      color: "#059669",
+      textColor: "text-emerald-600",
+    },
+    {
+      id: 16,
+      title: "Xây dựng mô hình du lịch phù hợp với địa phương",
+      description: "Xây dựng 01 mô hình hoặc phối hợp tổ chức 01 chương trình du lịch gắn kết các điểm đến, di tích trên địa bàn.",
+      value: 100,
+      remain: 0,
+      totalText: 1,
+      color: "#ca8a04",
+      textColor: "text-yellow-600",
+    },
+  ];
 
-  return { danSoData, yTeData, giaoDucData };
-};
-
-const createBarOption = (hienTai: number, dinhMuc: number, color: string, bgColor: string) => {
-  const rem = getRootFontSizePx();
-  const percent = Math.min((hienTai / dinhMuc) * 100, 100);
-  const radius = 0.5 * rem;
-  return {
-    grid: { top: 0, bottom: 0, left: 0, right: 0 },
-    xAxis: { type: "value", show: false, max: 100 },
-    yAxis: { type: "category", show: false },
-    series: [
-      {
-        type: "bar",
-        data: [100],
-        barWidth: "100%",
-        itemStyle: { color: bgColor, borderRadius: [0, radius, radius, 0] },
-        silent: true,
-        z: 1,
-      },
-      {
-        type: "bar",
-        data: [percent],
-        barWidth: "100%",
-        barGap: "-100%",
-        itemStyle: { color: color, borderRadius: [0, radius, radius, 0] },
-        z: 2,
-      },
-    ],
+  return {  
+    data
   };
 };
 
-const createGiaoDucOption = (data: any) => {
-  const rem = getRootFontSizePx();
-  const colors = ["#1677FF", "#1FAF86", "#FFC146", "#EC6F49"];
-  return {
-    color: colors,
-    textStyle: {
-      fontFamily: "Inter, sans-serif",
-    },
-    legend: {
-      top: 0,
-      left: 0,
-      icon: "circle",
-      itemGap: 2 * rem,
-      textStyle: { fontSize: 1.1 * rem, fontFamily: "Inter" },
-      data: ["Nhà trẻ", "Mẫu giáo", "Tiểu học", "Trung học cơ sở"],
-    },
-    grid: {
-      top: 8 * rem,
-      right: 1.5 * rem,
-      bottom: 4 * rem,
-      left: 0,
-      containLabel: true,
-    },
-    xAxis: {
-      type: "category",
-      data: data.categories,
-      // responsive
-      axisLabel: {
-        interval: (index: number) => {
-          if (window.innerWidth < 768) {
-            return index % 2 === 0;
-          }
-          return true;
-        },
-        fontSize: 0.9 * rem,
-        fontFamily: "Inter",
-        align: "center",
-        verticalAlign: "top",
-        width: 8 * rem,
-        overflow: "break",
-        margin: 2 * rem,
-        color: "#64748b",
-      },
-      axisLine: {
-        show: true,
-        lineStyle: { color: "#cbd5e1" },
-      },
-      axisTick: {
-        show: false,
-        alignWithLabel: true,
-      },
-      splitLine: {
-        show: false,
-        lineStyle: {
-          type: [4, 4],
-          color: "#cbd5e1",
-          width: 1,
-        },
-      },
-    },
-    yAxis: {
-      type: "value",
-      max: 150,
-      axisLabel: {
-        fontSize: 0.9 * rem,
-        fontFamily: "Inter",
-        color: "#94a3b8",
-      },
-      axisLine: { show: false },
-      splitLine: {
-        show: true,
-        lineStyle: {
-          type: "dashed",
-          color: "#e2e8f0",
-        },
-      },
-    },
-    series: [
-      ...["nhaTre", "mauGiao", "tieuHoc", "thcs"].map((key, index) => ({
-        name: ["Nhà trẻ", "Mẫu giáo", "Tiểu học", "Trung học cơ sở"][index],
-        type: "bar",
-        barWidth: 2.5 * rem,
-        barGap: "15%",
-        barCategoryGap: "40%",
-        itemStyle: {
-          borderRadius: [0.3 * rem, 0.3 * rem, 0, 0],
-        },
-        data: data.seriesData[key],
-      })),
-      {
-        name: "Chỉ số chung",
-        type: "line",
-        smooth: false,
-        symbol: "circle",
-        symbolSize: 0.8 * rem,
-        z: 10,
-        lineStyle: {
-          width: 0.1 * rem,
-          color: "#3B82F6",
-        },
-        itemStyle: {
-          color: "#fff",
-          borderColor: "#3B82F6",
-          borderWidth: 0.2 * rem,
-        },
-        label: {
-          show: true,
-          position: "top",
-          formatter: "{c}%",
-          fontSize: 0.9 * rem,
-          fontWeight: "bold",
-          fontFamily: "Inter",
-          color: "#334155",
-        },
-        data: data.lineData,
-      },
-    ],
-  };
-};
-const danSoLaoDongMock = {
-  danSoTrenDiaBan: { hienTai: 26730, dinhMuc: 26160 },
-  tyLeTangDanSoTuNhien: { hienTai: 10.5, dinhMuc: 10.5 },
-  tyLeLaoDongDaQuaDaoTao: { hienTai: 100, dinhMuc: 100 },
-  tyLeThamGiaBHXH: { hienTai: 23.23, dinhMuc: 35.98 },
-  tyLeThamGiaBHTN: { hienTai: 22.3, dinhMuc: 34.27 },
-};
-
-const yTeMock = {
-  canNangTheoTuoi: { hienTai: 100, dinhMuc: 95.56 },
-  chieuCaoTheoTuoi: { hienTai: 100, dinhMuc: 95.56 },
-  tietchiQuocGiaYTe: { hienTai: 100, dinhMuc: 100 },
-  thamGiaBHYT: { hienTai: 96.64, dinhMuc: 96.27 },
-  hoSoSucKhoe: { hienTai: 96, dinhMuc: 96 },
-  hienMau: { hienTai: 734, dinhMuc: 710 },
-};
-
-const giaoDucMock = {
-  categories: [
-    "Tỷ lệ huy động",
-    "Tỷ lệ học sinh đi học phổ thông",
-    "Tỷ lệ trường các cấp đạt chuẩn quốc gia",
-    "Tỷ lệ phòng học kiên cố",
-    "Số học sinh phổ thông bình quân lớp",
-    "Số học sinh phổ thông bình quân giáo viên",
-  ],
-  seriesData: {
-    nhaTre: [38, 0, 0, 0, 0, 0],
-    mauGiao: [92, 0, 88, 98, 0, 0],
-    tieuHoc: [0, 99, 68, 98, 35, 28],
-    thcs: [0, 100, 99, 98, 38, 20],
-  },
-  lineData: [91.2, 131.2, 99.2, 131.2, 39.89, 36.8],
-};
