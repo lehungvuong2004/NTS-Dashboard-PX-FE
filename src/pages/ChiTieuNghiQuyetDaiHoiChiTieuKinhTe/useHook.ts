@@ -5,7 +5,8 @@ export const useChiTieuNghiQuyetDaiHoiKinhTe = () => {
 
   useEffect(() => {
     setData(DATA);
-  });
+  }, []);
+
   const DATA = [
     {
       id: 1,
