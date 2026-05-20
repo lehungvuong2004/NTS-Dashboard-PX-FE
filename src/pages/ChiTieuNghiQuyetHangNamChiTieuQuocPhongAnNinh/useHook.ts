@@ -59,8 +59,8 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
     },
     {
       id: 27,
-      title: "Xây dựng Khu phố đạt tiêu chí «Khu phố không ma túy»",
-      description: "Xây dựng 30% Khu phố đạt tiêu chí «Khu phố không ma túy».",
+      title: "Xây dựng Khu phố đạt tiêu chí (Khu phố không ma túy)",
+      description: "Xây dựng 30% Khu phố đạt tiêu chí (Khu phố không ma túy).",
       value: 30,
       remain: 70,
       totalText: "30%",

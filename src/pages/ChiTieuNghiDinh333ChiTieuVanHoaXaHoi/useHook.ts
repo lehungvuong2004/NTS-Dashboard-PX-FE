@@ -80,7 +80,7 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
     {
       id: 11,
       title: "Giảm tỷ lệ hộ nghèo theo chuẩn nghèo đa chiều",
-      description: "Thực hiện rà soát theo kế hoạch năm (không ghi số liệu cụ thể).",
+      description: "Thực hiện rà soát theo kế hoạch năm.",
       value: 0,
       remain: 100,
       totalText: "%",

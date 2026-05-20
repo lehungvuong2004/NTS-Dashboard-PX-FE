@@ -16,8 +16,8 @@ export default function ChiTieuNghiQuyetHangNamKinhTe() {
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
                   {isOnlyNumber ? (
-                    <div className="font-bold text-gray-700 text-6xl">
-                      {item.totalText}  <span className="text-2xl text-gray-600">doanh nghiệp/1000 dân</span>
+                    <div className="font-bold text-6xl text-green-900">
+                      {item.totalText}<span className="text-lg text-gray-600 font-normal">doanh nghiệp/1000 dân</span>
                     </div>
                   ) : (
                     <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
