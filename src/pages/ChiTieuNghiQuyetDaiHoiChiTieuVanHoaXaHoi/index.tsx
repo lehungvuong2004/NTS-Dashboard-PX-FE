@@ -11,17 +11,17 @@ export default function ChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi() {
           const isOnlyNumber = typeof item.totalText === "number";
 
           return (
-            <div key={item.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-              <div className="flex justify-between gap-4 items-center">
+            <div key={item.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex items-center">
+              <div className="flex justify-between gap-4 items-center w-svw">
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
+                  <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
                   {isOnlyNumber ? (
-                    <div className="text-6xl font-medium text-gray-700">
+                    <div className="font-bold text-gray-700 text-6xl">
                       {item.totalText} {/* <span className="text-2xl text-gray-600">mô hình</span> */}
                     </div>
                   ) : (
-                    <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
+                    <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
                   )}
                 </div>
 

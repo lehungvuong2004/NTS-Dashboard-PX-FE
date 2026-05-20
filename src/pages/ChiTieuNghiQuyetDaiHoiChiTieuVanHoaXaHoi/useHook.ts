@@ -52,7 +52,7 @@ export const useChiTieuNghiQuyetDaiHoiChiTieuVanHoaXaHoi = () => {
       description: "Đến năm 2030, phấn đấu xây dựng 15% - 20% trường đạt chuẩn quốc gia và 01 trường đạt chuẩn tiên tiến, hội nhập.",
       value: 20,
       remain: 80,
-      totalText: "15-20%",
+      totalText: "20%",
       color: "#ea580c",
       textColor: "text-orange-500",
     },
