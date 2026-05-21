@@ -3,14 +3,19 @@ import { useChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh } from "./useHook";
 
 export default function ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh() {
   const { data } = useChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh();
+  const currentYear = new Date().getFullYear();
   const renderChiTieu = () => (
     <div className="px-4 md:px-8 py-6">
+      <div className="mb-4">
+        <p className="text-gray-600 text-2xl mt-0.5 font-medium">Năm {currentYear}</p>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
         {data?.map((item: any) => {
           const isOnlyNumber = typeof item.totalText === "number";
           return (
             <div key={item.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex items-center">
-              <div className="flex justify-between gap-4 items-center w-svw">
+              <div className="flex justify-between gap-4 items-center w-full">
                 <div className="flex-1">
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
@@ -41,8 +46,12 @@ export default function ChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh() {
           );
         })}
       </div>
-    </div>
+      </div>
   );
 
-  return <div>{renderChiTieu()}</div>;
+  return (
+    <div>
+      {renderChiTieu()}
+    </div>
+  );
 }
