@@ -28,7 +28,7 @@ export default function ChiTieuNghiQuyetHangNamKinhTe() {
                   {item.value && !item.max && (
                     <div className="mt-4">
                       <span className="text-6xl font-bold" style={{ color: item.color }}>
-                        {item.value}
+                        {formatNumberVI(item.value)}
                       </span>
                       <span className="text-lg text-gray-600 font-normal ml-2">{item.unit}</span>
                     </div>
@@ -71,7 +71,7 @@ export default function ChiTieuNghiQuyetHangNamKinhTe() {
                   {item.value && !item.max && (
                     <div className="mt-4">
                       <span className="text-6xl font-bold" style={{ color: item.color }}>
-                        {item.value}
+                        {formatNumberVI(item.value)}
                       </span>
                       <span className="text-lg text-gray-600 font-normal ml-2">{item.unit}</span>
                     </div>
