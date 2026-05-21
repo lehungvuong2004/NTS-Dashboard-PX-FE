@@ -4,9 +4,9 @@ export const useChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh = () => {
       id: 17,
       title: "Chỉ tiêu tuyển chọn, gọi công dân nhập ngũ",
       description: "Hằng năm, hoàn thành 100% chỉ tiêu tuyển chọn, gọi công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân.",
-      value: 100,
-      max: 100,
-      totalText: "100%",
+      value: 574,
+      max: 574,
+      unit: "công dân",
       color: "#16a34a",
     },
     {
@@ -14,8 +14,7 @@ export const useChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh = () => {
       title: "Kéo giảm tội phạm về trật tự xã hội",
       description: "Hằng năm, phấn đấu kéo giảm ít nhất 5% số vụ phạm tội về trật tự xã hội so với năm trước.",
       value: 5,
-      max: 100,
-      totalText: "100%",
+      unit: "% số vụ phạm tội",
       color: "#dc2626",
     },
     {
@@ -23,8 +22,7 @@ export const useChiTieuNghiQuyetDaiHoiChiTieuQuocPhongAnNinh = () => {
       title: "Tỷ lệ điều tra, khám phá các loại tội phạm hình sự",
       description: "Hằng năm, tỷ lệ điều tra, khám phá các loại tội phạm hình sự đạt từ 75% trở lên; án rất nghiêm trọng và đặc biệt nghiêm trọng đạt từ 90% trở lên.",
       value: 75,
-      max: 100,
-      totalText: "100%",
+      unit: "% vụ án trở lên",
       color: "#3b82f6",
     },
     {

@@ -1,4 +1,5 @@
 import ProgressPercentCycle from "../../components/ProgressPercentCycle";
+import { formatNumberVI } from "../../utils";
 import { useChiTieuNghiDinh333ChiTieuCaiCachHanhChinh } from "./useHook";
 export default function ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh() {
   const { data } = useChiTieuNghiDinh333ChiTieuCaiCachHanhChinh();
@@ -12,21 +13,24 @@ export default function ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh() {
               <div className="flex justify-between gap-4 items-center w-svw">
                 <div className="flex-1">
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
+
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+
+                  {item.value && item.max && item.unit && <div className="italic text-gray-600 mt-4">{formatNumberVI(item.value)}/{formatNumberVI(item.max)} {item.unit}</div>}
 
                   {item.value && !item.max && (
                     <div className="mt-4">
                       <span className="text-6xl font-bold" style={{ color: item.color }}>
-                        {item.value}
+                        {formatNumberVI(item.value)}
                       </span>
                       <span className="text-lg text-gray-600 font-normal ml-2">{item.unit}</span>
                     </div>
                   )}
                 </div>
 
-                {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
+                {item.value && item.max && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
-                    <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
+                    <ProgressPercentCycle max={item.max} value={item.value} unit={item.unit} color={item.color} />
                   </div>
                 )}
               </div>
