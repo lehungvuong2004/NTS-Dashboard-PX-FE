@@ -1,4 +1,5 @@
 import ProgressPercentCycle from "../../components/ProgressPercentCycle";
+import { formatNumberVI } from "../../utils";
 import { useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi } from "./useHook";
 
 export default function ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi() {
@@ -16,8 +17,12 @@ export default function ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi() {
               <div className="flex justify-between gap-4 items-center w-svw">
                 <div className="flex-1">
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
-
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+                  {item.value && item.max && item.unit && (
+                    <div className="italic text-gray-600 mt-4">
+                      {formatNumberVI(item.value)}/{formatNumberVI(item.max)} {item.unit}
+                    </div>
+                  )}
 
                   {item.value && !item.max && (
                     <div className="mt-4">
@@ -29,7 +34,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi() {
                   )}
                 </div>
 
-                {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
+                {item.value && item.max && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
                     <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
                   </div>
@@ -55,6 +60,11 @@ export default function ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi() {
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+                  {item.value && item.max && item.unit && (
+                    <div className="italic text-gray-600 mt-4">
+                      {formatNumberVI(item.value)}/{formatNumberVI(item.max)} {item.unit}
+                    </div>
+                  )}
 
                   {item.value && !item.max && (
                     <div className="mt-4">
@@ -66,7 +76,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi() {
                   )}
                 </div>
 
-                {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
+                {item.value && item.max && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
                     <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
                   </div>
