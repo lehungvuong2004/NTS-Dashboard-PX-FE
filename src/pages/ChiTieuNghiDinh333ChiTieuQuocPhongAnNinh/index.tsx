@@ -8,32 +8,27 @@ export default function ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh() {
     <div className="px-4 md:px-8 py-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {data?.map((item: any) => {
-          const isOnlyNumber = typeof item.totalText === "number";
-
           return (
             <div key={item.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex items-center">
               <div className="flex justify-between gap-4 items-center w-svw">
                 <div className="flex-1">
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
-                  {isOnlyNumber ? (
-                    <div className="font-bold text-6xl text-amber-800">
-                      {item.totalText}<span className="text-lg text-gray-600 font-normal">công viên</span>
+                  <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+
+                  {item.value && !item.max && (
+                    <div className="mt-4">
+                      <span className="text-6xl font-bold" style={{ color: item.color }}>
+                        {item.value}
+                      </span>
+                      <span className="text-lg text-gray-600 font-normal ml-2">{item.unit}</span>
                     </div>
-                  ) : (
-                    <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
                   )}
                 </div>
 
-                {!isOnlyNumber && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
+                {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
-                    <ProgressPercentCycle
-                      max={100}
-                      value={item.value}
-                      unit="%"
-                      color={item.color}
-                      height={150}
-                    />
+                    <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
                   </div>
                 )}
               </div>
