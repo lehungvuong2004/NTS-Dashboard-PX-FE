@@ -11,7 +11,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
       description: "Hoàn thành 100% chỉ tiêu giao quân; phấn đấu có đảng viên nhập ngũ.",
       value: 100,
       max: 100,
-      totalText: "100%",
+      unit: "% giao quân",
       color: "#16a34a",
     },
     {
@@ -20,7 +20,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
       description: "Phấn đấu kéo giảm 10% số vụ phạm tội về trật tự xã hội so với năm 2025.",
       value: 10,
       max: 100,
-      totalText: "100%",
+      unit: "% giảm",
       color: "#dc2626",
     },
     {
@@ -30,7 +30,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
         "Phấn đấu tỷ lệ điều tra, khám phá các loại tội phạm về trật tự xã hội trên 80%, tội phạm rất nghiêm trọng, đặc biệt nghiêm trọng đạt trên 95% tổng số án khởi tố (trừ tội phạm công nghệ cao).",
       value: 80,
       max: 100,
-      totalText: "100%",
+      unit: "% điều tra",
       color: "#2563eb",
     },
     {
@@ -40,7 +40,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
         "Đảm bảo 100% tố giác, tin báo về tội phạm và kiến nghị khởi tố được tiếp nhận, xử lý đúng quy định. Tỷ lệ giải quyết tố giác, tin báo về tội phạm và kiến nghị khởi tố đạt trên 90%.",
       value: 90,
       max: 100,
-      totalText: "90%",
+      unit: "% xử lý",
       color: "#0d9488",
     },
     {
@@ -49,7 +49,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
       description: "Kéo giảm 5% tai nạn giao thông trên cả 3 tiêu chí; kéo giảm 5% số vụ cháy cấp III trở lên.",
       value: 5,
       max: 100,
-      totalText: "100%",
+      unit: "% giảm",
       color: "#ea580c",
     },
     {
@@ -58,7 +58,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh = () => {
       description: "Xây dựng 30% Khu phố đạt tiêu chí (Khu phố không ma túy).",
       value: 30,
       max: 100,
-      totalText: "100%",
+      unit: "% khu phố",
       color: "#8b5cf6",
     },
   ];

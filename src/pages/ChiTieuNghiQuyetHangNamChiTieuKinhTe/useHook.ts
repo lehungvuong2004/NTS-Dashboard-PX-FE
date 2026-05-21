@@ -12,7 +12,7 @@ export const useChiTieuNghiQuyetHangNamKinhTe = () => {
       description: "Đạt 100% chỉ tiêu pháp lệnh năm 2026.",
       value: 100,
       max: 100,
-      totalText: "100%",
+      unit: "% chỉ tiêu",
       color: "#2563eb",
     },
     {
@@ -21,7 +21,7 @@ export const useChiTieuNghiQuyetHangNamKinhTe = () => {
       description: "Phấn đấu đạt 10,5% tăng trưởng GRDP trên địa bàn.",
       value: 10.5,
       max: 100,
-      totalText: "100%",
+      unit: "% tăng trưởng",
       color: "#14b8a6",
     },
     {
@@ -30,7 +30,7 @@ export const useChiTieuNghiQuyetHangNamKinhTe = () => {
       description: "Đạt từ 95% trở lên.",
       value: 95,
       max: 100,
-      totalText: "95%",
+      unit: "% giải ngân",
       color: "#f59e0b",
     },
     {
@@ -47,7 +47,7 @@ export const useChiTieuNghiQuyetHangNamKinhTe = () => {
       description: "Hoàn thành 100% chỉ tiêu giảm nghèo.",
       value: 100,
       max: 100,
-      totalText: "100%",
+      unit: "% hoàn thành",
       color: "#ef4444",
     },
   ];

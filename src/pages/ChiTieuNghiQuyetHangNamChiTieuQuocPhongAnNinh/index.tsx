@@ -18,6 +18,11 @@ export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+                  {item.value && item.max && item.unit && (
+                    <div className="italic text-gray-600 mt-4">
+                      {item.value}/{item.max} {item.unit}
+                    </div>
+                  )}
 
                   {item.value && !item.max && (
                     <div className="mt-4">
@@ -29,7 +34,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
                   )}
                 </div>
 
-                {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
+                {item.value && item.max && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
                     <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
                   </div>
@@ -56,6 +61,12 @@ export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
                   <h3 className="font-bold text-gray-900 mb-2 text-xl">{item.title}</h3>
 
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
+                  {item.value && item.max && item.unit && (
+                    <div className="italic text-gray-600 mt-4">
+                      {item.value}/{item.max}
+                      {item.unit}
+                    </div>
+                  )}
 
                   {item.value && !item.max && (
                     <div className="mt-4">
@@ -67,7 +78,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
                   )}
                 </div>
 
-                {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
+                {item.value && item.max && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
                     <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
                   </div>

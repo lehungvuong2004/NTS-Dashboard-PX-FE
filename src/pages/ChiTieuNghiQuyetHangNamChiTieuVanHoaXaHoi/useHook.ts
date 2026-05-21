@@ -13,7 +13,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi = () => {
       description: "Đạt 100% trên các lĩnh vực.",
       value: 100,
       max: 100,
-      totalText: "100%",
+      unit: "% hồ sơ",
       color: "#2563eb",
     },
     {
@@ -22,7 +22,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi = () => {
       description: "99% Gia đình đạt chuẩn văn hóa.",
       value: 99,
       max: 100,
-      totalText: "99%",
+      unit: "% gia đình",
       color: "#14b8a6",
     },
     {
@@ -31,7 +31,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi = () => {
       description: "Đạt từ 95% trở lên (lộ trình đến 2030 bao phủ toàn dân).",
       value: 95,
       max: 100,
-      totalText: "100%",
+      unit: "% người dân",
       color: "#f59e0b",
     },
     {
@@ -40,7 +40,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi = () => {
       description: "Đạt các loại vắc xin quy định đạt 98%.",
       value: 98,
       max: 100,
-      totalText: "100%",
+      unit: "% trẻ em",
       color: "#8b5cf6",
     },
     {
@@ -49,7 +49,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi = () => {
       description: "Đạt 99,5% trở lên.",
       value: 99.5,
       max: 100,
-      totalText: "100%",
+      unit: "% tốt nghiệp",
       color: "#ef4444",
     },
     {
@@ -66,7 +66,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi = () => {
       description: "Phấn đấu tăng thu nhập bình quân đầu người theo lộ trình tăng 5%/năm (cả nhiệm kỳ tăng 25%).",
       value: 25,
       max: 100,
-      totalText: "25%",
+      unit: "% tăng trưởng",
       color: "#3b82f6",
     },
     {

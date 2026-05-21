@@ -14,7 +14,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh = () => {
         "100% phản ánh, kiến nghị của cá nhân, tổ chức về quy định, Thủ tục hành chính thuộc thẩm quyền giải quyết của Thành phố, Cổng 1022 được tiếp nhận, xử lý và công khai kết quả trả lời trên Cổng Dịch vụ công quốc gia và Cổng 1022.",
       value: 100,
       max: 100,
-      totalText: "100%",
+      unit: "% phản ánh",
       color: "#2563eb",
     },
     {
@@ -24,7 +24,7 @@ export const useChiTieuNghiQuyetHangNamChiTieuCaiCachHanhChinh = () => {
         "100% cán bộ công chức, viên chức sử dụng thành thạo các phần mềm về quản lý văn bản, giải quyết phản ánh kiến nghị, dịch vụ công trực tuyến và hoàn tất sử dụng chữ ký số, hướng tới công nghệ trí tuệ nhân tạo AI vào quy trình tiếp nhận và xử lý hồ sơ.",
       value: 100,
       max: 100,
-      totalText: "100%",
+      unit: "% cán bộ",
       color: "#8b5cf6",
     },
     {
