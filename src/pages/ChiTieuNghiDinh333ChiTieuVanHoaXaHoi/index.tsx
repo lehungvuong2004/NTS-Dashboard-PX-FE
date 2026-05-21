@@ -16,19 +16,19 @@ export default function ChiTieuNghiDinh333ChiTieuVanHoaXaHoi() {
 
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
 
-                  {item.value && !item.max && <div className="mt-4">
-                    <span className="text-6xl font-bold" style={{ color: item.color }}>{item.value}</span>
-                    <span className="text-lg text-gray-600 font-normal ml-2">{item.unit}</span>
-                  </div>}
+                  {item.value && !item.max && (
+                    <div className="mt-4">
+                      <span className="text-6xl font-bold" style={{ color: item.color }}>
+                        {item.value}
+                      </span>
+                      <span className="text-lg text-gray-600 font-normal ml-2">{item.unit}</span>
+                    </div>
+                  )}
                 </div>
 
                 {item.value && item.max && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
-                    <ProgressPercentCycle
-                      max={item.max}
-                      value={item.value}
-                      color={item.color}
-                    />
+                    <ProgressPercentCycle max={item.max} value={item.value} color={item.color} />
                   </div>
                 )}
               </div>

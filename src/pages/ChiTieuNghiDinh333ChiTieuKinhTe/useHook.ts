@@ -11,6 +11,7 @@ export const useChiTieuNghiDinh333ChiTieuKinhTe = () => {
       description: "Kế hoạch năm 2026 tăng trưởng đạt mức 10,5%.",
       value: 10.5,
       max: 100,
+      totalText:"100%",
       color: "#3b82f6",
     },
     {
@@ -19,6 +20,7 @@ export const useChiTieuNghiDinh333ChiTieuKinhTe = () => {
       description: "Đảm bảo đạt 100% chỉ tiêu thu ngân sách (tương ứng 1.328 tỷ đồng).",
       value: 100,
       max: 100,
+      totalText:"100%",
       color: "#16a34a",
     },
     {
@@ -27,6 +29,7 @@ export const useChiTieuNghiDinh333ChiTieuKinhTe = () => {
       description: "Phấn đấu đạt tỷ lệ giải ngân nguồn vốn đầu tư công đạt 100%.",
       value: 100,
       max: 100,
+      totalText:"100%",
       color: "#ea580c",
     },
   ];
