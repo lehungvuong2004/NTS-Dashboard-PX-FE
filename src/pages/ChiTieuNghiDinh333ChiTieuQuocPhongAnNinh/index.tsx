@@ -28,12 +28,10 @@ export default function ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh() {
                 {!isOnlyNumber && Number.parseFloat(String(item.totalText).replace("%", "")) > 0 && (
                   <div className="shrink-0 w-52 h-52 flex items-center justify-center">
                     <ProgressPercentCycle
-                      data={[
-                        { value: item.value, name: "Mục tiêu" },
-                        { value: item.remain, name: "Còn lại" },
-                      ]}
-                      colors={[item.color, "#f3f4f6"]}
-                      totalText={item.totalText}
+                      max={100}
+                      value={item.value}
+                      unit="%"
+                      color={item.color}
                       height={150}
                     />
                   </div>

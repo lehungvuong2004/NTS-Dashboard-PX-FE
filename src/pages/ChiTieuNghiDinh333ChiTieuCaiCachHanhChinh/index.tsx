@@ -18,13 +18,9 @@ export default function ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh() {
 
               <div className="shrink-0 w-52 h-52 flex items-center justify-center">
                 <ProgressPercentCycle
-                  data={[
-                    { value: item.value, name: "Kế hoạch" },
-                    { value: item.remain, name: "Còn lại" },
-                  ]}
-                  colors={[item.color, "#f3f4f6"]}
-                  totalText={item.totalText}
-                  height={150}
+                  max={item.max}
+                  value={item.value}
+                  color={item.color}
                 />
               </div>
             </div>

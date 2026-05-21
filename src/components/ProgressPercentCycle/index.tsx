@@ -1,44 +1,45 @@
 import ReactECharts from "echarts-for-react";
 import { getRootFontSizePx } from "../../utils";
 
-interface DataItem {
-  value: number;
-  name?: string;
-}
-
 interface ProgressPercentCycleProps {
-  data: DataItem[];
-  colors?: string[];
-  totalText?: string | number;
-  height?: number | string;
+  max: number;
+  value: number;
+  unit?: string;
+  color: string;
+  remainColor?: string;
 }
 
-export default function ProgressPercentCycle({
-  data,
-  colors,
-  totalText,
-  height = 240,
-}: ProgressPercentCycleProps) {
+function formatPercentText(percent: number): string {
+  if (Number.isInteger(percent)) return String(percent);
+  return percent.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+}
+
+export default function ProgressPercentCycle({ max, value, unit, color, remainColor = "#f3f4f6" }: ProgressPercentCycleProps) {
   const rem = getRootFontSizePx();
-  // map lại data và gán màu
-  const mappedData = data.map((item, idx) => ({
-    ...item,
-    itemStyle: colors && colors[idx] ? { color: colors[idx] } : undefined,
-  }));
+  const safeMax = max > 0 ? max : 0;
+  const clampedValue = safeMax > 0 ? Math.min(Math.max(value, 0), safeMax) : Math.max(value, 0);
+  const percent = safeMax > 0 ? (clampedValue / safeMax) * 100 : 0;
+  const remain = safeMax > 0 ? safeMax - clampedValue : 0;
+  const displayText = `${formatPercentText(percent)}%`;
+
+  const chartData = [
+    { value: clampedValue, name: "Đạt được", itemStyle: { color } },
+    { value: remain, name: "Còn lại", itemStyle: { color: remainColor } },
+  ];
 
   const option = {
     tooltip: {
       trigger: "item",
-      formatter: "{b}: {c} ({d}%)",
+      formatter: `{b}: {c} ${unit ?? ""} ({d}%)`,
     },
 
     graphic: [
       {
         type: "text",
         left: "center",
-        top: "42%",
+        top: "center",
         style: {
-          text: totalText?.toString() || "",
+          text: displayText,
           fontSize: 1.9 * rem,
           fontWeight: 700,
           fill: "#111827",
@@ -59,15 +60,14 @@ export default function ProgressPercentCycle({
         },
         label: { show: false },
         labelLine: { show: false },
-        data: mappedData,
+        data: chartData,
       },
     ],
   };
 
   return (
     <div
-      className="w-full flex items-center justify-center"
-      style={{ height }}
+      className="w-full flex items-center justify-center h-80"
     >
       <ReactECharts
         option={option}
