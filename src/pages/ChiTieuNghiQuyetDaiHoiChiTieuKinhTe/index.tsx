@@ -16,6 +16,8 @@ export default function ChiTieuNghiQuyetDaiHoiKinhTe() {
 
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
 
+                  {item.value && item.max && item.unit && <div className="italic text-gray-600 mt-4">{item.value}/{item.max} {item.unit}</div>}
+
                   {item.value && !item.max && (
                     <div className="mt-4">
                       <span className="text-6xl font-bold" style={{ color: item.color }}>

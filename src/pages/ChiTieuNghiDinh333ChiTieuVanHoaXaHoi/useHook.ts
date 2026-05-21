@@ -13,7 +13,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Kế hoạch năm 2026 đạt từ 95% trở lên.",
       value: 95,
       max: 100,
-      totalText: "95%",
       color: "#2563eb",
     },
     {
@@ -22,7 +21,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Kế hoạch đạt mức 59,5%.",
       value: 59.5,
       max: 100,
-      totalText: "59,5%",
       color: "#0d9488",
     },
     {
@@ -31,7 +29,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Phấn đấu đạt chỉ tiêu 50%.",
       value: 50,
       max: 100,
-      totalText: "50%",
       color: "#16a34a",
     },
     {
@@ -40,7 +37,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Phấn đấu đạt chỉ tiêu 25%.",
       value: 25,
       max: 100,
-      totalText: "25%",
       color: "#ea580c",
     },
     {
@@ -54,7 +50,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Tối thiểu đạt 259 phòng học.",
       value: 100, 
       max: 100,
-      totalText: "259",
       color: "#8b5cf6",
     },
     {
@@ -63,7 +58,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Kế hoạch đạt tỷ lệ hoàn thành 99%.",
       value: 99,
       max: 100,
-      totalText: "99%",
       color: "#0284c7",
     },
     {
@@ -77,7 +71,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Kế hoạch đạt mục tiêu 95%.",
       value: 95,
       max: 100,
-      totalText: "95%",
       color: "#db2777",
     },
     {
@@ -86,7 +79,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Kế hoạch đạt mục tiêu 93%.",
       value: 93,
       max: 100,
-      totalText: "93%",
       color: "#e11d48",
     },
     {
@@ -95,7 +87,6 @@ export const useChiTieuNghiDinh333ChiTieuVanHoaXaHoi = () => {
       description: "Bảo đảm đạt tỷ lệ từ 95% trở lên.",
       value: 95,
       max: 100,
-      totalText: "95%",
       color: "#4f46e5",
     },
     {
