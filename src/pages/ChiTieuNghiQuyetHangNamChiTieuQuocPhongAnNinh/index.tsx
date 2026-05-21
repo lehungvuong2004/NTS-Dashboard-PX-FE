@@ -1,4 +1,5 @@
 import ProgressPercentCycle from "../../components/ProgressPercentCycle";
+import { formatNumberVI } from "../../utils";
 import { useChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh } from "./useHook";
 
 export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
@@ -20,10 +21,9 @@ export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
                   {item.value && item.max && item.unit && (
                     <div className="italic text-gray-600 mt-4">
-                      {item.value}/{item.max} {item.unit}
+                      {formatNumberVI(item.value)}/{formatNumberVI(item.max)} {item.unit}
                     </div>
                   )}
-
                   {item.value && !item.max && (
                     <div className="mt-4">
                       <span className="text-6xl font-bold" style={{ color: item.color }}>
@@ -63,8 +63,7 @@ export default function ChiTieuNghiQuyetHangNamChiTieuQuocPhongAnNinh() {
                   <p className="text-base text-gray-600 leading-relaxed">{item.description}</p>
                   {item.value && item.max && item.unit && (
                     <div className="italic text-gray-600 mt-4">
-                      {item.value}/{item.max}
-                      {item.unit}
+                      {formatNumberVI(item.value)}/{formatNumberVI(item.max)} {item.unit}
                     </div>
                   )}
 
