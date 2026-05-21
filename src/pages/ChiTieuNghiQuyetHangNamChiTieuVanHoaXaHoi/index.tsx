@@ -3,9 +3,12 @@ import { useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi } from "./useHook";
 
 export default function ChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi() {
   const { data } = useChiTieuNghiQuyetHangNamChiTieuVanHoaXaHoi();
-
+  const currentYear = new Date().getFullYear();
   const renderChiTieu = () => (
     <div className="px-4 md:px-8 py-6">
+      <div className="mb-4">
+        <p className="text-gray-600 text-2xl mt-0.5 font-medium">Năm {currentYear}</p>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {data?.map((item: any) => {
           const isOnlyNumber = typeof item.totalText === "number";
