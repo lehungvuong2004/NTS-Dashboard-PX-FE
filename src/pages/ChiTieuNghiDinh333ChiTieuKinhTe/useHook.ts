@@ -26,8 +26,8 @@ export const useChiTieuNghiDinh333ChiTieuKinhTe = () => {
       id: 3,
       title: "Tỷ lệ giải ngân vốn đầu tư công",
       description: "Phấn đấu đạt tỷ lệ giải ngân nguồn vốn đầu tư công đạt 100%.",
-      value: 1.328,
-      unit:"tỷ đồng",
+      value: 450,
+      unit:"triệu đồng",
       color: "#ea580c",
     },
   ];
