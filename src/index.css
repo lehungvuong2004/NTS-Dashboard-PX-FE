@@ -2,126 +2,126 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Thin.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Thin.woff2') format('woff2');
   font-weight: 100;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-ThinItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-ThinItalic.woff2') format('woff2');
   font-weight: 100;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-ExtraLight.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-ExtraLight.woff2') format('woff2');
   font-weight: 200;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-ExtraLightItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-ExtraLightItalic.woff2') format('woff2');
   font-weight: 200;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Light.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-LightItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-LightItalic.woff2') format('woff2');
   font-weight: 300;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Regular.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Italic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Medium.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-MediumItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-MediumItalic.woff2') format('woff2');
   font-weight: 500;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-SemiBold.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-SemiBoldItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-SemiBoldItalic.woff2') format('woff2');
   font-weight: 600;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Bold.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-BoldItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-BoldItalic.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-ExtraBold.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-ExtraBold.woff2') format('woff2');
   font-weight: 800;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-ExtraBoldItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-ExtraBoldItalic.woff2') format('woff2');
   font-weight: 800;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-Black.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-Black.woff2') format('woff2');
   font-weight: 900;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('@/assets/fonts/Inter_28pt-BlackItalic.ttf') format('truetype');
+  src: url('@/assets/fonts/Inter-BlackItalic.woff2') format('woff2');
   font-weight: 900;
   font-style: italic;
 }
