@@ -11,7 +11,10 @@ export const login = async (username: string, password: string, remember: boolea
 
 export const getCurrentInfo = async (): Promise<any> => {
   const hostname = window.location.hostname;
-  const maDonVi = hostname.split('-')[0];
+  let maDonVi = hostname.split('-')[0];
+  if (["localhost", "dashboard.hcmict.com.vn"].includes(maDonVi)) {
+    maDonVi = DEFAULT_INFO.maDonVi;
+  }
   // const maDonVi = "phuongbinhhunghoa";
   // const maDonVi = "xahoahoi";
   const response = await get<BaseResponse<any>>(`/donvi/info/${maDonVi}`);
@@ -22,7 +25,7 @@ export const getCurrentInfo = async (): Promise<any> => {
     isIknow: response.data.isIknow,
     thoiGianCapNhatMoiNhat: response.data.thoiGianCapNhatMoiNhat,
     tocDoTicker: response.data.tocDoTicker,
-    tocDoChuyenTrang: response.data.tocDoChuyenTrang,
+    tocDoCuonTrang: response.data.tocDoCuonTrang ?? response.data.tocDoChuyenTrang,
   };
   return DEFAULT_INFO;
 };

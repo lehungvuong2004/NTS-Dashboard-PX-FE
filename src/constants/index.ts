@@ -5,7 +5,7 @@ export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Ủy Ban Nhân D�
 
 export const DEFAULT_PAGE_SIZE = 20;
 export const DEFAULT_TICKER_DURATION = 15;
-export const DEFAULT_AUTO_SWITCH_PAGE_INTERVAL = 0;
+export const DEFAULT_AUTO_SCROLL_PAGE_SPEED = 120;
 
 // Environment
 export { API_BASE_URL, MINIO_BASE_URL } from "./env";

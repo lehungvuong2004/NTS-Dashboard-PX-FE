@@ -8,6 +8,8 @@ import { getFaviconUrl } from './utils';
 export default function App() {
   const { setInfo } = useInfoActions();
   const [isReady, setIsReady] = useState(false);
+
+  // Lấy dữ liệu thông tin của đơn vị
   useEffect(() => {
     (async () => {
       try {
@@ -27,6 +29,8 @@ export default function App() {
       setIsReady(true);
     })();
   }, []);
+
+  // Thay đổi favicon
   useEffect(() => {
     const faviconUrl = getFaviconUrl();
     const link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
@@ -38,6 +42,7 @@ export default function App() {
       newLink.href = faviconUrl;
       document.head.appendChild(newLink);
     }
-  }, [isReady])
+  }, [isReady]);
+
   return isReady ? <Outlet /> : <></>;
 }
