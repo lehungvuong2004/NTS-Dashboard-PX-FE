@@ -23,9 +23,9 @@ export const useChiTieuNghiDinh333ChiTieuCaiCachHanhChinh = () => {
       id: 22,
       title: "Tỷ lệ sử dụng chữ ký số của cán bộ, công chức",
       description: "Phấn đấu đạt 100% cán bộ, công chức, viên chức đăng ký và sử dụng chữ ký số cá nhân trong xử lý công việc và hồ sơ điện tử.",
-      value: 289,
-      max: 289,
-      unit:"cán bộ sử dụng chữ ký số",
+      value: 67,
+      max: 67,
+      unit:"chữ ký số",
       color: "#0d9488",
     },
   ];
