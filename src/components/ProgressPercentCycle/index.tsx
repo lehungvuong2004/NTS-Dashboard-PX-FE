@@ -14,7 +14,7 @@ function formatPercentText(percent: number): string {
   return percent.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
 }
 
-export default function ProgressPercentCycle({ max, value, unit, color, remainColor = "#f3f4f6" }: ProgressPercentCycleProps) {
+export default function ProgressPercentCycle({ max, value, unit, color }: ProgressPercentCycleProps) {
   const rem = getRootFontSizePx();
   const safeMax = max > 0 ? max : 0;
   const clampedValue = safeMax > 0 ? Math.min(Math.max(value, 0), safeMax) : Math.max(value, 0);
@@ -24,7 +24,7 @@ export default function ProgressPercentCycle({ max, value, unit, color, remainCo
 
   const chartData = [
     { value: clampedValue, name: "Đạt được", itemStyle: { color } },
-    { value: remain, name: "Còn lại", itemStyle: { color: remainColor } },
+    { value: remain, name: "Còn lại", itemStyle: { color: "#ededed" }, emphasis: { itemStyle: { color: "#f5f5f5" }} },
   ];
 
   const option = {
@@ -55,7 +55,7 @@ export default function ProgressPercentCycle({ max, value, unit, color, remainCo
         padAngle: 3,
         itemStyle: {
           borderRadius: 10,
-          borderColor: "#fff",
+          borderColor: "#ffffff",
           borderWidth: 4,
         },
         label: { show: false },
