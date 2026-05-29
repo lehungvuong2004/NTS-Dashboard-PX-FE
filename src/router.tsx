@@ -42,6 +42,9 @@ import ChiTieuNghiDinh333ChiTieuKinhTe from "./pages/ChiTieuNghiDinh333ChiTieuKi
 import ChiTieuNghiDinh333ChiTieuMoiTruongDoThi from "./pages/ChiTieuNghiDinh333ChiTieuMoiTruongDoThi";
 import ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh from "./pages/ChiTieuNghiDinh333ChiTieuCaiCachHanhChinh";
 import ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh from "./pages/ChiTieuNghiDinh333ChiTieuQuocPhongAnNinh";
+import AdminNhomNguoiDung from "./pages/AdminNhomNguoiDung";
+import AdminPhanQuyen from "./pages/AdminPhanQuyen";
+import AdminQuanLyNguoiDung from "./pages/AdminQuanLyNguoiDung";
 
 export const router = createBrowserRouter([
   {
@@ -101,6 +104,9 @@ export const router = createBrowserRouter([
           { path: "/admin/du-lieu", element: <AdminDuLieu /> },
           { path: "/admin/trang", element: <AdminQuanLyTrang /> },
           { path: "/admin/nut-chuc-nang", element: <AdminNutChucNang /> },
+          { path: "/admin/nhom-nguoi-dung", element: <AdminNhomNguoiDung /> },
+          { path: "/admin/quan-ly-nguoi-dung", element: <AdminQuanLyNguoiDung /> },
+          { path: "/admin/phan-quyen", element: <AdminPhanQuyen /> },
         ],
       },
       { path: "*", element: <NotFound /> },
