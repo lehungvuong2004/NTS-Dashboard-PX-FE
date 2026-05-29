@@ -15,8 +15,9 @@ import KinhTe from "./pages/KinhTe";
 import PhanAnhKhieuNai from "./pages/PhanAnhKhieuNai";
 import HanhChinhCong from "./pages/HanhChinhCong";
 import VanHoaXaHoi from "./pages/VanHoaXaHoi";
-import TongQuanV2 from "./pages/TongQuanV2";
 import TongQuanV1 from "./pages/TongQuanV1";
+import TongQuanV2 from "./pages/TongQuanV2";
+import TongQuanV3 from "./pages/TongQuanV3";
 import HoiDongNhanDan from "./pages/HoiDongNhanDan";
 import MatTranToQuoc from "./pages/MatTranToQuoc";
 import BanDo from "./pages/BanDo";
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
           { path: "/", element: <Home /> },
           { path: "/tong-quan-v1", element: <TongQuanV1 /> },
           { path: "/tong-quan-v2", element: <TongQuanV2 /> },
+          { path: "/tong-quan-v3", element: <TongQuanV3 /> },
           { path: "/cong-tac-dang", element: <CongTacDang /> },
           { path: "/kinh-te-xa-hoi", element: <KinhTeXaHoi /> },
           { path: "/kinh-te", element: <KinhTe /> },

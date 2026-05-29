@@ -1,7 +1,7 @@
-export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Ủy Ban Nhân Dân Phường ABC', isIknow: false, logoUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "2026-04-29T11:22:45" } as const;
+// export const DEFAULT_INFO = { maDonVi: 'phuongabc', tenDonVi: 'Ủy Ban Nhân Dân Phường ABC', isIknow: false, logoUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "2026-04-29T11:22:45" } as const;
 // export const DEFAULT_INFO = { maDonVi: 'xahoahoi', tenDonVi: 'Xã Hòa Hội TP.HCM', isIknow: false, logoUrl: "dashboard-ktxh/xahoahoi/logo/logo-dang.png", maTrangChu: "tong_quan_v2", thoiGianCapNhatMoiNhat: "2026-04-29T11:22:45" } as const;
 // export const DEFAULT_INFO = { maDonVi: 'phuongbinhhunghoa', tenDonVi: 'Ủy Ban Nhân Dân Phường Bình Hưng Hòa', isIknow: true, logoUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "2026-04-29T11:22:45" } as const;
-// export const DEFAULT_INFO = { maDonVi: 'phuongcauonglanh', tenDonVi: 'Ủy Ban Nhân Dân Phường Cầu Ông Lãnh', isIknow: false, logoUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "2026-04-29T11:22:45" } as const;
+export const DEFAULT_INFO = { maDonVi: 'phuongcauonglanh', tenDonVi: 'Ủy Ban Nhân Dân Phường Cầu Ông Lãnh', isIknow: false, logoUrl: null, maTrangChu: null, thoiGianCapNhatMoiNhat: "2026-04-29T11:22:45" } as const;
 
 export const DEFAULT_PAGE_SIZE = 20;
 export const DEFAULT_TICKER_DURATION = 15;
