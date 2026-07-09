@@ -25,7 +25,6 @@ export const getDashboardVanHoaXaHoi = async (kyDuLieu: number, thoiGianThongKe:
   const response = await get<BaseResponse<any>>(`/dashboard/van-hoa-xa-hoi?ma_don_vi=${maDonVi}&ky_du_lieu=${kyDuLieu}&thoi_gian_thong_ke=${thoiGianThongKe}`);
   return response;
 }
-
 // TODO: Hàm trả về dữ liệu kinh tế Api Dashboard , tạm trả return , chưa gắn api thật . 
 export const getDashboardKinhTe = async (kyDuLieu: number, thoiGianThongKe: string): Promise<any> => {
   const maDonVi = getCurrentInfo().maDonVi;

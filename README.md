@@ -1,75 +1,131 @@
-# React + TypeScript + Vite
+# NTS Dashboard PX Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Đây là source frontend của dự án NTS Dashboard PX, xây dựng bằng React + Tailwindcss + TypeScript + Vite + Yup & Formik + Zutand.
 
-Currently, two official plugins are available:
+Demo: https://dashboard.hcmict.com.vn/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Yêu cầu
 
-## React Compiler
+- Node.js 20+
+- npm 10+
+- Docker 24+
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Clone Repository
 
-Note: This will impact Vite dev & build performances.
+Repository chính của dự án là:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/lehungvuong2004/NTS-Dashboard-PX-FE.git
+cd NTS-Dashboard-PX-FE
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Chạy bằng Docker
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. Build image
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+docker build -t nts-dashboard-px-fe .
 ```
+
+### 2. Chạy container
+
+```bash
+docker run -d --name nts-dashboard-px-fe -p 3000:3000 nts-dashboard-px-fe
+```
+
+Sau khi container chạy, mở:
+
+- http://localhost:3000
+
+### 3. Dừng và xóa container
+
+```bash
+docker stop nts-dashboard-px-fe
+docker rm nts-dashboard-px-fe
+docker image rm nts-dashboard-px-fe
+```
+
+## Chạy ở môi trường development
+
+```bash
+npm install
+npm run dev
+```
+
+Sau đó mở trình duyệt tại:
+
+- http://localhost:5173
+
+## Build bản production
+
+```bash
+npm install
+npm run build
+npm run preview
+```
+
+Truy cập:
+
+- http://localhost:4173
+
+## Cập nhật source code
+
+Nếu bạn đã clone repo trước đó, có thể cập nhật mã mới bằng các lệnh sau:
+
+```bash
+git pull origin main
+```
+
+Nếu đang ở nhánh khác, hãy kiểm tra trước:
+
+```bash
+git branch
+git status
+git pull origin main
+```
+
+Sau khi pull xong, cài lại dependency nếu cần:
+
+```bash
+npm install
+```
+
+## Nếu cần truyền biến môi trường
+
+Nếu dự án của bạn cần biến môi trường khi build hoặc chạy, có thể truyền như sau:
+
+```bash
+docker run -d --name nts-dashboard-px-fe -p 3000:3000 -e VITE_API_URL=http://localhost:8080 nts-dashboard-px-fe
+```
+
+## Lưu ý về API và quyền truy cập
+
+Một số trang trong hệ thống được kết nối với API để lấy dữ liệu thực tế. Vì lý do bảo mật, phân quyền hoặc phụ thuộc vào môi trường backend, các trang này có thể bị khóa hoặc không hiển thị đầy đủ khi chỉ xem source code.
+
+Do đó, để hiểu và kiểm tra giao diện tốt nhất, nên ưu tiên:
+- đọc source code frontend để nắm cấu trúc component, route và logic hiển thị
+- xem demo trực tiếp tại https://dashboard.hcmict.com.vn/
+- kết hợp với API backend nếu cần kiểm tra dữ liệu thật
+
+## Ghi chú về Dockerfile
+
+Dockerfile hiện tại:
+
+- dùng Node.js 20 Alpine để build ứng dụng Vite
+- chạy lệnh npm run build
+- phục vụ thư mục dist bằng tiện ích serve trên cổng 3000
+
+## Troubleshooting
+
+- Nếu cổng 3000 đã được dùng, đổi sang cổng khác:
+
+```bash
+docker run -d --name nts-dashboard-px-fe -p 3001:3000 nts-dashboard-px-fe
+```
+
+- Nếu cần rebuild lại sau khi chỉnh sửa code:
+
+```bash
+docker build --no-cache -t nts-dashboard-px-fe .
+```
+
